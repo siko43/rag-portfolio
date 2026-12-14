@@ -57,6 +57,18 @@ def git_commit() -> str:
         return "unknown"
 
 
+def excerpts_shown(answer) -> list[dict]:
+    """The numbered excerpts the LLM saw, so answers can be judged for groundedness later
+    (project 06). Empty when gate 1 refused before any LLM call."""
+    if answer.llm is None:
+        return []
+    return [
+        {"n": n, "chunk_id": h.chunk_id, "file": h.source, "page": h.page, "score": h.score,
+         "text": h.text}
+        for n, h in enumerate(answer.hits, start=1)
+    ]  # fmt: skip
+
+
 def retrieval_metrics(runs) -> dict:
     out = {f"hit@{k}": hit_rate_at_k(runs, k) for k in K_VALUES}
     out["mrr"] = mean_reciprocal_rank(runs)
@@ -149,6 +161,7 @@ def evaluate_size(size, pdfs, golden, dev, embedder, settings, llm, use_llm) -> 
                 "citation_correct": bool(cited & rel),
                 "key_facts_ok": (not a.refused) and key_facts_ok(a.text, item["key_facts"]),
                 "total_s": a.total_s,
+                "excerpts": excerpts_shown(a),
             }
         )
 
