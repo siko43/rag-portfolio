@@ -11,7 +11,7 @@ eval that writes `results/<date>.json`, unit tests with green CI, and an `INTERV
 | 1     | 01 | [Document Q&A with Citations](projects/01-document-qa/) | done        |
 | 2     | 06 | [RAG Evaluation Dashboard](projects/06-rag-eval-dashboard/) | done        |
 | 3     | 02 | [Support Chatbot with Guardrails](projects/02-support-chatbot-with-guardrails/) | done |
-| 4     | 03 | Hybrid Search + Reranking                | not started |
+| 4     | 03 | [Hybrid Search + Reranking](projects/03-hybrid-search-reranking/) | done |
 | 5     | 04 | Text-to-SQL                              | not started |
 | 6     | 05 | Multimodal RAG                           | not started |
 | 7     | 07 | Agentic RAG                              | not started |
