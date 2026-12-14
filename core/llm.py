@@ -122,7 +122,11 @@ class LLMClient:
                 "model": self.settings.llm_model,
                 "messages": msgs,
                 "stream": False,
-                "options": {"temperature": temperature, "num_predict": max_tokens},
+                "options": {
+                    "temperature": temperature,
+                    "num_predict": max_tokens,
+                    "num_ctx": self.settings.ollama_num_ctx,
+                },
             },
         )
         try:

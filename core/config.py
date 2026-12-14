@@ -26,6 +26,7 @@ class Settings:
     llm_provider: str
     llm_model: str
     ollama_base_url: str
+    ollama_num_ctx: int
     anthropic_api_key: str | None
     openai_api_key: str | None
     price_input_per_mtok: float | None
@@ -59,6 +60,8 @@ def settings_from_env(env: dict[str, str]) -> Settings:
         llm_provider=provider,
         llm_model=model,
         ollama_base_url=env.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/"),
+        # Ollama's default context window is small; longer prompts are silently truncated.
+        ollama_num_ctx=int(env.get("OLLAMA_NUM_CTX", "8192")),
         anthropic_api_key=env.get("ANTHROPIC_API_KEY") or None,
         openai_api_key=env.get("OPENAI_API_KEY") or None,
         price_input_per_mtok=_optional_float("LLM_PRICE_INPUT_PER_MTOK", env),

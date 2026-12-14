@@ -37,6 +37,7 @@ def test_ollama_call_parses_tokens_and_logs_metadata_only(tmp_path):
     assert seen["url"].endswith("/api/chat")
     assert seen["body"]["messages"][0] == {"role": "system", "content": "sys"}
     assert seen["body"]["stream"] is False
+    assert seen["body"]["options"]["num_ctx"] == 8192
 
     [record] = read_log(tmp_path)
     assert record["tag"] == "t1"
