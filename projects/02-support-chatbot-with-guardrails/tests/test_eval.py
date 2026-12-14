@@ -5,9 +5,8 @@ from pathlib import Path
 
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parents[2])]
 
-from support_bot.evaluate import rate_with_ci  # noqa: E402
-
 from core.stats import wilson_interval  # noqa: E402
+from support_bot.evaluate import rate_with_ci  # noqa: E402
 
 
 def test_rate_with_ci_bounds():

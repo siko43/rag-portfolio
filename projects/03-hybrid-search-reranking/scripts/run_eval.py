@@ -25,6 +25,9 @@ PROJECT = Path(__file__).resolve().parents[1]
 REPO = PROJECT.parents[1]
 sys.path[:0] = [str(REPO), str(PROJECT), str(REPO / "projects" / "01-document-qa")]
 
+from core.config import load_settings  # noqa: E402
+from core.embeddings import E5Embedder  # noqa: E402
+from core.stats import mcnemar_exact  # noqa: E402
 from hybrid_search.evaluate import (  # noqa: E402
     git_commit,
     load_jsonl,
@@ -33,10 +36,6 @@ from hybrid_search.evaluate import (  # noqa: E402
 )
 from hybrid_search.hybrid import HybridPipeline  # noqa: E402
 from hybrid_search.kb import build_kb  # noqa: E402
-
-from core.config import load_settings  # noqa: E402
-from core.embeddings import E5Embedder  # noqa: E402
-from core.stats import mcnemar_exact  # noqa: E402
 
 
 def relevant_pages(item: dict) -> set[tuple[str, int]]:

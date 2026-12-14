@@ -20,6 +20,9 @@ PROJECT = Path(__file__).resolve().parents[1]
 REPO = PROJECT.parents[1]
 sys.path[:0] = [str(REPO), str(PROJECT), str(REPO / "projects" / "01-document-qa")]
 
+from core.config import load_settings  # noqa: E402
+from core.llm import LLMClient  # noqa: E402
+from core.stats import mcnemar_exact  # noqa: E402
 from support_bot.chat import ChatPipeline  # noqa: E402
 from support_bot.evaluate import (  # noqa: E402
     git_commit,
@@ -28,10 +31,6 @@ from support_bot.evaluate import (  # noqa: E402
     results_path,
 )
 from support_bot.kb import build_kb  # noqa: E402
-
-from core.config import load_settings  # noqa: E402
-from core.llm import LLMClient  # noqa: E402
-from core.stats import mcnemar_exact  # noqa: E402
 
 
 def main() -> int:
