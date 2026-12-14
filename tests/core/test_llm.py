@@ -112,3 +112,18 @@ def test_compute_cost():
     assert compute_cost("ollama", 10, 10, None, None) == 0.0
     assert compute_cost("anthropic", 10, 10, None, 1.0) is None
     assert compute_cost("openai", 2_000_000, 0, 0.5, 9.0) == pytest.approx(1.0)
+
+
+def test_ollama_think_flag_is_sent_only_when_set(tmp_path):
+    bodies = []
+
+    def handler(request):
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json={"message": {"content": "x"}})
+
+    make_client(tmp_path, {}, handler).chat([{"role": "user", "content": "q"}])
+    make_client(tmp_path, {"OLLAMA_THINK": "false"}, handler).chat(
+        [{"role": "user", "content": "q"}]
+    )
+    assert "think" not in bodies[0]
+    assert bodies[1]["think"] is False

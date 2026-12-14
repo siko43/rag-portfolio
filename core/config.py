@@ -27,6 +27,7 @@ class Settings:
     llm_model: str
     ollama_base_url: str
     ollama_num_ctx: int
+    ollama_think: bool | None  # None = model default; False turns off reasoning output
     anthropic_api_key: str | None
     openai_api_key: str | None
     price_input_per_mtok: float | None
@@ -46,6 +47,17 @@ def _optional_float(name: str, env: dict[str, str]) -> float | None:
         raise ConfigError(f"{name} must be a number, got {raw!r}") from exc
 
 
+def _optional_bool(name: str, env: dict[str, str]) -> bool | None:
+    raw = env.get(name, "").strip().lower()
+    if not raw:
+        return None
+    if raw in ("true", "1", "yes"):
+        return True
+    if raw in ("false", "0", "no"):
+        return False
+    raise ConfigError(f"{name} must be true or false, got {raw!r}")
+
+
 def settings_from_env(env: dict[str, str]) -> Settings:
     """Build Settings from a mapping. Pure function, easy to test."""
     provider = env.get("LLM_PROVIDER", "ollama").strip().lower()
@@ -62,6 +74,7 @@ def settings_from_env(env: dict[str, str]) -> Settings:
         ollama_base_url=env.get("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/"),
         # Ollama's default context window is small; longer prompts are silently truncated.
         ollama_num_ctx=int(env.get("OLLAMA_NUM_CTX", "8192")),
+        ollama_think=_optional_bool("OLLAMA_THINK", env),
         anthropic_api_key=env.get("ANTHROPIC_API_KEY") or None,
         openai_api_key=env.get("OPENAI_API_KEY") or None,
         price_input_per_mtok=_optional_float("LLM_PRICE_INPUT_PER_MTOK", env),

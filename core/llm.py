@@ -116,19 +116,20 @@ class LLMClient:
 
     def _call_ollama(self, messages, system, temperature, max_tokens):
         msgs = ([{"role": "system", "content": system}] if system else []) + messages
-        data = self._post(
-            f"{self.settings.ollama_base_url}/api/chat",
-            {
-                "model": self.settings.llm_model,
-                "messages": msgs,
-                "stream": False,
-                "options": {
-                    "temperature": temperature,
-                    "num_predict": max_tokens,
-                    "num_ctx": self.settings.ollama_num_ctx,
-                },
+        payload = {
+            "model": self.settings.llm_model,
+            "messages": msgs,
+            "stream": False,
+            "options": {
+                "temperature": temperature,
+                "num_predict": max_tokens,
+                "num_ctx": self.settings.ollama_num_ctx,
             },
-        )
+        }
+        # Reasoning models (e.g. qwen3) otherwise spend num_predict on hidden thinking.
+        if self.settings.ollama_think is not None:
+            payload["think"] = self.settings.ollama_think
+        data = self._post(f"{self.settings.ollama_base_url}/api/chat", payload)
         try:
             return (
                 data["message"]["content"],

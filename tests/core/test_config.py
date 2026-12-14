@@ -38,3 +38,11 @@ def test_bad_price_is_rejected():
 def test_empty_keys_become_none():
     s = settings_from_env({"ANTHROPIC_API_KEY": ""})
     assert s.anthropic_api_key is None
+
+
+def test_ollama_think_is_optional_bool():
+    assert settings_from_env({}).ollama_think is None
+    assert settings_from_env({"OLLAMA_THINK": "false"}).ollama_think is False
+    assert settings_from_env({"OLLAMA_THINK": "True"}).ollama_think is True
+    with pytest.raises(ConfigError, match="OLLAMA_THINK"):
+        settings_from_env({"OLLAMA_THINK": "maybe"})
