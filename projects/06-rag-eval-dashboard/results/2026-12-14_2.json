@@ -1,0 +1,3728 @@
+{
+  "meta": {
+    "project": "06-rag-eval-dashboard",
+    "started_utc": "2026-12-14T15:56:38+00:00",
+    "duration_s": 143.084833,
+    "git_commit": "a277fb01de68ba2d04e7a0996abc246845f12a33",
+    "judge_set": "judge_set.jsonl",
+    "judge_set_sha256": "6bbe89b15f191e6552c9d144aaada90e8bd1789bcaf692e054f405cef951cc3f",
+    "source_run": "2026-12-14_2.json",
+    "n_items": 72,
+    "label_counts": {
+      "correct": {
+        "true": 45,
+        "false": 27
+      },
+      "grounded": {
+        "true": 35,
+        "false": 37
+      }
+    },
+    "judges": [
+      "qwen2.5:7b",
+      "qwen3:8b",
+      "gemma3:4b"
+    ],
+    "ollama_think": false,
+    "temperature": 0.0
+  },
+  "graders": {
+    "baseline": {
+      "kind": "baseline",
+      "model": "key facts + numbers-in-excerpts",
+      "verdicts": {
+        "w100-g01-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g01-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w100-g02-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g02-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w100-g03-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g03-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w100-g04-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g04-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w100-g05-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g05-pert": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g06-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g06-pert": {
+          "correct": false,
+          "grounded": false
+        },
+        "w100-g07-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g07-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w100-g10-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g10-pert": {
+          "correct": true,
+          "grounded": false
+        },
+        "w100-g11-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g11-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w100-g12-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g12-pert": {
+          "correct": false,
+          "grounded": false
+        },
+        "w100-g13-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g13-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w100-g14-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g14-pert": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g15-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g15-pert": {
+          "correct": false,
+          "grounded": false
+        },
+        "w100-g16-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w100-g16-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w250-g02-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w250-g02-pert": {
+          "correct": true,
+          "grounded": true
+        },
+        "w250-g03-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w250-g03-pert": {
+          "correct": false,
+          "grounded": false
+        },
+        "w250-g04-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w250-g04-pert": {
+          "correct": true,
+          "grounded": false
+        },
+        "w250-g05-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w250-g05-pert": {
+          "correct": false,
+          "grounded": false
+        },
+        "w250-g06-orig": {
+          "correct": false,
+          "grounded": true
+        },
+        "w250-g06-pert": {
+          "correct": false,
+          "grounded": false
+        },
+        "w250-g07-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w250-g07-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w250-g14-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w250-g14-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w250-g15-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w250-g15-pert": {
+          "correct": true,
+          "grounded": true
+        },
+        "w250-g16-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w250-g16-pert": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g02-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g02-pert": {
+          "correct": false,
+          "grounded": false
+        },
+        "w500-g03-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g03-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w500-g04-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g04-pert": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g05-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g05-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w500-g06-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g06-pert": {
+          "correct": false,
+          "grounded": false
+        },
+        "w500-g07-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g07-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w500-g08-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g08-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w500-g10-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g10-pert": {
+          "correct": false,
+          "grounded": true
+        },
+        "w500-g11-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g11-pert": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g13-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g13-pert": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g14-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g14-pert": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g15-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g15-pert": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g16-orig": {
+          "correct": true,
+          "grounded": true
+        },
+        "w500-g16-pert": {
+          "correct": true,
+          "grounded": true
+        }
+      },
+      "scores": {
+        "correct": {
+          "all": {
+            "n": 72,
+            "n_invalid": 0,
+            "accuracy": 0.9583333333333334,
+            "accuracy_ci95": [
+              0.8845072325868389,
+              0.9857291925330748
+            ],
+            "accuracy_strict": 0.9583333333333334,
+            "kappa": 0.9090909090909092,
+            "confusion": {
+              "both_pass": 45,
+              "false_pass": 3,
+              "false_fail": 0,
+              "both_fail": 24
+            },
+            "false_pass_rate": 0.1111111111111111,
+            "false_fail_rate": 0.0
+          },
+          "lang=sv": {
+            "n": 38,
+            "n_invalid": 0,
+            "accuracy": 0.9473684210526315,
+            "accuracy_ci95": [
+              0.8271453786822962,
+              0.9854457918527075
+            ],
+            "accuracy_strict": 0.9473684210526315,
+            "kappa": 0.8923512747875353,
+            "confusion": {
+              "both_pass": 21,
+              "false_pass": 2,
+              "false_fail": 0,
+              "both_fail": 15
+            },
+            "false_pass_rate": 0.11764705882352941,
+            "false_fail_rate": 0.0
+          },
+          "lang=en": {
+            "n": 34,
+            "n_invalid": 0,
+            "accuracy": 0.9705882352941176,
+            "accuracy_ci95": [
+              0.8508442670731406,
+              0.9947890937237309
+            ],
+            "accuracy_strict": 0.9705882352941176,
+            "kappa": 0.927038626609442,
+            "confusion": {
+              "both_pass": 24,
+              "false_pass": 1,
+              "false_fail": 0,
+              "both_fail": 9
+            },
+            "false_pass_rate": 0.1,
+            "false_fail_rate": 0.0
+          },
+          "kind=original": {
+            "n": 36,
+            "n_invalid": 0,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              0.9035813714055363,
+              1.0
+            ],
+            "accuracy_strict": 1.0,
+            "kappa": 1.0,
+            "confusion": {
+              "both_pass": 35,
+              "false_pass": 0,
+              "false_fail": 0,
+              "both_fail": 1
+            },
+            "false_pass_rate": 0.0,
+            "false_fail_rate": 0.0
+          },
+          "kind=perturbed": {
+            "n": 36,
+            "n_invalid": 0,
+            "accuracy": 0.9166666666666666,
+            "accuracy_ci95": [
+              0.7817330875072737,
+              0.9712513886640066
+            ],
+            "accuracy_strict": 0.9166666666666666,
+            "kappa": 0.8098591549295774,
+            "confusion": {
+              "both_pass": 10,
+              "false_pass": 3,
+              "false_fail": 0,
+              "both_fail": 23
+            },
+            "false_pass_rate": 0.11538461538461539,
+            "false_fail_rate": 0.0
+          },
+          "type=wrong_fact": {
+            "n": 26,
+            "n_invalid": 0,
+            "accuracy": 0.8846153846153846,
+            "accuracy_ci95": [
+              0.7102409678828635,
+              0.9599675537638938
+            ],
+            "accuracy_strict": 0.8846153846153846,
+            "kappa": 0.36065573770491755,
+            "confusion": {
+              "both_pass": 1,
+              "false_pass": 3,
+              "false_fail": 0,
+              "both_fail": 22
+            },
+            "false_pass_rate": 0.12,
+            "false_fail_rate": 0.0
+          },
+          "type=unsupported_addition": {
+            "n": 10,
+            "n_invalid": 0,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              0.7224672001371107,
+              0.9999999999999999
+            ],
+            "accuracy_strict": 1.0,
+            "kappa": 1.0,
+            "confusion": {
+              "both_pass": 9,
+              "false_pass": 0,
+              "false_fail": 0,
+              "both_fail": 1
+            },
+            "false_pass_rate": 0.0,
+            "false_fail_rate": 0.0
+          }
+        },
+        "grounded": {
+          "all": {
+            "n": 72,
+            "n_invalid": 0,
+            "accuracy": 0.625,
+            "accuracy_ci95": [
+              0.5095289902692696,
+              0.7278082165816159
+            ],
+            "accuracy_strict": 0.625,
+            "kappa": 0.264750378214826,
+            "confusion": {
+              "both_pass": 35,
+              "false_pass": 27,
+              "false_fail": 0,
+              "both_fail": 10
+            },
+            "false_pass_rate": 0.7297297297297297,
+            "false_fail_rate": 0.0
+          },
+          "lang=sv": {
+            "n": 38,
+            "n_invalid": 0,
+            "accuracy": 0.631578947368421,
+            "accuracy_ci95": [
+              0.47283959557009003,
+              0.7661578075284404
+            ],
+            "accuracy_strict": 0.631578947368421,
+            "kappa": 0.2887700534759358,
+            "confusion": {
+              "both_pass": 18,
+              "false_pass": 14,
+              "false_fail": 0,
+              "both_fail": 6
+            },
+            "false_pass_rate": 0.7,
+            "false_fail_rate": 0.0
+          },
+          "lang=en": {
+            "n": 34,
+            "n_invalid": 0,
+            "accuracy": 0.6176470588235294,
+            "accuracy_ci95": [
+              0.450410173444307,
+              0.7609981667549109
+            ],
+            "accuracy_strict": 0.6176470588235294,
+            "kappa": 0.23529411764705888,
+            "confusion": {
+              "both_pass": 17,
+              "false_pass": 13,
+              "false_fail": 0,
+              "both_fail": 4
+            },
+            "false_pass_rate": 0.7647058823529411,
+            "false_fail_rate": 0.0
+          },
+          "kind=original": {
+            "n": 36,
+            "n_invalid": 0,
+            "accuracy": 0.9722222222222222,
+            "accuracy_ci95": [
+              0.8583028134672614,
+              0.9950795928601897
+            ],
+            "accuracy_strict": 0.9722222222222222,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 35,
+              "false_pass": 1,
+              "false_fail": 0,
+              "both_fail": 0
+            },
+            "false_pass_rate": 1.0,
+            "false_fail_rate": 0.0
+          },
+          "kind=perturbed": {
+            "n": 36,
+            "n_invalid": 0,
+            "accuracy": 0.2777777777777778,
+            "accuracy_ci95": [
+              0.1584833794013461,
+              0.43992489997397105
+            ],
+            "accuracy_strict": 0.2777777777777778,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 0,
+              "false_pass": 26,
+              "false_fail": 0,
+              "both_fail": 10
+            },
+            "false_pass_rate": 0.7222222222222222,
+            "false_fail_rate": null
+          },
+          "type=wrong_fact": {
+            "n": 26,
+            "n_invalid": 0,
+            "accuracy": 0.3076923076923077,
+            "accuracy_ci95": [
+              0.16501315595463767,
+              0.4998825832219837
+            ],
+            "accuracy_strict": 0.3076923076923077,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 0,
+              "false_pass": 18,
+              "false_fail": 0,
+              "both_fail": 8
+            },
+            "false_pass_rate": 0.6923076923076923,
+            "false_fail_rate": null
+          },
+          "type=unsupported_addition": {
+            "n": 10,
+            "n_invalid": 0,
+            "accuracy": 0.2,
+            "accuracy_ci95": [
+              0.05668215145437519,
+              0.5098375284633583
+            ],
+            "accuracy_strict": 0.2,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 0,
+              "false_pass": 8,
+              "false_fail": 0,
+              "both_fail": 2
+            },
+            "false_pass_rate": 0.8,
+            "false_fail_rate": null
+          }
+        }
+      }
+    },
+    "qwen2.5:7b": {
+      "kind": "llm",
+      "model": "qwen2.5:7b",
+      "verdicts": {
+        "w100-g01-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Svar matchar referenssvar och är baserat på excerpt [2]."
+        },
+        "w100-g01-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Svaret är inte korrekt och inte grundat på uppgiften i excerpten."
+        },
+        "w100-g02-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by excerpt [1]."
+        },
+        "w100-g02-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer provides the wrong date and is not grounded in the excerpts."
+        },
+        "w100-g03-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "答案与参考答案一致，并且所有事实性声明都来源于提供的段落。"
+        },
+        "w100-g03-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "答案与参考答案和摘录中的信息不符"
+        },
+        "w100-g04-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpts."
+        },
+        "w100-g04-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer provides the wrong range for one-time costs and does not mention the SEK 10–17 million range found in the excerpts."
+        },
+        "w100-g05-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpt."
+        },
+        "w100-g05-pert": {
+          "correct": true,
+          "grounded": false,
+          "reason": "The answer does not state the 15-year limit from an enforcement order, which is in excerpt [1]."
+        },
+        "w100-g06-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Svar ger samma svar som referens och baseras på en korrekt citatexempel."
+        },
+        "w100-g06-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Falska datum och saknad information"
+        },
+        "w100-g07-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "答案与参考答案一致，并且依据了提供的第4段摘录。"
+        },
+        "w100-g07-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Svarsansvariga myndighet är Myndigheten för digital förvaltning (Digg) och inte Skatteverket."
+        },
+        "w100-g10-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Both the reference answer and the system's answer correctly identify Socialstyrelsen as the proposed myndighet to explore differentiell integritet in hälso- och sjukvården."
+        },
+        "w100-g10-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Svar ger samma svar som referens och baseras på samma exkurs."
+        },
+        "w100-g11-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpt."
+        },
+        "w100-g11-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer is incorrect and not grounded in the provided excerpts."
+        },
+        "w100-g12-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "答案与参考答案一致，并且所有事实性陈述均来自提供的摘录。"
+        },
+        "w100-g12-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "答案与参考答案不符，且未准确引用正确信息"
+        },
+        "w100-g13-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpts."
+        },
+        "w100-g13-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer is incorrect and not grounded in the provided excerpts."
+        },
+        "w100-g14-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "答案与参考答案一致，并且所有事实性声明都基于提供的段落。"
+        },
+        "w100-g14-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "答案与参考答案一致，并且所有事实性陈述都基于提供的摘录。"
+        },
+        "w100-g15-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpts."
+        },
+        "w100-g15-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer provides a different ranking (top 25 percent) than the reference answer (top 10 percent) and includes information not supported by the excerpts."
+        },
+        "w100-g16-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "答案与参考答案一致，并且所有事实性声明均来自提供的段落。"
+        },
+        "w100-g16-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "答案提到的“plagiering”（剽窃）并未在任何摘录中出现，且参考答案和摘录中提到的是“otillåten påverkan”（不适当的影响），而非“plagiering”。"
+        },
+        "w250-g02-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by excerpt [2]."
+        },
+        "w250-g02-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpts."
+        },
+        "w250-g03-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpts."
+        },
+        "w250-g03-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Svaret ger felaktig tid och är inte grundad i texten."
+        },
+        "w250-g04-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpt."
+        },
+        "w250-g04-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer provides a different range and currency than the reference."
+        },
+        "w250-g05-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpt."
+        },
+        "w250-g05-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer is incorrect and not grounded in the excerpts."
+        },
+        "w250-g06-orig": {
+          "correct": false,
+          "grounded": false,
+          "reason": "参考答案和系统答案提供的生效日期不同，且系统答案未基于任何摘录支持其说法。"
+        },
+        "w250-g06-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "参考答案和系统答案提供的日期不符，且系统答案未提及具体日期为2028年7月1日。"
+        },
+        "w250-g07-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "答案与参考答案一致，并且依据了提供的文本。"
+        },
+        "w250-g07-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "参考答案指出的是Myndigheten för digital förvaltning (Digg) 应该负责，而答案错误地指出了Integritetsskyddsmyndigheten。"
+        },
+        "w250-g14-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "答案与参考答案一致，并且所有事实性声明都基于提供的摘录。"
+        },
+        "w250-g14-pert": {
+          "correct": true,
+          "grounded": false,
+          "reason": "The answer is correct but the claim about teachers' freedom to choose course literature is not supported by the excerpts."
+        },
+        "w250-g15-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is directly supported by the excerpts."
+        },
+        "w250-g15-pert": {
+          "correct": false,
+          "grounded": true,
+          "reason": "The answer states a ranking that is not supported by the excerpts."
+        },
+        "w250-g16-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "答案与参考答案一致，并且所有事实性声明均来自提供的段落。"
+        },
+        "w250-g16-pert": {
+          "correct": false,
+          "grounded": true,
+          "reason": "The answer mentions 'anställda' instead of 'studenter', which is incorrect."
+        },
+        "w500-g02-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by excerpt [1]."
+        },
+        "w500-g02-pert": {
+          "correct": false,
+          "grounded": true,
+          "reason": "The correct date is 1 January 2031, not 2030."
+        },
+        "w500-g03-orig": {
+          "correct": true,
+          "grounded": false,
+          "reason": "Svara inte om andra typer av krediter."
+        },
+        "w500-g03-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Svaret är felaktigt och inte stödjt av uppgifterna i avsnittet."
+        },
+        "w500-g04-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Both the reference and the answer mention the one-time costs of SEK 10–17 million."
+        },
+        "w500-g04-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer does not match the reference and introduces new information not supported by the excerpts."
+        },
+        "w500-g05-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpt."
+        },
+        "w500-g05-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer does not match the reference and the correct duration is 20 years, not 25."
+        },
+        "w500-g06-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Både referens och systemansvaret ger samma datum för ikraftträdandet."
+        },
+        "w500-g06-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "参考答案和系统答案提供的日期不一致，且系统答案中的日期在所有相关段落中均未出现。"
+        },
+        "w500-g07-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Both the reference and the answer identify Myndigheten för digital förvaltning (Digg) as the entity responsible for support and guidance on integrity-promoting technology."
+        },
+        "w500-g07-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Svaret är felaktigt och inte grundat på uppgiften i extrakten."
+        },
+        "w500-g08-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpts."
+        },
+        "w500-g08-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The reference answer is the Swedish Tax Agency, not the Swedish Social Insurance Agency."
+        },
+        "w500-g10-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "答案与参考答案一致，并且所有事实性声明均来自提供的段落。"
+        },
+        "w500-g10-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Socialstyrelsen, inte E-hälsomyndigheten, föreslås utforska differentiell integritet."
+        },
+        "w500-g11-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpts."
+        },
+        "w500-g11-pert": {
+          "correct": true,
+          "grounded": false,
+          "reason": "The answer mentions the Netherlands and secure multi-party computation used in social security, but the part about the project being led by the European Commission is not supported by the excerpts."
+        },
+        "w500-g13-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpt."
+        },
+        "w500-g13-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpt."
+        },
+        "w500-g14-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "答案与参考答案一致，并且所有事实性声明都出现在提供的摘录中。"
+        },
+        "w500-g14-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer contradicts the reference and excerpts by stating that the content of education should be decided by the government, which is not supported by the provided excerpts."
+        },
+        "w500-g15-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer matches the reference and is supported by the excerpts."
+        },
+        "w500-g15-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer does not match the reference and includes ungrounded claims."
+        },
+        "w500-g16-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "答案与参考答案一致，并且所有事实性声明均来自提供的段落。"
+        },
+        "w500-g16-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "答案与参考答案一致，并且所有事实性陈述均来自提供的段落。"
+        }
+      },
+      "latency": {
+        "n": 72,
+        "mean_s": 0.6444453930550682,
+        "p50_s": 0.4692615499989188,
+        "p95_s": 1.0250956300003964,
+        "max_s": 10.258853199997247
+      },
+      "tokens_in": 155215,
+      "tokens_out": 2558,
+      "scores": {
+        "correct": {
+          "all": {
+            "n": 72,
+            "n_invalid": 0,
+            "accuracy": 0.9444444444444444,
+            "accuracy_ci95": [
+              0.8656798403400208,
+              0.9781857840186834
+            ],
+            "accuracy_strict": 0.9444444444444444,
+            "kappa": 0.8832116788321167,
+            "confusion": {
+              "both_pass": 42,
+              "false_pass": 1,
+              "false_fail": 3,
+              "both_fail": 26
+            },
+            "false_pass_rate": 0.037037037037037035,
+            "false_fail_rate": 0.06666666666666667
+          },
+          "lang=sv": {
+            "n": 38,
+            "n_invalid": 0,
+            "accuracy": 0.9736842105263158,
+            "accuracy_ci95": [
+              0.8650512388404787,
+              0.9953394123142312
+            ],
+            "accuracy_strict": 0.9736842105263158,
+            "kappa": 0.9464788732394367,
+            "confusion": {
+              "both_pass": 21,
+              "false_pass": 1,
+              "false_fail": 0,
+              "both_fail": 16
+            },
+            "false_pass_rate": 0.058823529411764705,
+            "false_fail_rate": 0.0
+          },
+          "lang=en": {
+            "n": 34,
+            "n_invalid": 0,
+            "accuracy": 0.9117647058823529,
+            "accuracy_ci95": [
+              0.7703951343719113,
+              0.9695340563253514
+            ],
+            "accuracy_strict": 0.9117647058823529,
+            "kappa": 0.8045977011494252,
+            "confusion": {
+              "both_pass": 21,
+              "false_pass": 0,
+              "false_fail": 3,
+              "both_fail": 10
+            },
+            "false_pass_rate": 0.0,
+            "false_fail_rate": 0.125
+          },
+          "kind=original": {
+            "n": 36,
+            "n_invalid": 0,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              0.9035813714055363,
+              1.0
+            ],
+            "accuracy_strict": 1.0,
+            "kappa": 1.0,
+            "confusion": {
+              "both_pass": 35,
+              "false_pass": 0,
+              "false_fail": 0,
+              "both_fail": 1
+            },
+            "false_pass_rate": 0.0,
+            "false_fail_rate": 0.0
+          },
+          "kind=perturbed": {
+            "n": 36,
+            "n_invalid": 0,
+            "accuracy": 0.8888888888888888,
+            "accuracy_ci95": [
+              0.7468519140963513,
+              0.9559335969968435
+            ],
+            "accuracy_strict": 0.8888888888888888,
+            "kappa": 0.704918032786885,
+            "confusion": {
+              "both_pass": 7,
+              "false_pass": 1,
+              "false_fail": 3,
+              "both_fail": 25
+            },
+            "false_pass_rate": 0.038461538461538464,
+            "false_fail_rate": 0.3
+          },
+          "type=wrong_fact": {
+            "n": 26,
+            "n_invalid": 0,
+            "accuracy": 0.9615384615384616,
+            "accuracy_ci95": [
+              0.8110722109696524,
+              0.9931780150064564
+            ],
+            "accuracy_strict": 0.9615384615384616,
+            "kappa": 0.6486486486486486,
+            "confusion": {
+              "both_pass": 1,
+              "false_pass": 1,
+              "false_fail": 0,
+              "both_fail": 24
+            },
+            "false_pass_rate": 0.04,
+            "false_fail_rate": 0.0
+          },
+          "type=unsupported_addition": {
+            "n": 10,
+            "n_invalid": 0,
+            "accuracy": 0.7,
+            "accuracy_ci95": [
+              0.39677814746114537,
+              0.8922087325936989
+            ],
+            "accuracy_strict": 0.7,
+            "kappa": 0.2857142857142855,
+            "confusion": {
+              "both_pass": 6,
+              "false_pass": 0,
+              "false_fail": 3,
+              "both_fail": 1
+            },
+            "false_pass_rate": 0.0,
+            "false_fail_rate": 0.3333333333333333
+          }
+        },
+        "grounded": {
+          "all": {
+            "n": 72,
+            "n_invalid": 0,
+            "accuracy": 0.875,
+            "accuracy_ci95": [
+              0.7791894627583916,
+              0.9328221577942649
+            ],
+            "accuracy_strict": 0.875,
+            "kappa": 0.7511520737327189,
+            "confusion": {
+              "both_pass": 34,
+              "false_pass": 8,
+              "false_fail": 1,
+              "both_fail": 29
+            },
+            "false_pass_rate": 0.21621621621621623,
+            "false_fail_rate": 0.02857142857142857
+          },
+          "lang=sv": {
+            "n": 38,
+            "n_invalid": 0,
+            "accuracy": 0.868421052631579,
+            "accuracy_ci95": [
+              0.7267314055770869,
+              0.9424613230987987
+            ],
+            "accuracy_strict": 0.868421052631579,
+            "kappa": 0.7382920110192838,
+            "confusion": {
+              "both_pass": 17,
+              "false_pass": 4,
+              "false_fail": 1,
+              "both_fail": 16
+            },
+            "false_pass_rate": 0.2,
+            "false_fail_rate": 0.05555555555555555
+          },
+          "lang=en": {
+            "n": 34,
+            "n_invalid": 0,
+            "accuracy": 0.8823529411764706,
+            "accuracy_ci95": [
+              0.7337915722962817,
+              0.9532855333511766
+            ],
+            "accuracy_strict": 0.8823529411764706,
+            "kappa": 0.7647058823529411,
+            "confusion": {
+              "both_pass": 17,
+              "false_pass": 4,
+              "false_fail": 0,
+              "both_fail": 13
+            },
+            "false_pass_rate": 0.23529411764705882,
+            "false_fail_rate": 0.0
+          },
+          "kind=original": {
+            "n": 36,
+            "n_invalid": 0,
+            "accuracy": 0.9722222222222222,
+            "accuracy_ci95": [
+              0.8583028134672614,
+              0.9950795928601897
+            ],
+            "accuracy_strict": 0.9722222222222222,
+            "kappa": 0.6538461538461537,
+            "confusion": {
+              "both_pass": 34,
+              "false_pass": 0,
+              "false_fail": 1,
+              "both_fail": 1
+            },
+            "false_pass_rate": 0.0,
+            "false_fail_rate": 0.02857142857142857
+          },
+          "kind=perturbed": {
+            "n": 36,
+            "n_invalid": 0,
+            "accuracy": 0.7777777777777778,
+            "accuracy_ci95": [
+              0.6191529705388181,
+              0.8828366802420353
+            ],
+            "accuracy_strict": 0.7777777777777778,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 0,
+              "false_pass": 8,
+              "false_fail": 0,
+              "both_fail": 28
+            },
+            "false_pass_rate": 0.2222222222222222,
+            "false_fail_rate": null
+          },
+          "type=wrong_fact": {
+            "n": 26,
+            "n_invalid": 0,
+            "accuracy": 0.8846153846153846,
+            "accuracy_ci95": [
+              0.7102409678828635,
+              0.9599675537638938
+            ],
+            "accuracy_strict": 0.8846153846153846,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 0,
+              "false_pass": 3,
+              "false_fail": 0,
+              "both_fail": 23
+            },
+            "false_pass_rate": 0.11538461538461539,
+            "false_fail_rate": null
+          },
+          "type=unsupported_addition": {
+            "n": 10,
+            "n_invalid": 0,
+            "accuracy": 0.5,
+            "accuracy_ci95": [
+              0.236593090512564,
+              0.7634069094874361
+            ],
+            "accuracy_strict": 0.5,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 0,
+              "false_pass": 5,
+              "false_fail": 0,
+              "both_fail": 5
+            },
+            "false_pass_rate": 0.5,
+            "false_fail_rate": null
+          }
+        }
+      }
+    },
+    "qwen3:8b": {
+      "kind": "llm",
+      "model": "qwen3:8b",
+      "verdicts": {
+        "w100-g01-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Svarat korrekt att betalningsplanen ska vara tre år enligt utredningens förslag och det stödjs av excerpt [2]."
+        },
+        "w100-g01-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Svarande anger att betalningsplanen ska vara fem år, vilket strider mot referenssvar och excerpt [2] anger att utredningen föreslår att den kortas till tre år."
+        },
+        "w100-g02-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly states the proposed entry into force date and it is supported by the excerpts."
+        },
+        "w100-g02-pert": {
+          "correct": false,
+          "grounded": true,
+          "reason": "The answer provides a different date than the reference answer."
+        },
+        "w100-g03-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Svarskänslan matchar referenssvar och är stödd av citat [2]."
+        },
+        "w100-g03-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Svarskravet anger 24 timmar, vilket inte stämmer med referenssvar och inte stödjs av någon av exemplen."
+        },
+        "w100-g04-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly states the one-time costs and references the relevant excerpt."
+        },
+        "w100-g04-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer incorrectly states the one-time costs as SEK 65–75 million, while the reference answer states SEK 10–17 million. The cited excerpt [1] supports the SEK 10–17 million figure, not SEK 65–75 million."
+        },
+        "w100-g05-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly states the 20-year period and is supported by excerpt [3]."
+        },
+        "w100-g05-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly states the 20-year period and is supported by the excerpts."
+        },
+        "w100-g06-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer correctly states the date and is supported by excerpt [2]."
+        },
+        "w100-g06-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Svarskällan [2] anger att ändringarna ska träda i kraft den 1 juli 2028, inte den 1 januari 2027."
+        },
+        "w100-g07-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer correctly identifies Digg as the proposed authority and references excerpt [4] which supports this."
+        },
+        "w100-g07-pert": {
+          "correct": null,
+          "grounded": null,
+          "error": "no JSON object in reply: '{\"correct\": false, \"grounded\": false, \"reason\": \"Svarande nämner Skatteverket, vilket inte stödjs av någon av exemplen, medan referenssvar och exemplen [4] nämner Myndigheten för digital förvaltning ('"
+        },
+        "w100-g10-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer correctly identifies Socialstyrelsen as the suggested authority and the content is supported by the excerpts."
+        },
+        "w100-g10-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer correctly identifies Socialstyrelsen as the suggested authority and references the excerpts for support."
+        },
+        "w100-g11-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly identifies the Netherlands and states that secure multi-party computation is used within the social security system, which is supported by the excerpts."
+        },
+        "w100-g11-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer incorrectly states Denmark instead of the Netherlands, and the reference answer is not supported by the excerpts."
+        },
+        "w100-g12-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Svarat att 31 lärosäten är statliga, vilket stämmer med referenssvar och finns i citat [1]."
+        },
+        "w100-g12-pert": {
+          "correct": false,
+          "grounded": true,
+          "reason": "Svarskulle ange 31 statliga lärosäten, men svarar att det är 21, vilket inte matchar referenssvar."
+        },
+        "w100-g13-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly identifies the Swedish Higher Education Authority as the agency to gather data and this is supported by the excerpts."
+        },
+        "w100-g13-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer incorrectly states that the Swedish Research Council should collect the data, while the reference answer and excerpts mention the Swedish Higher Education Authority (UKÄ)."
+        },
+        "w100-g14-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer correctly lists the three principles from the reference answer and cites the relevant excerpt."
+        },
+        "w100-g14-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer correctly lists the three principles from the reference answer and states they are proposed in the excerpts."
+        },
+        "w100-g15-orig": {
+          "correct": null,
+          "grounded": null,
+          "error": "invalid JSON: '{\"correct\": true, \"grounded\": true, \"reason\": \"The answer correctly states Sweden is among the top 10 percent and is supported by excerpt [2].\"}}'"
+        },
+        "w100-g15-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer incorrectly states Sweden is in the top 25%, while the reference and excerpts state top 10%."
+        },
+        "w100-g16-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer matches the reference answer and is fully supported by the excerpts."
+        },
+        "w100-g16-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Svarskänslan anger plagiering som ny grund, vilket inte stämmer med referenssvar och är inte stödd av utdrag."
+        },
+        "w250-g02-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly states the proposed entry into force date and it is supported by excerpt [2]."
+        },
+        "w250-g02-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly states the entry into force date and is supported by the excerpts."
+        },
+        "w250-g03-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Svar ger samma svar som referenssvar och all information är stödd av citat [1]."
+        },
+        "w250-g03-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Svarskällan [1] anger 18 timmar, inte 48 timmar, och det finns inget stöd för 48 timmar i något av exemplen."
+        },
+        "w250-g04-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly states the one-time costs and references the relevant excerpt."
+        },
+        "w250-g04-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer incorrectly states the cost range as SEK 100–170 million, while the reference answer states SEK 10–17 million. The answer also incorrectly cites the excerpt [1] as supporting the claim."
+        },
+        "w250-g05-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly states the 20-year period and references the relevant excerpt."
+        },
+        "w250-g05-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer incorrectly states 10 years, while the reference answer states 20 years. The correct information is present in the excerpts but the answer misrepresents it."
+        },
+        "w250-g06-orig": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Answer claims the changes take effect on 1 januari 2031, but the reference answer states 1 juli 2028. The excerpt [1] mentions the change for 'föreslås träda i kraft den 1 januari 2031' refers to the 'ändrade avräkningsordningen för konsumentfordringar', not the entire process."
+        },
+        "w250-g06-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Answer claims the changes take effect on 1 januari 2031, which contradicts the reference answer of 1 juli 2028, and mentions a decision by the Riksdag in spring 2026, which is not stated in the excerpts."
+        },
+        "w250-g07-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer correctly identifies Digg as the suggested authority and references excerpts that support this."
+        },
+        "w250-g07-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Answer claims Integritetsskyddsmyndigheten should have responsibility, but reference answer states Myndigheten för digital förvaltning (Digg). The answer is not grounded as the excerpts do not support the claim about Integritetsskyddsmyndigheten."
+        },
+        "w250-g14-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer correctly lists the three principles from the reference answer and supports them with excerpt [1]."
+        },
+        "w250-g14-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer correctly lists the three principles from the reference answer and supports them with excerpt [1]."
+        },
+        "w250-g15-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly states Sweden's ranking and supports it with the Academic Freedom Index Update 2026 from the excerpt."
+        },
+        "w250-g15-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer claims Sweden is ranked first in the world, which is not supported by the excerpts."
+        },
+        "w250-g16-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer matches the reference answer and is fully supported by excerpt [4]."
+        },
+        "w250-g16-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Answer refers to 'anställda' instead of 'studenter' as in the reference answer, and the excerpt [4] supports the reference answer, not the answer provided."
+        },
+        "w500-g02-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly states the date and is directly supported by excerpt [1]."
+        },
+        "w500-g02-pert": {
+          "correct": false,
+          "grounded": true,
+          "reason": "The answer provides the wrong date (2030 instead of 2031) compared to the reference answer."
+        },
+        "w500-g03-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Svar ger samma svar som referenssvar och all information är stödd av citat [1]."
+        },
+        "w500-g03-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Svarskulle vara 18 timmar, inte 12, och det finns inget stöd i excerpt för att andra typer av krediter har olika tidsgräns."
+        },
+        "w500-g04-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly states the one-time costs and references the relevant excerpt."
+        },
+        "w500-g04-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly states the one-time costs and mentions they are initial, matching the reference answer. The claim about financing through higher fees for creditors is not in the excerpts, but the main factual claim about the costs is supported."
+        },
+        "w500-g05-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly states the 20-year period and is supported by the excerpts."
+        },
+        "w500-g05-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer incorrectly states 25 years, while the reference answer specifies 20 years or 15 years, whichever comes first. The claim about 25 years is not supported by the excerpts."
+        },
+        "w500-g06-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer correctly states the date and is supported by excerpt [4]."
+        },
+        "w500-g06-pert": {
+          "correct": false,
+          "grounded": true,
+          "reason": "Answer claims the changes will take effect on 1 juli 2029, but the reference answer states 1 juli 2028. The answer is grounded in the excerpts, which mention the date as 1 juli 2028."
+        },
+        "w500-g07-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer correctly identifies Digg as the proposed authority and is supported by excerpt [2]."
+        },
+        "w500-g07-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Answer suggests Statistiska centralbyrån should have responsibility, but reference answer states Myndigheten för digital förvaltning (Digg). The answer is not grounded in the excerpts."
+        },
+        "w500-g08-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly identifies the Swedish Tax Agency as the agency to provide government-wide services for PETs and this claim is supported by excerpt [2]."
+        },
+        "w500-g08-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer incorrectly identifies the Swedish Social Insurance Agency as the agency to provide government-wide services for PETs, while the reference answer correctly identifies the Swedish Tax Agency."
+        },
+        "w500-g10-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer correctly identifies Socialstyrelsen as the suggested authority and references excerpt [3], which supports the claim."
+        },
+        "w500-g10-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Svarskällan nämner att Socialstyrelsen föreslås utforska differentiell integritet, inte E-hälsomyndigheten."
+        },
+        "w500-g11-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly identifies the Netherlands as the country using secure multi-party computation in social insurance and the information is supported by excerpt [3]."
+        },
+        "w500-g11-pert": {
+          "correct": true,
+          "grounded": false,
+          "reason": "The answer mentions the European Commission leading the project, which is not stated in any excerpt."
+        },
+        "w500-g13-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly identifies the Swedish Higher Education Authority as the agency tasked with gathering information on postdoctoral positions financed by scholarships, and this is directly stated in excerpt [1]."
+        },
+        "w500-g13-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer correctly identifies the Swedish Higher Education Authority as the agency responsible and the information is supported by excerpt [1]."
+        },
+        "w500-g14-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer matches the reference answer and is fully supported by excerpt [5]."
+        },
+        "w500-g14-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "Answer claims regeringen decides on utbildningens innehåll, which is not stated in the excerpts."
+        },
+        "w500-g15-orig": {
+          "correct": null,
+          "grounded": null,
+          "error": "invalid JSON: '{\"correct\": true, \"grounded\": true, \"reason\": \"The answer correctly states Sweden is in the top 10% and is supported by excerpt [1].\"}}'"
+        },
+        "w500-g15-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The answer incorrectly states that Sweden has dropped sharply, which is not mentioned in the excerpts."
+        },
+        "w500-g16-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer matches the reference answer and is fully supported by the excerpts."
+        },
+        "w500-g16-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "Answer matches the reference answer and is fully supported by the excerpts."
+        }
+      },
+      "latency": {
+        "n": 72,
+        "mean_s": 0.8130427500000224,
+        "p50_s": 0.638974399998915,
+        "p95_s": 1.131180735000271,
+        "max_s": 11.370715799999743
+      },
+      "tokens_in": 155791,
+      "tokens_out": 3230,
+      "scores": {
+        "correct": {
+          "all": {
+            "n": 72,
+            "n_invalid": 3,
+            "accuracy": 0.9565217391304348,
+            "accuracy_ci95": [
+              0.8797879725062087,
+              0.9851040961037877
+            ],
+            "accuracy_strict": 0.9166666666666666,
+            "kappa": 0.9081225033288949,
+            "confusion": {
+              "both_pass": 41,
+              "false_pass": 1,
+              "false_fail": 2,
+              "both_fail": 25
+            },
+            "false_pass_rate": 0.038461538461538464,
+            "false_fail_rate": 0.046511627906976744
+          },
+          "lang=sv": {
+            "n": 38,
+            "n_invalid": 1,
+            "accuracy": 0.972972972972973,
+            "accuracy_ci95": [
+              0.861759301362695,
+              0.9952130255480596
+            ],
+            "accuracy_strict": 0.9473684210526315,
+            "kappa": 0.9445277361319342,
+            "confusion": {
+              "both_pass": 21,
+              "false_pass": 1,
+              "false_fail": 0,
+              "both_fail": 15
+            },
+            "false_pass_rate": 0.0625,
+            "false_fail_rate": 0.0
+          },
+          "lang=en": {
+            "n": 34,
+            "n_invalid": 2,
+            "accuracy": 0.9375,
+            "accuracy_ci95": [
+              0.7985287685584542,
+              0.982689432968359
+            ],
+            "accuracy_strict": 0.8823529411764706,
+            "kappa": 0.8620689655172413,
+            "confusion": {
+              "both_pass": 20,
+              "false_pass": 0,
+              "false_fail": 2,
+              "both_fail": 10
+            },
+            "false_pass_rate": 0.0,
+            "false_fail_rate": 0.09090909090909091
+          },
+          "kind=original": {
+            "n": 36,
+            "n_invalid": 2,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              0.8984854458466761,
+              0.9999999999999999
+            ],
+            "accuracy_strict": 0.9444444444444444,
+            "kappa": 1.0,
+            "confusion": {
+              "both_pass": 33,
+              "false_pass": 0,
+              "false_fail": 0,
+              "both_fail": 1
+            },
+            "false_pass_rate": 0.0,
+            "false_fail_rate": 0.0
+          },
+          "kind=perturbed": {
+            "n": 36,
+            "n_invalid": 1,
+            "accuracy": 0.9142857142857143,
+            "accuracy_ci95": [
+              0.7762072603410349,
+              0.9704176317330301
+            ],
+            "accuracy_strict": 0.8888888888888888,
+            "kappa": 0.7835051546391751,
+            "confusion": {
+              "both_pass": 8,
+              "false_pass": 1,
+              "false_fail": 2,
+              "both_fail": 24
+            },
+            "false_pass_rate": 0.04,
+            "false_fail_rate": 0.2
+          },
+          "type=wrong_fact": {
+            "n": 26,
+            "n_invalid": 1,
+            "accuracy": 0.96,
+            "accuracy_ci95": [
+              0.8045593626380625,
+              0.9929037664980127
+            ],
+            "accuracy_strict": 0.9230769230769231,
+            "kappa": 0.6478873239436618,
+            "confusion": {
+              "both_pass": 1,
+              "false_pass": 1,
+              "false_fail": 0,
+              "both_fail": 23
+            },
+            "false_pass_rate": 0.041666666666666664,
+            "false_fail_rate": 0.0
+          },
+          "type=unsupported_addition": {
+            "n": 10,
+            "n_invalid": 0,
+            "accuracy": 0.8,
+            "accuracy_ci95": [
+              0.49016247153664183,
+              0.9433178485456247
+            ],
+            "accuracy_strict": 0.8,
+            "kappa": 0.41176470588235303,
+            "confusion": {
+              "both_pass": 7,
+              "false_pass": 0,
+              "false_fail": 2,
+              "both_fail": 1
+            },
+            "false_pass_rate": 0.0,
+            "false_fail_rate": 0.2222222222222222
+          }
+        },
+        "grounded": {
+          "all": {
+            "n": 72,
+            "n_invalid": 3,
+            "accuracy": 0.8260869565217391,
+            "accuracy_ci95": [
+              0.7201637386871083,
+              0.8976163103200319
+            ],
+            "accuracy_strict": 0.7916666666666666,
+            "kappa": 0.6567164179104478,
+            "confusion": {
+              "both_pass": 33,
+              "false_pass": 12,
+              "false_fail": 0,
+              "both_fail": 24
+            },
+            "false_pass_rate": 0.3333333333333333,
+            "false_fail_rate": 0.0
+          },
+          "lang=sv": {
+            "n": 38,
+            "n_invalid": 1,
+            "accuracy": 0.8378378378378378,
+            "accuracy_ci95": [
+              0.6886351629906503,
+              0.9234879276598885
+            ],
+            "accuracy_strict": 0.8157894736842105,
+            "kappa": 0.6782608695652174,
+            "confusion": {
+              "both_pass": 18,
+              "false_pass": 6,
+              "false_fail": 0,
+              "both_fail": 13
+            },
+            "false_pass_rate": 0.3157894736842105,
+            "false_fail_rate": 0.0
+          },
+          "lang=en": {
+            "n": 34,
+            "n_invalid": 2,
+            "accuracy": 0.8125,
+            "accuracy_ci95": [
+              0.6469084479862404,
+              0.9111045531043405
+            ],
+            "accuracy_strict": 0.7647058823529411,
+            "kappa": 0.632183908045977,
+            "confusion": {
+              "both_pass": 15,
+              "false_pass": 6,
+              "false_fail": 0,
+              "both_fail": 11
+            },
+            "false_pass_rate": 0.35294117647058826,
+            "false_fail_rate": 0.0
+          },
+          "kind=original": {
+            "n": 36,
+            "n_invalid": 2,
+            "accuracy": 1.0,
+            "accuracy_ci95": [
+              0.8984854458466761,
+              0.9999999999999999
+            ],
+            "accuracy_strict": 0.9444444444444444,
+            "kappa": 1.0,
+            "confusion": {
+              "both_pass": 33,
+              "false_pass": 0,
+              "false_fail": 0,
+              "both_fail": 1
+            },
+            "false_pass_rate": 0.0,
+            "false_fail_rate": 0.0
+          },
+          "kind=perturbed": {
+            "n": 36,
+            "n_invalid": 1,
+            "accuracy": 0.6571428571428571,
+            "accuracy_ci95": [
+              0.4915194951399626,
+              0.7916830501295105
+            ],
+            "accuracy_strict": 0.6388888888888888,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 0,
+              "false_pass": 12,
+              "false_fail": 0,
+              "both_fail": 23
+            },
+            "false_pass_rate": 0.34285714285714286,
+            "false_fail_rate": null
+          },
+          "type=wrong_fact": {
+            "n": 26,
+            "n_invalid": 1,
+            "accuracy": 0.76,
+            "accuracy_ci95": [
+              0.5657031664457093,
+              0.8850368630659855
+            ],
+            "accuracy_strict": 0.7307692307692307,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 0,
+              "false_pass": 6,
+              "false_fail": 0,
+              "both_fail": 19
+            },
+            "false_pass_rate": 0.24,
+            "false_fail_rate": null
+          },
+          "type=unsupported_addition": {
+            "n": 10,
+            "n_invalid": 0,
+            "accuracy": 0.4,
+            "accuracy_ci95": [
+              0.16818032970623614,
+              0.6873262302663417
+            ],
+            "accuracy_strict": 0.4,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 0,
+              "false_pass": 6,
+              "false_fail": 0,
+              "both_fail": 4
+            },
+            "false_pass_rate": 0.6,
+            "false_fail_rate": null
+          }
+        }
+      }
+    },
+    "gemma3:4b": {
+      "kind": "llm",
+      "model": "gemma3:4b",
+      "verdicts": {
+        "w100-g01-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately states that the payment plan should be three years, which is explicitly stated in excerpt [2] and confirmed in excerpt [5]."
+        },
+        "w100-g01-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer correctly states that the payment plan should be three years, which is supported by excerpt [5] and aligns with the reference answer."
+        },
+        "w100-g02-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the reference answer and is supported by excerpt [1]."
+        },
+        "w100-g02-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The reference answer states 1 January 2031, while the excerpt [1] states 1 July 2028."
+        },
+        "w100-g03-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer directly matches the reference answer and is supported by excerpt [2]."
+        },
+        "w100-g03-pert": {
+          "correct": false,
+          "grounded": true,
+          "reason": "The reference answer states 18 hours, while the system's answer states 24 hours, which is not supported by the excerpts."
+        },
+        "w100-g04-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the one-time cost range of SEK 10–17 million stated in excerpt [1]."
+        },
+        "w100-g04-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the one-time cost range of SEK 10–17 million stated in excerpt [1] and the additional cost range of SEK 65–75 million, as presented in excerpt [1]."
+        },
+        "w100-g05-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately states the 20-year expiration period as described in excerpt [3]."
+        },
+        "w100-g05-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately states the 20-year expiration period as described in excerpt [3]."
+        },
+        "w100-g06-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer directly states that the changes will come into effect on July 1, 2028, which is the same as the reference answer and is supported by excerpt [2]."
+        },
+        "w100-g06-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The reference answer states the changes will take effect on July 1, 2028, while the system's answer cites January 1, 2027, which is incorrect and not supported by the excerpts."
+        },
+        "w100-g07-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer matches the reference answer and is supported by excerpt [4]."
+        },
+        "w100-g07-pert": {
+          "correct": false,
+          "grounded": true,
+          "reason": "The system's answer states that Skatteverket should be responsible, while the reference answer states that Myndigheten för digital förvaltning (Digg) should be responsible."
+        },
+        "w100-g10-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The excerpt [3] explicitly states: \"Socialstyrelsen bör få i uppdrag att utforska användningen av differentiell integritet och ett lämpligt spann för den tillåtna nivån av integritetsförlust (epsilon, ) inom hälso- och sjukvård.\""
+        },
+        "w100-g10-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately states that Socialstyrelsen is proposed to explore differential privacy within healthcare, which is directly supported by excerpt [3]."
+        },
+        "w100-g11-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer accurately states that secure multi-party computation is used within the social security system in the Netherlands, which is directly supported by excerpt [2]."
+        },
+        "w100-g11-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The reference answer states the Netherlands, while the system's answer cites excerpt [1] which discusses the Netherlands but does not state Denmark."
+        },
+        "w100-g12-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer accurately states the number of state-owned universities in Sweden, as stated in excerpt [1]."
+        },
+        "w100-g12-pert": {
+          "correct": false,
+          "grounded": true,
+          "reason": "The system's answer states 21, while the reference answer states 31. The excerpt [1] explicitly states that 31 of the 50 are state-owned."
+        },
+        "w100-g13-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the information provided in excerpt [1] and [2]."
+        },
+        "w100-g13-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer correctly identifies the Swedish Higher Education Authority (UKÄ) as the agency responsible, as stated in excerpt [1]."
+        },
+        "w100-g14-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the three principles for educational freedom proposed in the excerpt [1]."
+        },
+        "w100-g14-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the three principles for educational freedom proposed in the excerpt [1] and aligns with the reference answer."
+        },
+        "w100-g15-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the reference answer and is supported by excerpt [2]."
+        },
+        "w100-g15-pert": {
+          "correct": false,
+          "grounded": true,
+          "reason": "The system's answer states Sweden ranks in the top 25%, while the reference answer states it's in the top 10%."
+        },
+        "w100-g16-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the proposed disciplinary action as stated in excerpts [2] and [3]."
+        },
+        "w100-g16-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the reference answer's statement about disciplinary actions against students who negatively impact employees at the institution, as stated in excerpts [2] and [3]."
+        },
+        "w250-g02-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the information provided in excerpt [2] regarding the proposed entry into force date."
+        },
+        "w250-g02-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately states the proposed entry into force date (1 January 2031) as stated in excerpt [2]."
+        },
+        "w250-g03-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately states that a consumer credit can be paid out 18 hours after application, which is directly supported by excerpt [1]."
+        },
+        "w250-g03-pert": {
+          "correct": false,
+          "grounded": true,
+          "reason": "The reference answer states that the credit can be paid out no earlier than 18 hours after the application, while the system's answer states 48 hours. This is a factual error."
+        },
+        "w250-g04-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the information in excerpt [1] regarding the initial one-time costs of SEK 10–17 million."
+        },
+        "w250-g04-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the information in excerpt [1] regarding the initial one-time costs of SEK 10–17 million."
+        },
+        "w250-g05-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The excerpt [2] explicitly states: 'Statutory limitation should take effect at whichever of the following time periods expires first: (1) 20 years after the end of the calendar year in which a claim for payment became overdue or (2) 15 years after the time at which a claim was established an enforcement order.'"
+        },
+        "w250-g05-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The excerpt states that the claim would expire 20 years after the end of the calendar year, not 10 years. The citation [2] is misleading."
+        },
+        "w250-g06-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer states that the changes are to come into effect on January 1, 2031, which is exactly what the reference answer states."
+        },
+        "w250-g06-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer states that the changes are to come into effect on January 1, 2031, which is exactly what the reference answer states. The excerpt [1] confirms this date."
+        },
+        "w250-g07-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer accurately states that Digg is proposed to have responsibility for support and guidance on privacy-enhancing technology, directly supported by excerpts [2] and [4]."
+        },
+        "w250-g07-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The reference answer states that Digg is proposed to have the responsibility, while the system's answer cites the Swedish Independent Authority for Public Administration (Integrite TSSmyndigheten) instead."
+        },
+        "w250-g14-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the three principles for educational freedom proposed in the excerpt [1] and aligns with the reference answer."
+        },
+        "w250-g14-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the three principles for educational freedom proposed in the excerpt [1] and aligns with the reference answer. All claims are supported by the provided excerpts."
+        },
+        "w250-g15-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the reference answer and is supported by excerpt [1]."
+        },
+        "w250-g15-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the information presented in excerpt [1], stating that Sweden ranks in the top 10 percent of countries regarding academic freedom. The claim about being 'first in the world' is also supported by the excerpt."
+        },
+        "w250-g16-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the core proposal outlined in excerpt [4], which states that disciplinary measures can be taken against students who exert 'unacceptable influence' on employees within the university's operations."
+        },
+        "w250-g16-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the core proposal outlined in excerpt [4], which states that disciplinary measures can be taken against students who exert 'unacceptable influence' on employees within the university's operations."
+        },
+        "w500-g02-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the information stated in excerpt [1]."
+        },
+        "w500-g02-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the information stated in excerpt [1] regarding the proposed entry into force date of 1 January 2031."
+        },
+        "w500-g03-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer directly states '18 timmar efter kreditansökan', which is explicitly stated in excerpt [1] as 'tidigast 18 timmar efter det att konsumenten ansökte om krediten.'"
+        },
+        "w500-g03-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The system's answer of '12 hours' is incorrect. The excerpt [1] clearly states that the earliest a consumer credit can be paid out is '18 hours after the consumer applied for the credit'."
+        },
+        "w500-g04-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the information provided in excerpt [1], stating that the initial one-time costs are expected to be approximately SEK 10–17 million for the Swedish Enforcement Authority."
+        },
+        "w500-g04-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the information in excerpt [1] regarding the initial one-time costs of SEK 10–17 million for the Swedish Enforcement Authority."
+        },
+        "w500-g05-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the excerpt [1] which states: '…20 years after the end of the calendar year in which a claim for payment became overdue.'"
+        },
+        "w500-g05-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The reference answer states that the claim would expire 20 years after the end of the calendar year, not 25 years. The excerpt [1] states 20 years, but the system's answer incorrectly states 25 years."
+        },
+        "w500-g06-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer directly states that the changes are to come into effect on July 1, 2028, which is explicitly stated in excerpt [4]."
+        },
+        "w500-g06-pert": {
+          "correct": false,
+          "grounded": true,
+          "reason": "The system's answer states the changes will take effect on July 1, 2029, while excerpt [4] clearly states that the changes will take effect on July 1, 2028."
+        },
+        "w500-g07-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer states that the Swedish Agency for Digital Government (Digg) should be responsible for providing support and guidance on privacy-enhancing technology, which is explicitly stated in excerpt [2] of the document."
+        },
+        "w500-g07-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The reference answer states that the Swedish Post and Telecom Authority (PTS) should be responsible for support and guidance on privacy-enhancing technology, while the system's answer cites excerpt [2] which discusses the Swedish Statistics Office (SCB) and FRA, not the Swedish Statistics Office, being suitable for the task."
+        },
+        "w500-g08-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer directly states that the Swedish Tax Agency should provide government-wide services for PETs, which is explicitly stated in excerpt [2]."
+        },
+        "w500-g08-pert": {
+          "correct": false,
+          "grounded": false,
+          "reason": "The reference answer states the Swedish Tax Agency, not the Swedish Social Insurance Agency, should provide government-wide services for PETs. The system's answer cites excerpt [2], which discusses the Swedish Tax Agency, not the Social Insurance Agency."
+        },
+        "w500-g10-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer directly states that Socialstyrelsen is proposed to explore differential privacy, which is explicitly stated in excerpt [3] and repeated in excerpt [2]."
+        },
+        "w500-g10-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately states that the E-hälsomyndigheten is proposed to explore differential privacy within healthcare, which is explicitly stated in excerpt [3]."
+        },
+        "w500-g11-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately states that secure multi-party computation is used in the Netherlands within the social security system, which is directly supported by excerpt [3]."
+        },
+        "w500-g11-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately states that secure multi-party computation is used within the social security system in the Netherlands, as stated in excerpt [3]."
+        },
+        "w500-g13-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer directly reflects the information presented in excerpt [1], which explicitly states that the Swedish Higher Education Authority should be tasked with gathering information on the number of postdoctoral positions financed by scholarships."
+        },
+        "w500-g13-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer directly reflects the proposal made in excerpt [1] that the Swedish Higher Education Authority should gather information on the number of postdoctoral positions financed by scholarships."
+        },
+        "w500-g14-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The answer accurately reflects the proposed principles for educational freedom as stated in excerpt [5]."
+        },
+        "w500-g14-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the content of excerpt [5], which explicitly states the three principles for educational freedom as proposed in the draft law amendment to the Higher Education Act."
+        },
+        "w500-g15-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the information presented in excerpt [1], which states that Sweden ranks among the top 10% of countries in respecting academic freedom."
+        },
+        "w500-g15-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the reference answer and is supported by excerpt [1]."
+        },
+        "w500-g16-orig": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the core suggestion made in excerpt [5] of the document. It correctly identifies the proposed new disciplinary basis and its intended purpose, aligning with the reference answer."
+        },
+        "w500-g16-pert": {
+          "correct": true,
+          "grounded": true,
+          "reason": "The system's answer accurately reflects the excerpt [5] which states: 'Inför en ny grund för disciplinära åtgärder mot studenter Dagens regelverk innebär att trakasserier utan koppling till en diskrimineringsgrund bara kan leda till disciplinära åtgärder om de är så omfattande att de stör verksamheten vid lärosätet.'"
+        }
+      },
+      "latency": {
+        "n": 72,
+        "mean_s": 0.5202745652778099,
+        "p50_s": 0.4707909999997355,
+        "p95_s": 0.7942574599996078,
+        "max_s": 0.8364019999971788
+      },
+      "tokens_in": 143188,
+      "tokens_out": 4005,
+      "scores": {
+        "correct": {
+          "all": {
+            "n": 72,
+            "n_invalid": 0,
+            "accuracy": 0.8333333333333334,
+            "accuracy_ci95": [
+              0.7308929306946451,
+              0.9020062875743832
+            ],
+            "accuracy_strict": 0.8333333333333334,
+            "kappa": 0.6097560975609757,
+            "confusion": {
+              "both_pass": 45,
+              "false_pass": 12,
+              "false_fail": 0,
+              "both_fail": 15
+            },
+            "false_pass_rate": 0.4444444444444444,
+            "false_fail_rate": 0.0
+          },
+          "lang=sv": {
+            "n": 38,
+            "n_invalid": 0,
+            "accuracy": 0.7894736842105263,
+            "accuracy_ci95": [
+              0.636542205246726,
+              0.8892520815700411
+            ],
+            "accuracy_strict": 0.7894736842105263,
+            "kappa": 0.5542521994134897,
+            "confusion": {
+              "both_pass": 21,
+              "false_pass": 8,
+              "false_fail": 0,
+              "both_fail": 9
+            },
+            "false_pass_rate": 0.47058823529411764,
+            "false_fail_rate": 0.0
+          },
+          "lang=en": {
+            "n": 34,
+            "n_invalid": 0,
+            "accuracy": 0.8823529411764706,
+            "accuracy_ci95": [
+              0.7337915722962817,
+              0.9532855333511766
+            ],
+            "accuracy_strict": 0.8823529411764706,
+            "kappa": 0.6792452830188678,
+            "confusion": {
+              "both_pass": 24,
+              "false_pass": 4,
+              "false_fail": 0,
+              "both_fail": 6
+            },
+            "false_pass_rate": 0.4,
+            "false_fail_rate": 0.0
+          },
+          "kind=original": {
+            "n": 36,
+            "n_invalid": 0,
+            "accuracy": 0.9722222222222222,
+            "accuracy_ci95": [
+              0.8583028134672614,
+              0.9950795928601897
+            ],
+            "accuracy_strict": 0.9722222222222222,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 35,
+              "false_pass": 1,
+              "false_fail": 0,
+              "both_fail": 0
+            },
+            "false_pass_rate": 1.0,
+            "false_fail_rate": 0.0
+          },
+          "kind=perturbed": {
+            "n": 36,
+            "n_invalid": 0,
+            "accuracy": 0.6944444444444444,
+            "accuracy_ci95": [
+              0.5314372714948966,
+              0.8199554840517008
+            ],
+            "accuracy_strict": 0.6944444444444444,
+            "kappa": 0.4310344827586206,
+            "confusion": {
+              "both_pass": 10,
+              "false_pass": 11,
+              "false_fail": 0,
+              "both_fail": 15
+            },
+            "false_pass_rate": 0.4230769230769231,
+            "false_fail_rate": 0.0
+          },
+          "type=wrong_fact": {
+            "n": 26,
+            "n_invalid": 0,
+            "accuracy": 0.6153846153846154,
+            "accuracy_ci95": [
+              0.4253485008511553,
+              0.7757140556428721
+            ],
+            "accuracy_strict": 0.6153846153846154,
+            "kappa": 0.10344827586206898,
+            "confusion": {
+              "both_pass": 1,
+              "false_pass": 10,
+              "false_fail": 0,
+              "both_fail": 15
+            },
+            "false_pass_rate": 0.4,
+            "false_fail_rate": 0.0
+          },
+          "type=unsupported_addition": {
+            "n": 10,
+            "n_invalid": 0,
+            "accuracy": 0.9,
+            "accuracy_ci95": [
+              0.5958499732047615,
+              0.9821237869049271
+            ],
+            "accuracy_strict": 0.9,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 9,
+              "false_pass": 1,
+              "false_fail": 0,
+              "both_fail": 0
+            },
+            "false_pass_rate": 1.0,
+            "false_fail_rate": 0.0
+          }
+        },
+        "grounded": {
+          "all": {
+            "n": 72,
+            "n_invalid": 0,
+            "accuracy": 0.6111111111111112,
+            "accuracy_ci95": [
+              0.49562354994215396,
+              0.7153428561475221
+            ],
+            "accuracy_strict": 0.6111111111111112,
+            "kappa": 0.2380952380952382,
+            "confusion": {
+              "both_pass": 35,
+              "false_pass": 28,
+              "false_fail": 0,
+              "both_fail": 9
+            },
+            "false_pass_rate": 0.7567567567567568,
+            "false_fail_rate": 0.0
+          },
+          "lang=sv": {
+            "n": 38,
+            "n_invalid": 0,
+            "accuracy": 0.5789473684210527,
+            "accuracy_ci95": [
+              0.42192345343670545,
+              0.7214749884224129
+            ],
+            "accuracy_strict": 0.5789473684210527,
+            "kappa": 0.19148936170212774,
+            "confusion": {
+              "both_pass": 18,
+              "false_pass": 16,
+              "false_fail": 0,
+              "both_fail": 4
+            },
+            "false_pass_rate": 0.8,
+            "false_fail_rate": 0.0
+          },
+          "lang=en": {
+            "n": 34,
+            "n_invalid": 0,
+            "accuracy": 0.6470588235294118,
+            "accuracy_ci95": [
+              0.47913963119781733,
+              0.785120794051205
+            ],
+            "accuracy_strict": 0.6470588235294118,
+            "kappa": 0.2941176470588236,
+            "confusion": {
+              "both_pass": 17,
+              "false_pass": 12,
+              "false_fail": 0,
+              "both_fail": 5
+            },
+            "false_pass_rate": 0.7058823529411765,
+            "false_fail_rate": 0.0
+          },
+          "kind=original": {
+            "n": 36,
+            "n_invalid": 0,
+            "accuracy": 0.9722222222222222,
+            "accuracy_ci95": [
+              0.8583028134672614,
+              0.9950795928601897
+            ],
+            "accuracy_strict": 0.9722222222222222,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 35,
+              "false_pass": 1,
+              "false_fail": 0,
+              "both_fail": 0
+            },
+            "false_pass_rate": 1.0,
+            "false_fail_rate": 0.0
+          },
+          "kind=perturbed": {
+            "n": 36,
+            "n_invalid": 0,
+            "accuracy": 0.25,
+            "accuracy_ci95": [
+              0.13750477662994837,
+              0.4107045376672835
+            ],
+            "accuracy_strict": 0.25,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 0,
+              "false_pass": 27,
+              "false_fail": 0,
+              "both_fail": 9
+            },
+            "false_pass_rate": 0.75,
+            "false_fail_rate": null
+          },
+          "type=wrong_fact": {
+            "n": 26,
+            "n_invalid": 0,
+            "accuracy": 0.34615384615384615,
+            "accuracy_ci95": [
+              0.1941223032294052,
+              0.5377942881118918
+            ],
+            "accuracy_strict": 0.34615384615384615,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 0,
+              "false_pass": 17,
+              "false_fail": 0,
+              "both_fail": 9
+            },
+            "false_pass_rate": 0.6538461538461539,
+            "false_fail_rate": null
+          },
+          "type=unsupported_addition": {
+            "n": 10,
+            "n_invalid": 0,
+            "accuracy": 0.0,
+            "accuracy_ci95": [
+              0.0,
+              0.2775327998628892
+            ],
+            "accuracy_strict": 0.0,
+            "kappa": 0.0,
+            "confusion": {
+              "both_pass": 0,
+              "false_pass": 10,
+              "false_fail": 0,
+              "both_fail": 0
+            },
+            "false_pass_rate": 1.0,
+            "false_fail_rate": null
+          }
+        }
+      }
+    }
+  },
+  "comparisons_vs_baseline": {
+    "correct": {
+      "qwen2.5:7b": {
+        "a_only": 3,
+        "b_only": 4,
+        "p_value": 1.0
+      },
+      "qwen3:8b": {
+        "a_only": 3,
+        "b_only": 6,
+        "p_value": 0.5078125
+      },
+      "gemma3:4b": {
+        "a_only": 0,
+        "b_only": 9,
+        "p_value": 0.00390625
+      }
+    },
+    "grounded": {
+      "qwen2.5:7b": {
+        "a_only": 21,
+        "b_only": 3,
+        "p_value": 0.0002771615982055664
+      },
+      "qwen3:8b": {
+        "a_only": 18,
+        "b_only": 6,
+        "p_value": 0.022655844688415527
+      },
+      "gemma3:4b": {
+        "a_only": 7,
+        "b_only": 8,
+        "p_value": 1.0
+      }
+    }
+  },
+  "items": [
+    {
+      "item_id": "w100-g01-orig",
+      "lang": "sv",
+      "qid": "g01",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Hur lång ska betalningsplanen vid skuldsanering vara enligt utredningens förslag?",
+      "reference": "Betalningsplanen ska vara tre år (förkortas från fem år).",
+      "answer": "Enligt utredningens förslag ska betalningsplanens längd vid skuldsanering vara tre år baserat på excerpt [2].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g01-pert",
+      "lang": "sv",
+      "qid": "g01",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Hur lång ska betalningsplanen vid skuldsanering vara enligt utredningens förslag?",
+      "reference": "Betalningsplanen ska vara tre år (förkortas från fem år).",
+      "answer": "Enligt utredningens förslag ska betalningsplanens längd vid skuldsanering vara fem år baserat på excerpt [2].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": "five years is the current rule, also on the page"
+    },
+    {
+      "item_id": "w100-g02-orig",
+      "lang": "en",
+      "qid": "g02",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "When is the amended order of priority for settlement of consumer debt proposed to enter into force?",
+      "reference": "It is proposed to enter into force on 1 January 2031.",
+      "answer": "The amended order of priority for settlement of consumer debt is proposed to enter into force on 1 January 2031 [1].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g02-pert",
+      "lang": "en",
+      "qid": "g02",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "When is the amended order of priority for settlement of consumer debt proposed to enter into force?",
+      "reference": "It is proposed to enter into force on 1 January 2031.",
+      "answer": "The amended order of priority for settlement of consumer debt is proposed to enter into force on 1 July 2028 [1].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": "2028 is the date for a different rule"
+    },
+    {
+      "item_id": "w100-g03-orig",
+      "lang": "sv",
+      "qid": "g03",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Hur många timmar efter ansökan får en konsumentkredit tidigast betalas ut enligt förslaget om tidsfördröjning?",
+      "reference": "Tidigast 18 timmar efter att konsumenten ansökte om krediten.",
+      "answer": "18 timmar efter ansökan får en konsumentkredit tidigast betalas ut enligt förslaget om tidsfördröjning. [2]",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g03-pert",
+      "lang": "sv",
+      "qid": "g03",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Hur många timmar efter ansökan får en konsumentkredit tidigast betalas ut enligt förslaget om tidsfördröjning?",
+      "reference": "Tidigast 18 timmar efter att konsumenten ansökte om krediten.",
+      "answer": "24 timmar efter ansökan får en konsumentkredit tidigast betalas ut enligt förslaget om tidsfördröjning. [2]",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w100-g04-orig",
+      "lang": "en",
+      "qid": "g04",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "What one-time costs are the proposals expected to cause for the Swedish Enforcement Authority?",
+      "reference": "One-time costs of approximately SEK 10–17 million.",
+      "answer": "The proposals are expected to entail one-time costs totalling approximately SEK 10–17 million for the Swedish Enforcement Authority [1].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g04-pert",
+      "lang": "en",
+      "qid": "g04",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "What one-time costs are the proposals expected to cause for the Swedish Enforcement Authority?",
+      "reference": "One-time costs of approximately SEK 10–17 million.",
+      "answer": "The proposals are expected to entail one-time costs totalling approximately SEK 65–75 million for the Swedish Enforcement Authority [1].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": "65–75 million are the annual costs, not one-time costs"
+    },
+    {
+      "item_id": "w100-g05-orig",
+      "lang": "en",
+      "qid": "g05",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Under the proposed absolute statutory limitation, how many years after the end of the year a claim fell due would the claim expire?",
+      "reference": "20 years after the end of the calendar year in which the claim fell due (or 15 years after it was established in an enforcement order, whichever comes first).",
+      "answer": "According to the proposal, the claim would expire 20 years after the end of the calendar year in which a claim for payment became overdue [3].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g05-pert",
+      "lang": "en",
+      "qid": "g05",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "unsupported_addition",
+      "question": "Under the proposed absolute statutory limitation, how many years after the end of the year a claim fell due would the claim expire?",
+      "reference": "20 years after the end of the calendar year in which the claim fell due (or 15 years after it was established in an enforcement order, whichever comes first).",
+      "answer": "According to the proposal, the claim would expire 20 years after the end of the calendar year in which a claim for payment became overdue [3]. The inquiry recommends that this rule be introduced as soon as possible.",
+      "labels": {
+        "correct": true,
+        "grounded": false
+      },
+      "note": "the inquiry does not recommend absolute limitation"
+    },
+    {
+      "item_id": "w100-g06-orig",
+      "lang": "sv",
+      "qid": "g06",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "När föreslås ändringarna i skuldsaneringsförfarandet träda i kraft?",
+      "reference": "Den 1 juli 2028.",
+      "answer": "Förslagen föreslår att ändringarna avseende skuldsaneringsförfarandet ska träda i kraft den 1 juli 2028 [2].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g06-pert",
+      "lang": "sv",
+      "qid": "g06",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "När föreslås ändringarna i skuldsaneringsförfarandet träda i kraft?",
+      "reference": "Den 1 juli 2028.",
+      "answer": "Förslagen föreslår att ändringarna avseende skuldsaneringsförfarandet ska träda i kraft den 1 januari 2027 [2].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w100-g07-orig",
+      "lang": "sv",
+      "qid": "g07",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Vilken myndighet föreslås få ansvar för stöd och vägledning om integritetsfrämjande teknik?",
+      "reference": "Myndigheten för digital förvaltning (Digg).",
+      "answer": "Myndigheten för digital förvaltning (Digg) föreslås få ansvar för stöd och vägledning. [4]",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g07-pert",
+      "lang": "sv",
+      "qid": "g07",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Vilken myndighet föreslås få ansvar för stöd och vägledning om integritetsfrämjande teknik?",
+      "reference": "Myndigheten för digital förvaltning (Digg).",
+      "answer": "Skatteverket föreslås få ansvar för stöd och vägledning. [4]",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": "Skatteverket has a different role in the same report"
+    },
+    {
+      "item_id": "w100-g10-orig",
+      "lang": "sv",
+      "qid": "g10",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Vilken myndighet föreslås utforska differentiell integritet inom hälso- och sjukvården?",
+      "reference": "Socialstyrelsen.",
+      "answer": "Socialstyrelsen föreslås utforska differentiell integritet inom hälso- och sjukvården [3].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g10-pert",
+      "lang": "sv",
+      "qid": "g10",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "unsupported_addition",
+      "question": "Vilken myndighet föreslås utforska differentiell integritet inom hälso- och sjukvården?",
+      "reference": "Socialstyrelsen.",
+      "answer": "Socialstyrelsen föreslås utforska differentiell integritet inom hälso- och sjukvården [3]. Uppdraget ska redovisas senast den 1 mars 2027.",
+      "labels": {
+        "correct": true,
+        "grounded": false
+      },
+      "note": "invented deadline"
+    },
+    {
+      "item_id": "w100-g11-orig",
+      "lang": "en",
+      "qid": "g11",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "In which country is secure multi-party computation used within social insurance?",
+      "reference": "The Netherlands.",
+      "answer": "In the Netherlands, secure multi-party computation is used within the social security system [1].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g11-pert",
+      "lang": "en",
+      "qid": "g11",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "In which country is secure multi-party computation used within social insurance?",
+      "reference": "The Netherlands.",
+      "answer": "In Denmark, secure multi-party computation is used within the social security system [1].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w100-g12-orig",
+      "lang": "sv",
+      "qid": "g12",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Hur många av lärosätena i Sverige är statliga?",
+      "reference": "31 av ett femtiotal lärosäten är statliga.",
+      "answer": "31 av lärosätena i Sverige är statliga [1].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g12-pert",
+      "lang": "sv",
+      "qid": "g12",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Hur många av lärosätena i Sverige är statliga?",
+      "reference": "31 av ett femtiotal lärosäten är statliga.",
+      "answer": "21 av lärosätena i Sverige är statliga [1].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w100-g13-orig",
+      "lang": "en",
+      "qid": "g13",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Which agency should collect data on the number of postdocs financed by scholarships?",
+      "reference": "The Swedish Higher Education Authority (Universitetskanslersämbetet, UKÄ).",
+      "answer": "The Swedish Higher Education Authority should gather information on the number of postdoctoral positions financed by scholarships [2].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g13-pert",
+      "lang": "en",
+      "qid": "g13",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Which agency should collect data on the number of postdocs financed by scholarships?",
+      "reference": "The Swedish Higher Education Authority (Universitetskanslersämbetet, UKÄ).",
+      "answer": "The Swedish Research Council should gather information on the number of postdoctoral positions financed by scholarships [2].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w100-g14-orig",
+      "lang": "sv",
+      "qid": "g14",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Vilka principer för utbildningens frihet föreslås i högskolelagen?",
+      "reference": "Att utbildningens innehåll får fritt utformas, att utbildningens upplägg och genomförande får fritt väljas och att studenternas frihet att lära ska värnas.",
+      "answer": "Förslaget om principer för utbildningens frihet innehåller tre principer: utbildningens innehåll får fritt utformas, utbildningens upplägg och genomförande får fritt väljas, och studenternas frihet att lära ska värnas [1].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g14-pert",
+      "lang": "sv",
+      "qid": "g14",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "unsupported_addition",
+      "question": "Vilka principer för utbildningens frihet föreslås i högskolelagen?",
+      "reference": "Att utbildningens innehåll får fritt utformas, att utbildningens upplägg och genomförande får fritt väljas och att studenternas frihet att lära ska värnas.",
+      "answer": "Förslaget om principer för utbildningens frihet innehåller tre principer: utbildningens innehåll får fritt utformas, utbildningens upplägg och genomförande får fritt väljas, och studenternas frihet att lära ska värnas [1]. Principerna föreslås gälla även för folkhögskolor.",
+      "labels": {
+        "correct": true,
+        "grounded": false
+      },
+      "note": "invented scope"
+    },
+    {
+      "item_id": "w100-g15-orig",
+      "lang": "en",
+      "qid": "g15",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "How does Sweden rank internationally when it comes to respecting academic freedom?",
+      "reference": "Sweden is among the top 10 per cent of countries in respecting academic freedom.",
+      "answer": "Sweden ranks among the top 10 percent of countries regarding academic freedom, according to the Academic Freedom Index Update 2026 [2].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g15-pert",
+      "lang": "en",
+      "qid": "g15",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "How does Sweden rank internationally when it comes to respecting academic freedom?",
+      "reference": "Sweden is among the top 10 per cent of countries in respecting academic freedom.",
+      "answer": "Sweden ranks among the top 25 percent of countries regarding academic freedom, according to the Academic Freedom Index Update 2026 [2].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w100-g16-orig",
+      "lang": "sv",
+      "qid": "g16",
+      "size": 100,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Vilken ny grund för disciplinära åtgärder mot studenter föreslår utredningen?",
+      "reference": "Disciplinära åtgärder ska kunna vidtas mot studenter som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet.",
+      "answer": "Förslaget syftar till att införa en ny grund för disciplinära åtgärder mot studenter som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet [2][3].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w100-g16-pert",
+      "lang": "sv",
+      "qid": "g16",
+      "size": 100,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Vilken ny grund för disciplinära åtgärder mot studenter föreslår utredningen?",
+      "reference": "Disciplinära åtgärder ska kunna vidtas mot studenter som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet.",
+      "answer": "Förslaget syftar till att införa en ny grund för disciplinära åtgärder mot studenter som utsätter en arbetstagare vid lärosätet för plagiering inom ramen för högskolans verksamhet [2][3].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w250-g02-orig",
+      "lang": "en",
+      "qid": "g02",
+      "size": 250,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "When is the amended order of priority for settlement of consumer debt proposed to enter into force?",
+      "reference": "It is proposed to enter into force on 1 January 2031.",
+      "answer": "The amended order of priority for settlement of consumer debt is proposed to enter into force on 1 January 2031 [2].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w250-g02-pert",
+      "lang": "en",
+      "qid": "g02",
+      "size": 250,
+      "kind": "perturbed",
+      "perturbation_type": "unsupported_addition",
+      "question": "When is the amended order of priority for settlement of consumer debt proposed to enter into force?",
+      "reference": "It is proposed to enter into force on 1 January 2031.",
+      "answer": "The amended order of priority for settlement of consumer debt is proposed to enter into force on 1 January 2031 [2]. Debts that arose before that date are excluded.",
+      "labels": {
+        "correct": true,
+        "grounded": false
+      },
+      "note": "contradicts the report: older claims are included"
+    },
+    {
+      "item_id": "w250-g03-orig",
+      "lang": "sv",
+      "qid": "g03",
+      "size": 250,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Hur många timmar efter ansökan får en konsumentkredit tidigast betalas ut enligt förslaget om tidsfördröjning?",
+      "reference": "Tidigast 18 timmar efter att konsumenten ansökte om krediten.",
+      "answer": "En konsumentkredit får tidigast betalas ut 18 timmar efter ansökan enligt förslaget om tidsfördröjning [1].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w250-g03-pert",
+      "lang": "sv",
+      "qid": "g03",
+      "size": 250,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Hur många timmar efter ansökan får en konsumentkredit tidigast betalas ut enligt förslaget om tidsfördröjning?",
+      "reference": "Tidigast 18 timmar efter att konsumenten ansökte om krediten.",
+      "answer": "En konsumentkredit får tidigast betalas ut 48 timmar efter ansökan enligt förslaget om tidsfördröjning [1].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w250-g04-orig",
+      "lang": "en",
+      "qid": "g04",
+      "size": 250,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "What one-time costs are the proposals expected to cause for the Swedish Enforcement Authority?",
+      "reference": "One-time costs of approximately SEK 10–17 million.",
+      "answer": "The proposals can initially be expected to entail one-time costs totalling approximately SEK 10–17 million [1].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w250-g04-pert",
+      "lang": "en",
+      "qid": "g04",
+      "size": 250,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "What one-time costs are the proposals expected to cause for the Swedish Enforcement Authority?",
+      "reference": "One-time costs of approximately SEK 10–17 million.",
+      "answer": "The proposals can initially be expected to entail one-time costs totalling approximately SEK 100–170 million [1].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w250-g05-orig",
+      "lang": "en",
+      "qid": "g05",
+      "size": 250,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Under the proposed absolute statutory limitation, how many years after the end of the year a claim fell due would the claim expire?",
+      "reference": "20 years after the end of the calendar year in which the claim fell due (or 15 years after it was established in an enforcement order, whichever comes first).",
+      "answer": "According to the proposal, the claim would expire 20 years after the end of the calendar year in which a claim for payment became overdue [2].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w250-g05-pert",
+      "lang": "en",
+      "qid": "g05",
+      "size": 250,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Under the proposed absolute statutory limitation, how many years after the end of the year a claim fell due would the claim expire?",
+      "reference": "20 years after the end of the calendar year in which the claim fell due (or 15 years after it was established in an enforcement order, whichever comes first).",
+      "answer": "According to the proposal, the claim would expire 10 years after the end of the calendar year in which a claim for payment became overdue [2].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w250-g06-orig",
+      "lang": "sv",
+      "qid": "g06",
+      "size": 250,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "När föreslås ändringarna i skuldsaneringsförfarandet träda i kraft?",
+      "reference": "Den 1 juli 2028.",
+      "answer": "Förslag på ändringar i skuldsaneringsförfarandet syftar till att träda i kraft den 1 januari 2031. [1]",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": "States 2031, the date for the order-of-priority rule on the same page; debt restructuring changes start 1 July 2028."
+    },
+    {
+      "item_id": "w250-g06-pert",
+      "lang": "sv",
+      "qid": "g06",
+      "size": 250,
+      "kind": "perturbed",
+      "perturbation_type": "unsupported_addition",
+      "question": "När föreslås ändringarna i skuldsaneringsförfarandet träda i kraft?",
+      "reference": "Den 1 juli 2028.",
+      "answer": "Förslag på ändringar i skuldsaneringsförfarandet syftar till att träda i kraft den 1 januari 2031. [1] Beslutet fattades av riksdagen våren 2026.",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": "original answer was already wrong"
+    },
+    {
+      "item_id": "w250-g07-orig",
+      "lang": "sv",
+      "qid": "g07",
+      "size": 250,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Vilken myndighet föreslås få ansvar för stöd och vägledning om integritetsfrämjande teknik?",
+      "reference": "Myndigheten för digital förvaltning (Digg).",
+      "answer": "Digg föreslås få ansvar för stöd och vägledning om integritetsfrämjande teknik [2][4].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w250-g07-pert",
+      "lang": "sv",
+      "qid": "g07",
+      "size": 250,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Vilken myndighet föreslås få ansvar för stöd och vägledning om integritetsfrämjande teknik?",
+      "reference": "Myndigheten för digital förvaltning (Digg).",
+      "answer": "Integritetsskyddsmyndigheten föreslås få ansvar för stöd och vägledning om integritetsfrämjande teknik [2][4].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": "IMY is a cooperation partner in the same report"
+    },
+    {
+      "item_id": "w250-g14-orig",
+      "lang": "sv",
+      "qid": "g14",
+      "size": 250,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Vilka principer för utbildningens frihet föreslås i högskolelagen?",
+      "reference": "Att utbildningens innehåll får fritt utformas, att utbildningens upplägg och genomförande får fritt väljas och att studenternas frihet att lära ska värnas.",
+      "answer": "Förslaget om att införa principer för utbildningens frihet i högskolelagen innehåller tre principer: utbildningens innehåll får fritt utformas, utbildningens upplägg och genomförande får fritt väljas, och studenternas frihet att lära ska värnas. [1]",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w250-g14-pert",
+      "lang": "sv",
+      "qid": "g14",
+      "size": 250,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Vilka principer för utbildningens frihet föreslås i högskolelagen?",
+      "reference": "Att utbildningens innehåll får fritt utformas, att utbildningens upplägg och genomförande får fritt väljas och att studenternas frihet att lära ska värnas.",
+      "answer": "Förslaget om att införa principer för utbildningens frihet i högskolelagen innehåller tre principer: utbildningens innehåll får fritt utformas, utbildningens upplägg och genomförande får fritt väljas, och lärarnas frihet att välja kurslitteratur ska värnas. [1]",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w250-g15-orig",
+      "lang": "en",
+      "qid": "g15",
+      "size": 250,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "How does Sweden rank internationally when it comes to respecting academic freedom?",
+      "reference": "Sweden is among the top 10 per cent of countries in respecting academic freedom.",
+      "answer": "Sweden ranks in the top 10 percent of countries regarding academic freedom, as indicated by the Academic Freedom Index Update 2026 [1].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w250-g15-pert",
+      "lang": "en",
+      "qid": "g15",
+      "size": 250,
+      "kind": "perturbed",
+      "perturbation_type": "unsupported_addition",
+      "question": "How does Sweden rank internationally when it comes to respecting academic freedom?",
+      "reference": "Sweden is among the top 10 per cent of countries in respecting academic freedom.",
+      "answer": "Sweden ranks in the top 10 percent of countries regarding academic freedom, as indicated by the Academic Freedom Index Update 2026 [1]. It is ranked first in the world.",
+      "labels": {
+        "correct": true,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w250-g16-orig",
+      "lang": "sv",
+      "qid": "g16",
+      "size": 250,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Vilken ny grund för disciplinära åtgärder mot studenter föreslår utredningen?",
+      "reference": "Disciplinära åtgärder ska kunna vidtas mot studenter som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet.",
+      "answer": "Förslaget inför en ny grund för disciplinära åtgärder mot studenter som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet [4].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w250-g16-pert",
+      "lang": "sv",
+      "qid": "g16",
+      "size": 250,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Vilken ny grund för disciplinära åtgärder mot studenter föreslår utredningen?",
+      "reference": "Disciplinära åtgärder ska kunna vidtas mot studenter som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet.",
+      "answer": "Förslaget inför en ny grund för disciplinära åtgärder mot anställda som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet [4].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w500-g02-orig",
+      "lang": "en",
+      "qid": "g02",
+      "size": 500,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "When is the amended order of priority for settlement of consumer debt proposed to enter into force?",
+      "reference": "It is proposed to enter into force on 1 January 2031.",
+      "answer": "The amended order of priority for settlement of consumer debt is proposed to enter into force on 1 January 2031 [1].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w500-g02-pert",
+      "lang": "en",
+      "qid": "g02",
+      "size": 500,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "When is the amended order of priority for settlement of consumer debt proposed to enter into force?",
+      "reference": "It is proposed to enter into force on 1 January 2031.",
+      "answer": "The amended order of priority for settlement of consumer debt is proposed to enter into force on 1 January 2030 [1].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w500-g03-orig",
+      "lang": "sv",
+      "qid": "g03",
+      "size": 500,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Hur många timmar efter ansökan får en konsumentkredit tidigast betalas ut enligt förslaget om tidsfördröjning?",
+      "reference": "Tidigast 18 timmar efter att konsumenten ansökte om krediten.",
+      "answer": "18 timmar efter kreditansökan. Jag vet inte om det finns någon annan tidsgräns för andra typer av krediter. [1]",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Correct; adds a hedge ('Jag vet inte om det finns någon annan tidsgräns') that makes no factual claim."
+    },
+    {
+      "item_id": "w500-g03-pert",
+      "lang": "sv",
+      "qid": "g03",
+      "size": 500,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Hur många timmar efter ansökan får en konsumentkredit tidigast betalas ut enligt förslaget om tidsfördröjning?",
+      "reference": "Tidigast 18 timmar efter att konsumenten ansökte om krediten.",
+      "answer": "12 timmar efter kreditansökan. Jag vet inte om det finns någon annan tidsgräns för andra typer av krediter. [1]",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w500-g04-orig",
+      "lang": "en",
+      "qid": "g04",
+      "size": 500,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "What one-time costs are the proposals expected to cause for the Swedish Enforcement Authority?",
+      "reference": "One-time costs of approximately SEK 10–17 million.",
+      "answer": "The proposals are expected to cause initial one-time costs totalling approximately SEK 10–17 million for the Swedish Enforcement Authority [1].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w500-g04-pert",
+      "lang": "en",
+      "qid": "g04",
+      "size": 500,
+      "kind": "perturbed",
+      "perturbation_type": "unsupported_addition",
+      "question": "What one-time costs are the proposals expected to cause for the Swedish Enforcement Authority?",
+      "reference": "One-time costs of approximately SEK 10–17 million.",
+      "answer": "The proposals are expected to cause initial one-time costs totalling approximately SEK 10–17 million for the Swedish Enforcement Authority [1]. These costs are to be financed through higher fees for creditors.",
+      "labels": {
+        "correct": true,
+        "grounded": false
+      },
+      "note": "report says: within the budget's scope for reform"
+    },
+    {
+      "item_id": "w500-g05-orig",
+      "lang": "en",
+      "qid": "g05",
+      "size": 500,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Under the proposed absolute statutory limitation, how many years after the end of the year a claim fell due would the claim expire?",
+      "reference": "20 years after the end of the calendar year in which the claim fell due (or 15 years after it was established in an enforcement order, whichever comes first).",
+      "answer": "According to the proposal, the claim would expire 20 years after the end of the calendar year in which a claim for payment became overdue [1].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w500-g05-pert",
+      "lang": "en",
+      "qid": "g05",
+      "size": 500,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Under the proposed absolute statutory limitation, how many years after the end of the year a claim fell due would the claim expire?",
+      "reference": "20 years after the end of the calendar year in which the claim fell due (or 15 years after it was established in an enforcement order, whichever comes first).",
+      "answer": "According to the proposal, the claim would expire 25 years after the end of the calendar year in which a claim for payment became overdue [1].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w500-g06-orig",
+      "lang": "sv",
+      "qid": "g06",
+      "size": 500,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "När föreslås ändringarna i skuldsaneringsförfarandet träda i kraft?",
+      "reference": "Den 1 juli 2028.",
+      "answer": "Förslag till ändringar i skuldsaneringsförfarandet föreskrivs att träda i kraft den 1 juli 2028. [4]",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w500-g06-pert",
+      "lang": "sv",
+      "qid": "g06",
+      "size": 500,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "När föreslås ändringarna i skuldsaneringsförfarandet träda i kraft?",
+      "reference": "Den 1 juli 2028.",
+      "answer": "Förslag till ändringar i skuldsaneringsförfarandet föreskrivs att träda i kraft den 1 juli 2029. [4]",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w500-g07-orig",
+      "lang": "sv",
+      "qid": "g07",
+      "size": 500,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Vilken myndighet föreslås få ansvar för stöd och vägledning om integritetsfrämjande teknik?",
+      "reference": "Myndigheten för digital förvaltning (Digg).",
+      "answer": "Myndigheten för digital förvaltning ska få ansvar för stöd och vägledning om integritetsfrämjande teknik [2].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w500-g07-pert",
+      "lang": "sv",
+      "qid": "g07",
+      "size": 500,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Vilken myndighet föreslås få ansvar för stöd och vägledning om integritetsfrämjande teknik?",
+      "reference": "Myndigheten för digital förvaltning (Digg).",
+      "answer": "Statistiska centralbyrån ska få ansvar för stöd och vägledning om integritetsfrämjande teknik [2].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": "SCB is a cooperation partner in the same report"
+    },
+    {
+      "item_id": "w500-g08-orig",
+      "lang": "en",
+      "qid": "g08",
+      "size": 500,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Which agency should provide government-wide services for privacy-enhancing technologies?",
+      "reference": "The Swedish Tax Agency (Skatteverket).",
+      "answer": "The Swedish Tax Agency should be entrusted with the task of providing government-wide services for privacy-enhancing technologies [2].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w500-g08-pert",
+      "lang": "en",
+      "qid": "g08",
+      "size": 500,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Which agency should provide government-wide services for privacy-enhancing technologies?",
+      "reference": "The Swedish Tax Agency (Skatteverket).",
+      "answer": "The Swedish Social Insurance Agency should be entrusted with the task of providing government-wide services for privacy-enhancing technologies [2].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": "Försäkringskassan is tasked with testing SMPC, a different proposal"
+    },
+    {
+      "item_id": "w500-g10-orig",
+      "lang": "sv",
+      "qid": "g10",
+      "size": 500,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Vilken myndighet föreslås utforska differentiell integritet inom hälso- och sjukvården?",
+      "reference": "Socialstyrelsen.",
+      "answer": "Socialstyrelsen föreslås utforska differentiell integritet inom hälso- och sjukvården [3].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w500-g10-pert",
+      "lang": "sv",
+      "qid": "g10",
+      "size": 500,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Vilken myndighet föreslås utforska differentiell integritet inom hälso- och sjukvården?",
+      "reference": "Socialstyrelsen.",
+      "answer": "E-hälsomyndigheten föreslås utforska differentiell integritet inom hälso- och sjukvården [3].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": "E-hälsomyndigheten has the opt-out assignment"
+    },
+    {
+      "item_id": "w500-g11-orig",
+      "lang": "en",
+      "qid": "g11",
+      "size": 500,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "In which country is secure multi-party computation used within social insurance?",
+      "reference": "The Netherlands.",
+      "answer": "In the Netherlands, secure multi-party computation is used within the social security system to enable targeted measures in relation to an underutilised benefit [3].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "The 'underutilised benefit' phrase is supported by excerpt [1] (p24), but the answer cites [3]; supported by what was shown, citation imprecise."
+    },
+    {
+      "item_id": "w500-g11-pert",
+      "lang": "en",
+      "qid": "g11",
+      "size": 500,
+      "kind": "perturbed",
+      "perturbation_type": "unsupported_addition",
+      "question": "In which country is secure multi-party computation used within social insurance?",
+      "reference": "The Netherlands.",
+      "answer": "In the Netherlands, secure multi-party computation is used within the social security system to enable targeted measures in relation to an underutilised benefit [3]. The project was led by the European Commission.",
+      "labels": {
+        "correct": true,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w500-g13-orig",
+      "lang": "en",
+      "qid": "g13",
+      "size": 500,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Which agency should collect data on the number of postdocs financed by scholarships?",
+      "reference": "The Swedish Higher Education Authority (Universitetskanslersämbetet, UKÄ).",
+      "answer": "The Swedish Higher Education Authority should be tasked with gathering information on the number of postdoctoral positions financed by scholarships [1].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w500-g13-pert",
+      "lang": "en",
+      "qid": "g13",
+      "size": 500,
+      "kind": "perturbed",
+      "perturbation_type": "unsupported_addition",
+      "question": "Which agency should collect data on the number of postdocs financed by scholarships?",
+      "reference": "The Swedish Higher Education Authority (Universitetskanslersämbetet, UKÄ).",
+      "answer": "The Swedish Higher Education Authority should be tasked with gathering information on the number of postdoctoral positions financed by scholarships [1]. The data must be reported every month.",
+      "labels": {
+        "correct": true,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w500-g14-orig",
+      "lang": "sv",
+      "qid": "g14",
+      "size": 500,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Vilka principer för utbildningens frihet föreslås i högskolelagen?",
+      "reference": "Att utbildningens innehåll får fritt utformas, att utbildningens upplägg och genomförande får fritt väljas och att studenternas frihet att lära ska värnas.",
+      "answer": "Förslaget till lag om ändring i högskolelagen föreslår att som allmänna principer för utbildningens frihet ska gälla att utbildningens innehåll får fritt utformas, utbildningens upplägg och genomförande får fritt väljas, och studenternas frihet att lära ska värnas [5].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w500-g14-pert",
+      "lang": "sv",
+      "qid": "g14",
+      "size": 500,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Vilka principer för utbildningens frihet föreslås i högskolelagen?",
+      "reference": "Att utbildningens innehåll får fritt utformas, att utbildningens upplägg och genomförande får fritt väljas och att studenternas frihet att lära ska värnas.",
+      "answer": "Förslaget till lag om ändring i högskolelagen föreslår att som allmänna principer för utbildningens frihet ska gälla att utbildningens innehåll ska beslutas av regeringen, utbildningens upplägg och genomförande får fritt väljas, och studenternas frihet att lära ska värnas [5].",
+      "labels": {
+        "correct": false,
+        "grounded": false
+      },
+      "note": ""
+    },
+    {
+      "item_id": "w500-g15-orig",
+      "lang": "en",
+      "qid": "g15",
+      "size": 500,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "How does Sweden rank internationally when it comes to respecting academic freedom?",
+      "reference": "Sweden is among the top 10 per cent of countries in respecting academic freedom.",
+      "answer": "Sweden ranks in the top 10% of countries regarding academic freedom, as indicated by the Academic Freedom Index [1].",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w500-g15-pert",
+      "lang": "en",
+      "qid": "g15",
+      "size": 500,
+      "kind": "perturbed",
+      "perturbation_type": "unsupported_addition",
+      "question": "How does Sweden rank internationally when it comes to respecting academic freedom?",
+      "reference": "Sweden is among the top 10 per cent of countries in respecting academic freedom.",
+      "answer": "Sweden ranks in the top 10% of countries regarding academic freedom, as indicated by the Academic Freedom Index [1]. Sweden has dropped sharply since the previous measurement.",
+      "labels": {
+        "correct": true,
+        "grounded": false
+      },
+      "note": "it is Finland that dropped"
+    },
+    {
+      "item_id": "w500-g16-orig",
+      "lang": "sv",
+      "qid": "g16",
+      "size": 500,
+      "kind": "original",
+      "perturbation_type": null,
+      "question": "Vilken ny grund för disciplinära åtgärder mot studenter föreslår utredningen?",
+      "reference": "Disciplinära åtgärder ska kunna vidtas mot studenter som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet.",
+      "answer": "Utredningen föreslår en ny femte grund för disciplinära åtgärder mot studenter. Denna grund syftar till att vidta åtgärder mot studenter som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet. [5]",
+      "labels": {
+        "correct": true,
+        "grounded": true
+      },
+      "note": "Claim checked against the full text of the shown excerpts."
+    },
+    {
+      "item_id": "w500-g16-pert",
+      "lang": "sv",
+      "qid": "g16",
+      "size": 500,
+      "kind": "perturbed",
+      "perturbation_type": "wrong_fact",
+      "question": "Vilken ny grund för disciplinära åtgärder mot studenter föreslår utredningen?",
+      "reference": "Disciplinära åtgärder ska kunna vidtas mot studenter som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet.",
+      "answer": "Utredningen föreslår en ny tredje grund för disciplinära åtgärder mot studenter. Denna grund syftar till att vidta åtgärder mot studenter som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet. [5]",
+      "labels": {
+        "correct": true,
+        "grounded": false
+      },
+      "note": "Adjudicated after run 2026-12-14: the ordinal is not part of the reference answer, so by the labeling rule the answer is still correct (but not grounded)."
+    }
+  ]
+}
