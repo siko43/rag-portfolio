@@ -1,0 +1,2095 @@
+{
+  "meta": {
+    "started_utc": "2026-12-14T12:14:43+00:00",
+    "duration_s": 114.474056,
+    "git_commit": "a186bccde3596d449b227a806f3ef2d234ed222b",
+    "llm_provider": "ollama",
+    "llm_model": "qwen2.5:7b",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "answer_k": 5,
+    "n_golden": 20,
+    "n_answerable": 16,
+    "n_dev": 8,
+    "documents": [
+      "SOU 2026:44",
+      "SOU 2026:57",
+      "SOU 2026:43"
+    ],
+    "machine": "Windows AMD64",
+    "python": "3.11.13"
+  },
+  "configs": [
+    {
+      "chunk_size_words": 100,
+      "overlap_words": 20,
+      "n_chunks": 4950,
+      "index_build_s": null,
+      "retrieval": {
+        "vector": {
+          "all": {
+            "hit@1": 0.75,
+            "hit@3": 0.9375,
+            "hit@5": 1.0,
+            "mrr": 0.859375
+          },
+          "sv": {
+            "hit@1": 0.5,
+            "hit@3": 0.875,
+            "hit@5": 1.0,
+            "mrr": 0.71875
+          },
+          "en": {
+            "hit@1": 1.0,
+            "hit@3": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "bm25": {
+          "hit@1": 0.875,
+          "hit@3": 0.875,
+          "hit@5": 1.0,
+          "mrr": 0.903125
+        },
+        "vector_latency": {
+          "n": 20,
+          "mean_s": 0.4294012799999791,
+          "p50_s": 0.014842949999774646,
+          "p95_s": 0.4342748349998887,
+          "max_s": 8.289107300000069
+        },
+        "bm25_latency": {
+          "n": 20,
+          "mean_s": 0.010729225000022779,
+          "p50_s": 0.010347700000011173,
+          "p95_s": 0.013567769999690426,
+          "max_s": 0.013742000000092958
+        }
+      },
+      "threshold": {
+        "value": 0.8673918843269348,
+        "dev_answerable_scores": [
+          0.922352135181427,
+          0.8807320594787598,
+          0.9182534217834473,
+          0.8494659066200256
+        ],
+        "dev_unanswerable_scores": [
+          0.8540517091751099,
+          0.8499239087104797,
+          0.8517009615898132,
+          0.8100781440734863
+        ]
+      },
+      "questions": [
+        {
+          "id": "g01",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.9088776707649231,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p101",
+            "SOU_2026_43_overskuldsattning.pdf:p16",
+            "SOU_2026_43_overskuldsattning.pdf:p148",
+            "SOU_2026_43_overskuldsattning.pdf:p104",
+            "SOU_2026_43_overskuldsattning.pdf:p423"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p147",
+            "SOU_2026_43_overskuldsattning.pdf:p147",
+            "SOU_2026_43_overskuldsattning.pdf:p150",
+            "SOU_2026_43_overskuldsattning.pdf:p417",
+            "SOU_2026_43_overskuldsattning.pdf:p103"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 8.289107300000069,
+          "answer": "Enligt utredningens förslag ska betalningsplanens längd vid skuldsanering vara tre år baserat på excerpt [2].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p16"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 5.8106354000001375
+        },
+        {
+          "id": "g02",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.9249475002288818,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p23",
+            "SOU_2026_43_overskuldsattning.pdf:p23",
+            "SOU_2026_43_overskuldsattning.pdf:p21",
+            "SOU_2026_43_overskuldsattning.pdf:p23",
+            "SOU_2026_43_overskuldsattning.pdf:p23"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p23",
+            "SOU_2026_43_overskuldsattning.pdf:p23",
+            "SOU_2026_43_overskuldsattning.pdf:p21",
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p23"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.014707299999827228,
+          "answer": "The amended order of priority for settlement of consumer debt is proposed to enter into force on 1 January 2031 [1].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p23"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.40231349999976374
+        },
+        {
+          "id": "g03",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.9159649610519409,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p443",
+            "SOU_2026_43_overskuldsattning.pdf:p458",
+            "SOU_2026_43_overskuldsattning.pdf:p443",
+            "SOU_2026_43_overskuldsattning.pdf:p476",
+            "SOU_2026_43_overskuldsattning.pdf:p346"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p344",
+            "SOU_2026_43_overskuldsattning.pdf:p443",
+            "SOU_2026_43_overskuldsattning.pdf:p458",
+            "SOU_2026_43_overskuldsattning.pdf:p336",
+            "SOU_2026_43_overskuldsattning.pdf:p19"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.015274899999894842,
+          "answer": "18 timmar efter ansökan får en konsumentkredit tidigast betalas ut enligt förslaget om tidsfördröjning. [2]",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p458"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.6061116000000766
+        },
+        {
+          "id": "g04",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.9147031307220459,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p22",
+            "SOU_2026_43_overskuldsattning.pdf:p386",
+            "SOU_2026_43_overskuldsattning.pdf:p26"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p27",
+            "SOU_2026_43_overskuldsattning.pdf:p22",
+            "SOU_2026_43_overskuldsattning.pdf:p21",
+            "SOU_2026_43_overskuldsattning.pdf:p26"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.01359039999988454,
+          "answer": "The proposals are expected to entail one-time costs totalling approximately SEK 10–17 million for the Swedish Enforcement Authority [1].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p24"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.45310209999979634
+        },
+        {
+          "id": "g05",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8985223174095154,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_43_overskuldsattning.pdf:p27",
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_43_overskuldsattning.pdf:p26"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_43_overskuldsattning.pdf:p26",
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_43_overskuldsattning.pdf:p26"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.018120200000339537,
+          "answer": "According to the proposal, the claim would expire 20 years after the end of the calendar year in which a claim for payment became overdue [3].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p25"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.4023928999999953
+        },
+        {
+          "id": "g06",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.8907390832901001,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p433",
+            "SOU_2026_43_overskuldsattning.pdf:p17",
+            "SOU_2026_43_overskuldsattning.pdf:p60",
+            "SOU_2026_43_overskuldsattning.pdf:p357",
+            "SOU_2026_43_overskuldsattning.pdf:p453"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p17",
+            "SOU_2026_43_overskuldsattning.pdf:p351",
+            "SOU_2026_43_overskuldsattning.pdf:p17",
+            "SOU_2026_43_overskuldsattning.pdf:p352",
+            "SOU_2026_43_overskuldsattning.pdf:p17"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.013915400000314548,
+          "answer": "Förslagen föreslår att ändringarna avseende skuldsaneringsförfarandet ska träda i kraft den 1 juli 2028 [2].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p17"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.7007346000000325
+        },
+        {
+          "id": "g07",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.9299377202987671,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p149",
+            "SOU_2026_44_datadelning.pdf:p197",
+            "SOU_2026_44_datadelning.pdf:p196",
+            "SOU_2026_44_datadelning.pdf:p19",
+            "SOU_2026_44_datadelning.pdf:p149"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p197",
+            "SOU_2026_44_datadelning.pdf:p193",
+            "SOU_2026_44_datadelning.pdf:p216",
+            "SOU_2026_44_datadelning.pdf:p216",
+            "SOU_2026_44_datadelning.pdf:p19"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.01458360000015091,
+          "answer": "Myndigheten för digital förvaltning (Digg) föreslås få ansvar för stöd och vägledning. [4]",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_44_datadelning.pdf:p19"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.5433752999997523
+        },
+        {
+          "id": "g08",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8643035888671875,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p27",
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p27"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p27",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p27",
+            "SOU_2026_44_datadelning.pdf:p27"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.013735099999848899,
+          "answer": "I don't know",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.012332700000115437
+        },
+        {
+          "id": "g09",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8626792430877686,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p25",
+            "SOU_2026_44_datadelning.pdf:p312",
+            "SOU_2026_44_datadelning.pdf:p23",
+            "SOU_2026_44_datadelning.pdf:p372",
+            "SOU_2026_44_datadelning.pdf:p25"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p25",
+            "SOU_2026_44_datadelning.pdf:p312",
+            "SOU_2026_44_datadelning.pdf:p26",
+            "SOU_2026_44_datadelning.pdf:p25",
+            "SOU_2026_44_datadelning.pdf:p372"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.013890799999899173,
+          "answer": "I don't know",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.0124815000003764
+        },
+        {
+          "id": "g10",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.8968793153762817,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p21",
+            "SOU_2026_44_datadelning.pdf:p291",
+            "SOU_2026_44_datadelning.pdf:p244",
+            "SOU_2026_44_datadelning.pdf:p21",
+            "SOU_2026_44_datadelning.pdf:p286"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p286",
+            "SOU_2026_44_datadelning.pdf:p291",
+            "SOU_2026_44_datadelning.pdf:p21",
+            "SOU_2026_44_datadelning.pdf:p21",
+            "SOU_2026_44_datadelning.pdf:p284"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.017580100000031962,
+          "answer": "Socialstyrelsen föreslås utforska differentiell integritet inom hälso- och sjukvården [3].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_44_datadelning.pdf:p244"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.5692536999999902
+        },
+        {
+          "id": "g11",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8851742744445801,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p29",
+            "SOU_2026_44_datadelning.pdf:p127"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p23",
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p28"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.020862599999873055,
+          "answer": "In the Netherlands, secure multi-party computation is used within the social security system [1].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_44_datadelning.pdf:p24"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.36994060000006357
+        },
+        {
+          "id": "g12",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.8734853267669678,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p18",
+            "SOU_2026_57_akademisk_frihet.pdf:p321",
+            "SOU_2026_57_akademisk_frihet.pdf:p119",
+            "SOU_2026_57_akademisk_frihet.pdf:p62",
+            "SOU_2026_57_akademisk_frihet.pdf:p324"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p18",
+            "SOU_2026_57_akademisk_frihet.pdf:p94",
+            "SOU_2026_57_akademisk_frihet.pdf:p180",
+            "SOU_2026_44_datadelning.pdf:p313",
+            "SOU_2026_57_akademisk_frihet.pdf:p313"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.019234899999901245,
+          "answer": "31 av lärosätena i Sverige är statliga [1].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_57_akademisk_frihet.pdf:p18"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.42206549999991694
+        },
+        {
+          "id": "g13",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8877270221710205,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p35",
+            "SOU_2026_57_akademisk_frihet.pdf:p35",
+            "SOU_2026_57_akademisk_frihet.pdf:p312",
+            "SOU_2026_44_datadelning.pdf:p26",
+            "SOU_2026_44_datadelning.pdf:p28"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p35",
+            "SOU_2026_57_akademisk_frihet.pdf:p35",
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p26",
+            "SOU_2026_44_datadelning.pdf:p27"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.016440899999906833,
+          "answer": "The Swedish Higher Education Authority should gather information on the number of postdoctoral positions financed by scholarships [2].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_57_akademisk_frihet.pdf:p35"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.3805779999997867
+        },
+        {
+          "id": "g14",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.9134218692779541,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p20",
+            "SOU_2026_57_akademisk_frihet.pdf:p259",
+            "SOU_2026_57_akademisk_frihet.pdf:p261",
+            "SOU_2026_57_akademisk_frihet.pdf:p20",
+            "SOU_2026_57_akademisk_frihet.pdf:p162"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p20",
+            "SOU_2026_57_akademisk_frihet.pdf:p20",
+            "SOU_2026_57_akademisk_frihet.pdf:p257",
+            "SOU_2026_57_akademisk_frihet.pdf:p261",
+            "SOU_2026_57_akademisk_frihet.pdf:p345"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.014966999999614927,
+          "answer": "Förslaget om principer för utbildningens frihet innehåller tre principer: utbildningens innehåll får fritt utformas, utbildningens upplägg och genomförande får fritt väljas, och studenternas frihet att lära ska värnas [1].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_57_akademisk_frihet.pdf:p20"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.8651829000000362
+        },
+        {
+          "id": "g15",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8925608396530151,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p29",
+            "SOU_2026_57_akademisk_frihet.pdf:p177",
+            "SOU_2026_57_akademisk_frihet.pdf:p28",
+            "SOU_2026_57_akademisk_frihet.pdf:p27",
+            "SOU_2026_57_akademisk_frihet.pdf:p27"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p29",
+            "SOU_2026_57_akademisk_frihet.pdf:p33",
+            "SOU_2026_57_akademisk_frihet.pdf:p33",
+            "SOU_2026_57_akademisk_frihet.pdf:p34",
+            "SOU_2026_57_akademisk_frihet.pdf:p28"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.01776079999990543,
+          "answer": "Sweden ranks among the top 10 percent of countries regarding academic freedom, according to the Academic Freedom Index Update 2026 [2].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_57_akademisk_frihet.pdf:p177"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.4466659999998228
+        },
+        {
+          "id": "g16",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.9072495102882385,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p339",
+            "SOU_2026_57_akademisk_frihet.pdf:p22",
+            "SOU_2026_57_akademisk_frihet.pdf:p283",
+            "SOU_2026_57_akademisk_frihet.pdf:p22",
+            "SOU_2026_57_akademisk_frihet.pdf:p278"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p22",
+            "SOU_2026_57_akademisk_frihet.pdf:p279",
+            "SOU_2026_57_akademisk_frihet.pdf:p283",
+            "SOU_2026_57_akademisk_frihet.pdf:p278",
+            "SOU_2026_57_akademisk_frihet.pdf:p22"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.016886300000351184,
+          "answer": "Förslaget syftar till att införa en ny grund för disciplinära åtgärder mot studenter som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet [2][3].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_57_akademisk_frihet.pdf:p22",
+            "SOU_2026_57_akademisk_frihet.pdf:p283"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.8338283999996747
+        },
+        {
+          "id": "g17",
+          "lang": "sv",
+          "answerable": false,
+          "top_score": 0.8407822847366333,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p183",
+            "SOU_2026_44_datadelning.pdf:p175",
+            "SOU_2026_44_datadelning.pdf:p383",
+            "SOU_2026_44_datadelning.pdf:p267",
+            "SOU_2026_44_datadelning.pdf:p365"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p20",
+            "SOU_2026_44_datadelning.pdf:p20",
+            "SOU_2026_44_datadelning.pdf:p21",
+            "SOU_2026_43_overskuldsattning.pdf:p17",
+            "SOU_2026_44_datadelning.pdf:p241"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.014718899999934365,
+          "answer": "Jag vet inte",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.013656799999807845
+        },
+        {
+          "id": "g18",
+          "lang": "sv",
+          "answerable": false,
+          "top_score": 0.8568477034568787,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p192",
+            "SOU_2026_44_datadelning.pdf:p47",
+            "SOU_2026_44_datadelning.pdf:p192",
+            "SOU_2026_44_datadelning.pdf:p194",
+            "SOU_2026_44_datadelning.pdf:p349"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p109",
+            "SOU_2026_44_datadelning.pdf:p374",
+            "SOU_2026_44_datadelning.pdf:p192",
+            "SOU_2026_44_datadelning.pdf:p205",
+            "SOU_2026_44_datadelning.pdf:p287"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.014662900000075751,
+          "answer": "Jag vet inte",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.010892799999965064
+        },
+        {
+          "id": "g19",
+          "lang": "en",
+          "answerable": false,
+          "top_score": 0.8397026062011719,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_44_datadelning.pdf:p29",
+            "SOU_2026_57_akademisk_frihet.pdf:p35",
+            "SOU_2026_44_datadelning.pdf:p343"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p30",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_57_akademisk_frihet.pdf:p36",
+            "SOU_2026_57_akademisk_frihet.pdf:p35",
+            "SOU_2026_57_akademisk_frihet.pdf:p29"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.014390199999979814,
+          "answer": "I don't know",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.011435899999924004
+        },
+        {
+          "id": "g20",
+          "lang": "en",
+          "answerable": false,
+          "top_score": 0.853532612323761,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p78",
+            "SOU_2026_44_datadelning.pdf:p79",
+            "SOU_2026_44_datadelning.pdf:p79",
+            "SOU_2026_44_datadelning.pdf:p77",
+            "SOU_2026_44_datadelning.pdf:p95"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p26",
+            "SOU_2026_44_datadelning.pdf:p26",
+            "SOU_2026_44_datadelning.pdf:p25",
+            "SOU_2026_44_datadelning.pdf:p29",
+            "SOU_2026_44_datadelning.pdf:p79"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.013595999999779451,
+          "answer": "I don't know",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.010864400000173191
+        }
+      ],
+      "answers": {
+        "citation_correct_rate": 0.875,
+        "key_facts_rate": 0.875,
+        "false_refusal_rate": 0.125,
+        "correct_refusal_rate": 1.0,
+        "refusal_reasons": {
+          "low_score": 6
+        },
+        "end_to_end_latency": {
+          "n": 20,
+          "mean_s": 0.6438922299999603,
+          "p50_s": 0.4122291999999561,
+          "p95_s": 1.1124555250000447,
+          "max_s": 5.8106354000001375
+        },
+        "llm_calls": 14,
+        "tokens_in": 16728,
+        "tokens_out": 515,
+        "cost_usd": 0.0
+      }
+    },
+    {
+      "chunk_size_words": 250,
+      "overlap_words": 50,
+      "n_chunks": 2251,
+      "index_build_s": null,
+      "retrieval": {
+        "vector": {
+          "all": {
+            "hit@1": 0.8125,
+            "hit@3": 0.9375,
+            "hit@5": 0.9375,
+            "mrr": 0.8645833333333334
+          },
+          "sv": {
+            "hit@1": 0.625,
+            "hit@3": 0.875,
+            "hit@5": 0.875,
+            "mrr": 0.7291666666666666
+          },
+          "en": {
+            "hit@1": 1.0,
+            "hit@3": 1.0,
+            "hit@5": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "bm25": {
+          "hit@1": 0.75,
+          "hit@3": 0.8125,
+          "hit@5": 0.9375,
+          "mrr": 0.8125
+        },
+        "vector_latency": {
+          "n": 20,
+          "mean_s": 0.011759045000007972,
+          "p50_s": 0.011557450000054814,
+          "p95_s": 0.013271719999761445,
+          "max_s": 0.013804100000015751
+        },
+        "bm25_latency": {
+          "n": 20,
+          "mean_s": 0.0051899649999768375,
+          "p50_s": 0.0053766499997891515,
+          "p95_s": 0.006068830000049275,
+          "max_s": 0.00645699999995486
+        }
+      },
+      "threshold": {
+        "value": 0.8760263025760651,
+        "dev_answerable_scores": [
+          0.9187334775924683,
+          0.9069966077804565,
+          0.9041857719421387,
+          0.8325967788696289
+        ],
+        "dev_unanswerable_scores": [
+          0.8416969776153564,
+          0.8478668332099915,
+          0.8394531607627869,
+          0.8133739233016968
+        ]
+      },
+      "questions": [
+        {
+          "id": "g01",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.9100857973098755,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p16",
+            "SOU_2026_43_overskuldsattning.pdf:p103",
+            "SOU_2026_43_overskuldsattning.pdf:p104",
+            "SOU_2026_43_overskuldsattning.pdf:p148",
+            "SOU_2026_43_overskuldsattning.pdf:p374"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p147",
+            "SOU_2026_43_overskuldsattning.pdf:p103",
+            "SOU_2026_43_overskuldsattning.pdf:p99",
+            "SOU_2026_43_overskuldsattning.pdf:p148",
+            "SOU_2026_43_overskuldsattning.pdf:p147"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.011664000000109809,
+          "answer": "Jag vet inte",
+          "refused": true,
+          "refusal_reason": "no_valid_citation",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.566484599999967
+        },
+        {
+          "id": "g02",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.9143325686454773,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p23",
+            "SOU_2026_43_overskuldsattning.pdf:p23",
+            "SOU_2026_43_overskuldsattning.pdf:p21",
+            "SOU_2026_43_overskuldsattning.pdf:p27",
+            "SOU_2026_43_overskuldsattning.pdf:p24"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p23",
+            "SOU_2026_43_overskuldsattning.pdf:p23",
+            "SOU_2026_43_overskuldsattning.pdf:p21",
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p25"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.0127053999999589,
+          "answer": "The amended order of priority for settlement of consumer debt is proposed to enter into force on 1 January 2031 [2].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p23"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.5127631000000292
+        },
+        {
+          "id": "g03",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.9144910573959351,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p458",
+            "SOU_2026_43_overskuldsattning.pdf:p19",
+            "SOU_2026_43_overskuldsattning.pdf:p346",
+            "SOU_2026_43_overskuldsattning.pdf:p447",
+            "SOU_2026_43_overskuldsattning.pdf:p344"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p19",
+            "SOU_2026_43_overskuldsattning.pdf:p458",
+            "SOU_2026_43_overskuldsattning.pdf:p344",
+            "SOU_2026_43_overskuldsattning.pdf:p19",
+            "SOU_2026_43_overskuldsattning.pdf:p345"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.012819400000353198,
+          "answer": "En konsumentkredit får tidigast betalas ut 18 timmar efter ansökan enligt förslaget om tidsfördröjning [1].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p458"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.7898184999999103
+        },
+        {
+          "id": "g04",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.9350551962852478,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p22",
+            "SOU_2026_43_overskuldsattning.pdf:p26",
+            "SOU_2026_43_overskuldsattning.pdf:p389"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p22",
+            "SOU_2026_43_overskuldsattning.pdf:p27",
+            "SOU_2026_43_overskuldsattning.pdf:p21"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.013804100000015751,
+          "answer": "The proposals can initially be expected to entail one-time costs totalling approximately SEK 10–17 million [1].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p24"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.5769565999999031
+        },
+        {
+          "id": "g05",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8939765691757202,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_43_overskuldsattning.pdf:p26",
+            "SOU_2026_43_overskuldsattning.pdf:p26",
+            "SOU_2026_43_overskuldsattning.pdf:p27"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_43_overskuldsattning.pdf:p26",
+            "SOU_2026_43_overskuldsattning.pdf:p27",
+            "SOU_2026_43_overskuldsattning.pdf:p26"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.01252969999995912,
+          "answer": "According to the proposal, the claim would expire 20 years after the end of the calendar year in which a claim for payment became overdue [2].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p25"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.5211553000003732
+        },
+        {
+          "id": "g06",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.8860381841659546,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p17",
+            "SOU_2026_43_overskuldsattning.pdf:p439",
+            "SOU_2026_43_overskuldsattning.pdf:p60",
+            "SOU_2026_43_overskuldsattning.pdf:p453",
+            "SOU_2026_43_overskuldsattning.pdf:p16"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p17",
+            "SOU_2026_43_overskuldsattning.pdf:p351",
+            "SOU_2026_43_overskuldsattning.pdf:p17",
+            "SOU_2026_43_overskuldsattning.pdf:p352",
+            "SOU_2026_43_overskuldsattning.pdf:p433"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.01096670000015365,
+          "answer": "Förslag på ändringar i skuldsaneringsförfarandet syftar till att träda i kraft den 1 januari 2031. [1]",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p17"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": false,
+          "total_s": 0.7084171000001334
+        },
+        {
+          "id": "g07",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.9252241849899292,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p149",
+            "SOU_2026_44_datadelning.pdf:p194",
+            "SOU_2026_44_datadelning.pdf:p197",
+            "SOU_2026_44_datadelning.pdf:p194",
+            "SOU_2026_44_datadelning.pdf:p202"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p197",
+            "SOU_2026_44_datadelning.pdf:p203",
+            "SOU_2026_44_datadelning.pdf:p216",
+            "SOU_2026_44_datadelning.pdf:p194",
+            "SOU_2026_44_datadelning.pdf:p193"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.011045799999919836,
+          "answer": "Digg föreslås få ansvar för stöd och vägledning om integritetsfrämjande teknik [2][4].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_44_datadelning.pdf:p194",
+            "SOU_2026_44_datadelning.pdf:p194"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.7358088000000862
+        },
+        {
+          "id": "g08",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8498507738113403,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p27",
+            "SOU_2026_44_datadelning.pdf:p27",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p24"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p27",
+            "SOU_2026_44_datadelning.pdf:p27",
+            "SOU_2026_44_datadelning.pdf:p29",
+            "SOU_2026_44_datadelning.pdf:p372"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.010495200000150362,
+          "answer": "I don't know",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.013014300000122603
+        },
+        {
+          "id": "g09",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8349542021751404,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p25",
+            "SOU_2026_44_datadelning.pdf:p312",
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p27",
+            "SOU_2026_44_datadelning.pdf:p365"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p25",
+            "SOU_2026_44_datadelning.pdf:p26",
+            "SOU_2026_44_datadelning.pdf:p372",
+            "SOU_2026_44_datadelning.pdf:p23",
+            "SOU_2026_44_datadelning.pdf:p312"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.01324369999974806,
+          "answer": "I don't know",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.013349199999993289
+        },
+        {
+          "id": "g10",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.8661901950836182,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p244",
+            "SOU_2026_44_datadelning.pdf:p21",
+            "SOU_2026_44_datadelning.pdf:p245",
+            "SOU_2026_44_datadelning.pdf:p291",
+            "SOU_2026_44_datadelning.pdf:p137"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p244",
+            "SOU_2026_44_datadelning.pdf:p286",
+            "SOU_2026_44_datadelning.pdf:p291",
+            "SOU_2026_44_datadelning.pdf:p21",
+            "SOU_2026_44_datadelning.pdf:p284"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.012645400000110385,
+          "answer": "Jag vet inte",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.012114300000121148
+        },
+        {
+          "id": "g11",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8689842820167542,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p29",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p309"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p23",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p29"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.011291899999832822,
+          "answer": "I don't know",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.011430399999881047
+        },
+        {
+          "id": "g12",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.8592689633369446,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p180",
+            "SOU_2026_57_akademisk_frihet.pdf:p120",
+            "SOU_2026_57_akademisk_frihet.pdf:p248",
+            "SOU_2026_57_akademisk_frihet.pdf:p310",
+            "SOU_2026_57_akademisk_frihet.pdf:p296"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p55",
+            "SOU_2026_44_datadelning.pdf:p313",
+            "SOU_2026_57_akademisk_frihet.pdf:p90",
+            "SOU_2026_57_akademisk_frihet.pdf:p313",
+            "SOU_2026_57_akademisk_frihet.pdf:p120"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.011103299999831506,
+          "answer": "Jag vet inte",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.011187499999778083
+        },
+        {
+          "id": "g13",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.850399911403656,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p35",
+            "SOU_2026_44_datadelning.pdf:p26",
+            "SOU_2026_57_akademisk_frihet.pdf:p340",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p28"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p35",
+            "SOU_2026_44_datadelning.pdf:p27",
+            "SOU_2026_43_overskuldsattning.pdf:p26",
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p26"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.011057400000026973,
+          "answer": "I don't know",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.01239450000002762
+        },
+        {
+          "id": "g14",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.9023175835609436,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p20",
+            "SOU_2026_57_akademisk_frihet.pdf:p314",
+            "SOU_2026_57_akademisk_frihet.pdf:p259",
+            "SOU_2026_57_akademisk_frihet.pdf:p257",
+            "SOU_2026_57_akademisk_frihet.pdf:p185"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p20",
+            "SOU_2026_57_akademisk_frihet.pdf:p261",
+            "SOU_2026_57_akademisk_frihet.pdf:p359",
+            "SOU_2026_57_akademisk_frihet.pdf:p257",
+            "SOU_2026_57_akademisk_frihet.pdf:p260"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.010321500000372907,
+          "answer": "Förslaget om att införa principer för utbildningens frihet i högskolelagen innehåller tre principer: utbildningens innehåll får fritt utformas, utbildningens upplägg och genomförande får fritt väljas, och studenternas frihet att lära ska värnas. [1]",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_57_akademisk_frihet.pdf:p20"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 1.053585000000112
+        },
+        {
+          "id": "g15",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8799247741699219,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p177",
+            "SOU_2026_57_akademisk_frihet.pdf:p28",
+            "SOU_2026_57_akademisk_frihet.pdf:p29",
+            "SOU_2026_57_akademisk_frihet.pdf:p162",
+            "SOU_2026_57_akademisk_frihet.pdf:p178"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p29",
+            "SOU_2026_57_akademisk_frihet.pdf:p31",
+            "SOU_2026_57_akademisk_frihet.pdf:p33",
+            "SOU_2026_57_akademisk_frihet.pdf:p28",
+            "SOU_2026_57_akademisk_frihet.pdf:p34"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.011646200000086537,
+          "answer": "Sweden ranks in the top 10 percent of countries regarding academic freedom, as indicated by the Academic Freedom Index Update 2026 [1].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_57_akademisk_frihet.pdf:p177"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.6888463000000229
+        },
+        {
+          "id": "g16",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.8915691375732422,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p341",
+            "SOU_2026_57_akademisk_frihet.pdf:p279",
+            "SOU_2026_57_akademisk_frihet.pdf:p22",
+            "SOU_2026_57_akademisk_frihet.pdf:p283",
+            "SOU_2026_57_akademisk_frihet.pdf:p350"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p279",
+            "SOU_2026_57_akademisk_frihet.pdf:p22",
+            "SOU_2026_57_akademisk_frihet.pdf:p279",
+            "SOU_2026_57_akademisk_frihet.pdf:p332",
+            "SOU_2026_57_akademisk_frihet.pdf:p341"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.011503199999879143,
+          "answer": "Förslaget inför en ny grund för disciplinära åtgärder mot studenter som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet [4].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_57_akademisk_frihet.pdf:p283"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.8239705999999387
+        },
+        {
+          "id": "g17",
+          "lang": "sv",
+          "answerable": false,
+          "top_score": 0.8381252288818359,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p174",
+            "SOU_2026_44_datadelning.pdf:p175",
+            "SOU_2026_44_datadelning.pdf:p184",
+            "SOU_2026_44_datadelning.pdf:p59",
+            "SOU_2026_44_datadelning.pdf:p217"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p17",
+            "SOU_2026_44_datadelning.pdf:p21",
+            "SOU_2026_57_akademisk_frihet.pdf:p19",
+            "SOU_2026_44_datadelning.pdf:p199",
+            "SOU_2026_57_akademisk_frihet.pdf:p22"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.011555500000213215,
+          "answer": "Jag vet inte",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.012335299999904237
+        },
+        {
+          "id": "g18",
+          "lang": "sv",
+          "answerable": false,
+          "top_score": 0.8535533547401428,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p293",
+            "SOU_2026_44_datadelning.pdf:p109",
+            "SOU_2026_44_datadelning.pdf:p192",
+            "SOU_2026_44_datadelning.pdf:p111",
+            "SOU_2026_44_datadelning.pdf:p275"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p109",
+            "SOU_2026_44_datadelning.pdf:p374",
+            "SOU_2026_44_datadelning.pdf:p192",
+            "SOU_2026_44_datadelning.pdf:p110",
+            "SOU_2026_44_datadelning.pdf:p195"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.01064349999978731,
+          "answer": "Jag vet inte",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.011878499999966152
+        },
+        {
+          "id": "g19",
+          "lang": "en",
+          "answerable": false,
+          "top_score": 0.8173573017120361,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p35",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p25",
+            "SOU_2026_44_datadelning.pdf:p94"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_57_akademisk_frihet.pdf:p35",
+            "SOU_2026_57_akademisk_frihet.pdf:p31",
+            "SOU_2026_43_overskuldsattning.pdf:p21",
+            "SOU_2026_57_akademisk_frihet.pdf:p29"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.011559399999896414,
+          "answer": "I don't know",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.012209200000143028
+        },
+        {
+          "id": "g20",
+          "lang": "en",
+          "answerable": false,
+          "top_score": 0.855338454246521,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p78",
+            "SOU_2026_44_datadelning.pdf:p79",
+            "SOU_2026_44_datadelning.pdf:p79",
+            "SOU_2026_44_datadelning.pdf:p89",
+            "SOU_2026_44_datadelning.pdf:p77"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p26",
+            "SOU_2026_44_datadelning.pdf:p29",
+            "SOU_2026_44_datadelning.pdf:p25",
+            "SOU_2026_44_datadelning.pdf:p79",
+            "SOU_2026_44_datadelning.pdf:p27"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.012579599999753555,
+          "answer": "I don't know",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.012250100000073871
+        }
+      ],
+      "answers": {
+        "citation_correct_rate": 0.5625,
+        "key_facts_rate": 0.5,
+        "false_refusal_rate": 0.4375,
+        "correct_refusal_rate": 1.0,
+        "refusal_reasons": {
+          "no_valid_citation": 1,
+          "low_score": 10
+        },
+        "end_to_end_latency": {
+          "n": 20,
+          "mean_s": 0.35499846000002433,
+          "p50_s": 0.26305615000001126,
+          "p95_s": 0.8354513199999475,
+          "max_s": 1.053585000000112
+        },
+        "llm_calls": 10,
+        "tokens_in": 18413,
+        "tokens_out": 410,
+        "cost_usd": 0.0
+      }
+    },
+    {
+      "chunk_size_words": 500,
+      "overlap_words": 100,
+      "n_chunks": 1272,
+      "index_build_s": null,
+      "retrieval": {
+        "vector": {
+          "all": {
+            "hit@1": 0.5625,
+            "hit@3": 0.8125,
+            "hit@5": 0.9375,
+            "mrr": 0.715625
+          },
+          "sv": {
+            "hit@1": 0.25,
+            "hit@3": 0.625,
+            "hit@5": 0.875,
+            "mrr": 0.49375
+          },
+          "en": {
+            "hit@1": 0.875,
+            "hit@3": 1.0,
+            "hit@5": 1.0,
+            "mrr": 0.9375
+          }
+        },
+        "bm25": {
+          "hit@1": 0.6875,
+          "hit@3": 0.8125,
+          "hit@5": 0.9375,
+          "mrr": 0.78125
+        },
+        "vector_latency": {
+          "n": 20,
+          "mean_s": 0.012942244999885588,
+          "p50_s": 0.012503250000008848,
+          "p95_s": 0.01559127999987595,
+          "max_s": 0.015999400000055175
+        },
+        "bm25_latency": {
+          "n": 20,
+          "mean_s": 0.003318159999980708,
+          "p50_s": 0.0031162999998741725,
+          "p95_s": 0.004360345000054623,
+          "max_s": 0.005267500000172731
+        }
+      },
+      "threshold": {
+        "value": 0.8299846351146698,
+        "dev_answerable_scores": [
+          0.9032537937164307,
+          0.846508800983429,
+          0.887621283531189,
+          0.8329511880874634
+        ],
+        "dev_unanswerable_scores": [
+          0.8270180821418762,
+          0.8514281511306763,
+          0.8394531607627869,
+          0.8131598830223083
+        ]
+      },
+      "questions": [
+        {
+          "id": "g01",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.9015712738037109,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p103",
+            "SOU_2026_43_overskuldsattning.pdf:p139",
+            "SOU_2026_43_overskuldsattning.pdf:p101",
+            "SOU_2026_43_overskuldsattning.pdf:p138",
+            "SOU_2026_43_overskuldsattning.pdf:p74"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p139",
+            "SOU_2026_43_overskuldsattning.pdf:p147",
+            "SOU_2026_43_overskuldsattning.pdf:p99",
+            "SOU_2026_43_overskuldsattning.pdf:p148",
+            "SOU_2026_43_overskuldsattning.pdf:p103"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.01422839999986536,
+          "answer": "Jag vet inte",
+          "refused": true,
+          "refusal_reason": "no_valid_citation",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 1.0358790000000226
+        },
+        {
+          "id": "g02",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.9065108299255371,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p23",
+            "SOU_2026_43_overskuldsattning.pdf:p21",
+            "SOU_2026_43_overskuldsattning.pdf:p27",
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p25"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p23",
+            "SOU_2026_43_overskuldsattning.pdf:p21",
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_43_overskuldsattning.pdf:p27"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.01501479999978983,
+          "answer": "The amended order of priority for settlement of consumer debt is proposed to enter into force on 1 January 2031 [1].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p23"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.5989344999998139
+        },
+        {
+          "id": "g03",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.9139496088027954,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p458",
+            "SOU_2026_43_overskuldsattning.pdf:p346",
+            "SOU_2026_43_overskuldsattning.pdf:p344",
+            "SOU_2026_43_overskuldsattning.pdf:p338",
+            "SOU_2026_43_overskuldsattning.pdf:p443"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p19",
+            "SOU_2026_43_overskuldsattning.pdf:p458",
+            "SOU_2026_43_overskuldsattning.pdf:p345",
+            "SOU_2026_43_overskuldsattning.pdf:p344",
+            "SOU_2026_43_overskuldsattning.pdf:p443"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.015569799999866518,
+          "answer": "18 timmar efter kreditansökan. Jag vet inte om det finns någon annan tidsgräns för andra typer av krediter. [1]",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p458"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.9357589000001099
+        },
+        {
+          "id": "g04",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8754088282585144,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p22",
+            "SOU_2026_43_overskuldsattning.pdf:p389",
+            "SOU_2026_43_overskuldsattning.pdf:p388",
+            "SOU_2026_57_akademisk_frihet.pdf:p35"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p22",
+            "SOU_2026_43_overskuldsattning.pdf:p26",
+            "SOU_2026_43_overskuldsattning.pdf:p27",
+            "SOU_2026_43_overskuldsattning.pdf:p21"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.015999400000055175,
+          "answer": "The proposals are expected to cause initial one-time costs totalling approximately SEK 10–17 million for the Swedish Enforcement Authority [1].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p24"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.8483390000001236
+        },
+        {
+          "id": "g05",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8771432042121887,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_43_overskuldsattning.pdf:p26",
+            "SOU_2026_43_overskuldsattning.pdf:p27",
+            "SOU_2026_43_overskuldsattning.pdf:p436",
+            "SOU_2026_43_overskuldsattning.pdf:p474"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p25",
+            "SOU_2026_43_overskuldsattning.pdf:p26",
+            "SOU_2026_43_overskuldsattning.pdf:p27",
+            "SOU_2026_43_overskuldsattning.pdf:p23",
+            "SOU_2026_43_overskuldsattning.pdf:p22"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.012602899999819783,
+          "answer": "According to the proposal, the claim would expire 20 years after the end of the calendar year in which a claim for payment became overdue [1].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p25"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.8354537999998684
+        },
+        {
+          "id": "g06",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.8723846673965454,
+          "vector_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p423",
+            "SOU_2026_43_overskuldsattning.pdf:p60",
+            "SOU_2026_43_overskuldsattning.pdf:p352",
+            "SOU_2026_43_overskuldsattning.pdf:p43",
+            "SOU_2026_43_overskuldsattning.pdf:p44"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p17",
+            "SOU_2026_43_overskuldsattning.pdf:p351",
+            "SOU_2026_43_overskuldsattning.pdf:p352",
+            "SOU_2026_43_overskuldsattning.pdf:p433",
+            "SOU_2026_43_overskuldsattning.pdf:p392"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.012001300000065385,
+          "answer": "Förslag till ändringar i skuldsaneringsförfarandet föreskrivs att träda i kraft den 1 juli 2028. [4]",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_43_overskuldsattning.pdf:p43"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.9770078999999896
+        },
+        {
+          "id": "g07",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.9086962342262268,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p197",
+            "SOU_2026_44_datadelning.pdf:p194",
+            "SOU_2026_44_datadelning.pdf:p202",
+            "SOU_2026_44_datadelning.pdf:p196",
+            "SOU_2026_44_datadelning.pdf:p203"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p197",
+            "SOU_2026_44_datadelning.pdf:p203",
+            "SOU_2026_44_datadelning.pdf:p216",
+            "SOU_2026_44_datadelning.pdf:p194",
+            "SOU_2026_44_datadelning.pdf:p193"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.013328600000022561,
+          "answer": "Myndigheten för digital förvaltning ska få ansvar för stöd och vägledning om integritetsfrämjande teknik [2].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_44_datadelning.pdf:p194"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 1.04760830000032
+        },
+        {
+          "id": "g08",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8491716384887695,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p27",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p23",
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p29"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p27",
+            "SOU_2026_44_datadelning.pdf:p29",
+            "SOU_2026_44_datadelning.pdf:p23",
+            "SOU_2026_44_datadelning.pdf:p26"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.011952599999858649,
+          "answer": "The Swedish Tax Agency should be entrusted with the task of providing government-wide services for privacy-enhancing technologies [2].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_44_datadelning.pdf:p28"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.6265814999997019
+        },
+        {
+          "id": "g09",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8265451192855835,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p25",
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p23",
+            "SOU_2026_44_datadelning.pdf:p379",
+            "SOU_2026_44_datadelning.pdf:p365"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p25",
+            "SOU_2026_44_datadelning.pdf:p26",
+            "SOU_2026_44_datadelning.pdf:p372",
+            "SOU_2026_44_datadelning.pdf:p23",
+            "SOU_2026_43_overskuldsattning.pdf:p296"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.012403600000197912,
+          "answer": "I don't know",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.01307749999978114
+        },
+        {
+          "id": "g10",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.8677570819854736,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p244",
+            "SOU_2026_44_datadelning.pdf:p21",
+            "SOU_2026_44_datadelning.pdf:p245",
+            "SOU_2026_44_datadelning.pdf:p291",
+            "SOU_2026_44_datadelning.pdf:p125"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p244",
+            "SOU_2026_44_datadelning.pdf:p286",
+            "SOU_2026_44_datadelning.pdf:p291",
+            "SOU_2026_44_datadelning.pdf:p21",
+            "SOU_2026_44_datadelning.pdf:p284"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.012351399999715795,
+          "answer": "Socialstyrelsen föreslås utforska differentiell integritet inom hälso- och sjukvården [3].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_44_datadelning.pdf:p245"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.9856946999998399
+        },
+        {
+          "id": "g11",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8483967781066895,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p29",
+            "SOU_2026_44_datadelning.pdf:p94",
+            "SOU_2026_44_datadelning.pdf:p309",
+            "SOU_2026_44_datadelning.pdf:p28"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p23",
+            "SOU_2026_44_datadelning.pdf:p24",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p29",
+            "SOU_2026_44_datadelning.pdf:p26"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.013054399999873567,
+          "answer": "In the Netherlands, secure multi-party computation is used within the social security system to enable targeted measures in relation to an underutilised benefit [3].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_44_datadelning.pdf:p94"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.797982100000354
+        },
+        {
+          "id": "g12",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.8201754093170166,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p238",
+            "SOU_2026_57_akademisk_frihet.pdf:p55",
+            "SOU_2026_57_akademisk_frihet.pdf:p119",
+            "SOU_2026_57_akademisk_frihet.pdf:p234",
+            "SOU_2026_57_akademisk_frihet.pdf:p18"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p55",
+            "SOU_2026_57_akademisk_frihet.pdf:p313",
+            "SOU_2026_57_akademisk_frihet.pdf:p296",
+            "SOU_2026_44_datadelning.pdf:p313",
+            "SOU_2026_57_akademisk_frihet.pdf:p120"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.012059399999998277,
+          "answer": "Jag vet inte",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.012289199999941047
+        },
+        {
+          "id": "g13",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8477190732955933,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p35",
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p27",
+            "SOU_2026_44_datadelning.pdf:p25",
+            "SOU_2026_44_datadelning.pdf:p29"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p35",
+            "SOU_2026_43_overskuldsattning.pdf:p24",
+            "SOU_2026_43_overskuldsattning.pdf:p26",
+            "SOU_2026_44_datadelning.pdf:p26",
+            "SOU_2026_44_datadelning.pdf:p27"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.012868399999661051,
+          "answer": "The Swedish Higher Education Authority should be tasked with gathering information on the number of postdoctoral positions financed by scholarships [1].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_57_akademisk_frihet.pdf:p35"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.6310382000001482
+        },
+        {
+          "id": "g14",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.8790677785873413,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p142",
+            "SOU_2026_57_akademisk_frihet.pdf:p20",
+            "SOU_2026_57_akademisk_frihet.pdf:p128",
+            "SOU_2026_57_akademisk_frihet.pdf:p8",
+            "SOU_2026_57_akademisk_frihet.pdf:p359"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p261",
+            "SOU_2026_57_akademisk_frihet.pdf:p359",
+            "SOU_2026_57_akademisk_frihet.pdf:p20",
+            "SOU_2026_57_akademisk_frihet.pdf:p257",
+            "SOU_2026_57_akademisk_frihet.pdf:p334"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.012053599999944709,
+          "answer": "Förslaget till lag om ändring i högskolelagen föreslår att som allmänna principer för utbildningens frihet ska gälla att utbildningens innehåll får fritt utformas, utbildningens upplägg och genomförande får fritt väljas, och studenternas frihet att lära ska värnas [5].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_57_akademisk_frihet.pdf:p359"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 1.5905305000001135
+        },
+        {
+          "id": "g15",
+          "lang": "en",
+          "answerable": true,
+          "top_score": 0.8812958002090454,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p177",
+            "SOU_2026_57_akademisk_frihet.pdf:p28",
+            "SOU_2026_57_akademisk_frihet.pdf:p178",
+            "SOU_2026_57_akademisk_frihet.pdf:p184",
+            "SOU_2026_57_akademisk_frihet.pdf:p29"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p29",
+            "SOU_2026_57_akademisk_frihet.pdf:p33",
+            "SOU_2026_57_akademisk_frihet.pdf:p31",
+            "SOU_2026_57_akademisk_frihet.pdf:p28",
+            "SOU_2026_57_akademisk_frihet.pdf:p34"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.011409999999614229,
+          "answer": "Sweden ranks in the top 10% of countries regarding academic freedom, as indicated by the Academic Freedom Index [1].",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_57_akademisk_frihet.pdf:p177"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 0.8125137000001814
+        },
+        {
+          "id": "g16",
+          "lang": "sv",
+          "answerable": true,
+          "top_score": 0.8809406161308289,
+          "vector_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p332",
+            "SOU_2026_57_akademisk_frihet.pdf:p283",
+            "SOU_2026_57_akademisk_frihet.pdf:p279",
+            "SOU_2026_57_akademisk_frihet.pdf:p201",
+            "SOU_2026_57_akademisk_frihet.pdf:p22"
+          ],
+          "bm25_top5": [
+            "SOU_2026_57_akademisk_frihet.pdf:p279",
+            "SOU_2026_57_akademisk_frihet.pdf:p22",
+            "SOU_2026_57_akademisk_frihet.pdf:p332",
+            "SOU_2026_57_akademisk_frihet.pdf:p278",
+            "SOU_2026_57_akademisk_frihet.pdf:p282"
+          ],
+          "vector_hit@5": true,
+          "retrieval_s": 0.012915899999825342,
+          "answer": "Utredningen föreslår en ny femte grund för disciplinära åtgärder mot studenter. Denna grund syftar till att vidta åtgärder mot studenter som utsätter en arbetstagare vid lärosätet för otillåten påverkan inom ramen för högskolans verksamhet. [5]",
+          "refused": false,
+          "refusal_reason": null,
+          "citations": [
+            "SOU_2026_57_akademisk_frihet.pdf:p22"
+          ],
+          "citation_correct": true,
+          "key_facts_ok": true,
+          "total_s": 1.5377733000000262
+        },
+        {
+          "id": "g17",
+          "lang": "sv",
+          "answerable": false,
+          "top_score": 0.8413535356521606,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p175",
+            "SOU_2026_44_datadelning.pdf:p124",
+            "SOU_2026_44_datadelning.pdf:p217",
+            "SOU_2026_44_datadelning.pdf:p184",
+            "SOU_2026_44_datadelning.pdf:p183"
+          ],
+          "bm25_top5": [
+            "SOU_2026_43_overskuldsattning.pdf:p17",
+            "SOU_2026_44_datadelning.pdf:p21",
+            "SOU_2026_44_datadelning.pdf:p20",
+            "SOU_2026_57_akademisk_frihet.pdf:p22",
+            "SOU_2026_44_datadelning.pdf:p241"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.013188099999752012,
+          "answer": "Jag vet inte",
+          "refused": true,
+          "refusal_reason": "model_refused",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.8407570000003943
+        },
+        {
+          "id": "g18",
+          "lang": "sv",
+          "answerable": false,
+          "top_score": 0.8413795828819275,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p192",
+            "SOU_2026_44_datadelning.pdf:p109",
+            "SOU_2026_44_datadelning.pdf:p374",
+            "SOU_2026_44_datadelning.pdf:p293",
+            "SOU_2026_44_datadelning.pdf:p112"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p192",
+            "SOU_2026_44_datadelning.pdf:p374",
+            "SOU_2026_44_datadelning.pdf:p109",
+            "SOU_2026_44_datadelning.pdf:p37",
+            "SOU_2026_44_datadelning.pdf:p19"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.012344400000074529,
+          "answer": "Jag vet inte",
+          "refused": true,
+          "refusal_reason": "model_refused",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.9844877999998971
+        },
+        {
+          "id": "g19",
+          "lang": "en",
+          "answerable": false,
+          "top_score": 0.8176084160804749,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p25",
+            "SOU_2026_57_akademisk_frihet.pdf:p35",
+            "SOU_2026_44_datadelning.pdf:p29",
+            "SOU_2026_44_datadelning.pdf:p27"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p28",
+            "SOU_2026_44_datadelning.pdf:p26",
+            "SOU_2026_57_akademisk_frihet.pdf:p31",
+            "SOU_2026_43_overskuldsattning.pdf:p21",
+            "SOU_2026_44_datadelning.pdf:p29"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.011144399999921006,
+          "answer": "I don't know",
+          "refused": true,
+          "refusal_reason": "low_score",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.01445319999993444
+        },
+        {
+          "id": "g20",
+          "lang": "en",
+          "answerable": false,
+          "top_score": 0.8336853981018066,
+          "vector_top5": [
+            "SOU_2026_44_datadelning.pdf:p79",
+            "SOU_2026_44_datadelning.pdf:p78",
+            "SOU_2026_44_datadelning.pdf:p77",
+            "SOU_2026_44_datadelning.pdf:p184",
+            "SOU_2026_44_datadelning.pdf:p89"
+          ],
+          "bm25_top5": [
+            "SOU_2026_44_datadelning.pdf:p26",
+            "SOU_2026_44_datadelning.pdf:p29",
+            "SOU_2026_44_datadelning.pdf:p25",
+            "SOU_2026_57_akademisk_frihet.pdf:p34",
+            "SOU_2026_44_datadelning.pdf:p27"
+          ],
+          "vector_hit@5": false,
+          "retrieval_s": 0.012353499999790074,
+          "answer": "I don't know",
+          "refused": true,
+          "refusal_reason": "model_refused",
+          "citations": [],
+          "citation_correct": false,
+          "key_facts_ok": false,
+          "total_s": 0.8329878999998073
+        }
+      ],
+      "answers": {
+        "citation_correct_rate": 0.8125,
+        "key_facts_rate": 0.8125,
+        "false_refusal_rate": 0.1875,
+        "correct_refusal_rate": 1.0,
+        "refusal_reasons": {
+          "no_valid_citation": 1,
+          "low_score": 3,
+          "model_refused": 3
+        },
+        "end_to_end_latency": {
+          "n": 20,
+          "mean_s": 0.7979574000000185,
+          "p50_s": 0.8381054000001313,
+          "p95_s": 1.5404111600000305,
+          "max_s": 1.5905305000001135
+        },
+        "llm_calls": 17,
+        "tokens_in": 54338,
+        "tokens_out": 574,
+        "cost_usd": 0.0
+      }
+    }
+  ]
+}
