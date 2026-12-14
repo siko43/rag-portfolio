@@ -9,7 +9,7 @@ eval that writes `results/<date>.json`, unit tests with green CI, and an `INTERV
 |-------|----|------------------------------------------|-------------|
 | 0     | –  | Monorepo, `core/`, CI, gitleaks          | done        |
 | 1     | 01 | [Document Q&A with Citations](projects/01-document-qa/) | done        |
-| 2     | 06 | RAG Evaluation Dashboard                 | not started |
+| 2     | 06 | RAG Evaluation Dashboard                 | planned     |
 | 3     | 02 | Support Chatbot with Guardrails          | not started |
 | 4     | 03 | Hybrid Search + Reranking                | not started |
 | 5     | 04 | Text-to-SQL                              | not started |
