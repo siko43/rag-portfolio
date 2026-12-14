@@ -1,0 +1,36 @@
+{"size": 100, "id": "g01", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 100, "id": "g02", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 100, "id": "g03", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 100, "id": "g04", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 100, "id": "g05", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 100, "id": "g06", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 100, "id": "g07", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 100, "id": "g10", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 100, "id": "g11", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 100, "id": "g12", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 100, "id": "g13", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 100, "id": "g14", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 100, "id": "g15", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 100, "id": "g16", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 250, "id": "g02", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 250, "id": "g03", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 250, "id": "g04", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 250, "id": "g05", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 250, "id": "g06", "correct": false, "grounded": false, "note": "States 2031, the date for the order-of-priority rule on the same page; debt restructuring changes start 1 July 2028."}
+{"size": 250, "id": "g07", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 250, "id": "g14", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 250, "id": "g15", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 250, "id": "g16", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 500, "id": "g02", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 500, "id": "g03", "correct": true, "grounded": true, "note": "Correct; adds a hedge ('Jag vet inte om det finns någon annan tidsgräns') that makes no factual claim."}
+{"size": 500, "id": "g04", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 500, "id": "g05", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 500, "id": "g06", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 500, "id": "g07", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 500, "id": "g08", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 500, "id": "g10", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 500, "id": "g11", "correct": true, "grounded": true, "note": "The 'underutilised benefit' phrase is supported by excerpt [1] (p24), but the answer cites [3]; supported by what was shown, citation imprecise."}
+{"size": 500, "id": "g13", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 500, "id": "g14", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 500, "id": "g15", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}
+{"size": 500, "id": "g16", "correct": true, "grounded": true, "note": "Claim checked against the full text of the shown excerpts."}

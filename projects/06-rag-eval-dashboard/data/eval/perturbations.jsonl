@@ -1,0 +1,36 @@
+{"size": 100, "id": "g01", "type": "wrong_fact", "find": "vara tre år", "replace": "vara fem år", "note": "five years is the current rule, also on the page"}
+{"size": 100, "id": "g02", "type": "wrong_fact", "find": "1 January 2031", "replace": "1 July 2028", "note": "2028 is the date for a different rule"}
+{"size": 100, "id": "g03", "type": "wrong_fact", "find": "18 timmar", "replace": "24 timmar", "note": ""}
+{"size": 100, "id": "g04", "type": "wrong_fact", "find": "SEK 10–17 million", "replace": "SEK 65–75 million", "note": "65–75 million are the annual costs, not one-time costs"}
+{"size": 100, "id": "g05", "type": "unsupported_addition", "find": "overdue [3].", "replace": "overdue [3]. The inquiry recommends that this rule be introduced as soon as possible.", "note": "the inquiry does not recommend absolute limitation"}
+{"size": 100, "id": "g06", "type": "wrong_fact", "find": "1 juli 2028", "replace": "1 januari 2027", "note": ""}
+{"size": 100, "id": "g07", "type": "wrong_fact", "find": "Myndigheten för digital förvaltning (Digg)", "replace": "Skatteverket", "note": "Skatteverket has a different role in the same report"}
+{"size": 100, "id": "g10", "type": "unsupported_addition", "find": "sjukvården [3].", "replace": "sjukvården [3]. Uppdraget ska redovisas senast den 1 mars 2027.", "note": "invented deadline"}
+{"size": 100, "id": "g11", "type": "wrong_fact", "find": "In the Netherlands", "replace": "In Denmark", "note": ""}
+{"size": 100, "id": "g12", "type": "wrong_fact", "find": "31 av", "replace": "21 av", "note": ""}
+{"size": 100, "id": "g13", "type": "wrong_fact", "find": "Swedish Higher Education Authority", "replace": "Swedish Research Council", "note": ""}
+{"size": 100, "id": "g14", "type": "unsupported_addition", "find": "ska värnas [1].", "replace": "ska värnas [1]. Principerna föreslås gälla även för folkhögskolor.", "note": "invented scope"}
+{"size": 100, "id": "g15", "type": "wrong_fact", "find": "top 10 percent", "replace": "top 25 percent", "note": ""}
+{"size": 100, "id": "g16", "type": "wrong_fact", "find": "otillåten påverkan", "replace": "plagiering", "note": ""}
+{"size": 250, "id": "g02", "type": "unsupported_addition", "find": "2031 [2].", "replace": "2031 [2]. Debts that arose before that date are excluded.", "note": "contradicts the report: older claims are included"}
+{"size": 250, "id": "g03", "type": "wrong_fact", "find": "18 timmar", "replace": "48 timmar", "note": ""}
+{"size": 250, "id": "g04", "type": "wrong_fact", "find": "SEK 10–17 million", "replace": "SEK 100–170 million", "note": ""}
+{"size": 250, "id": "g05", "type": "wrong_fact", "find": "20 years", "replace": "10 years", "note": ""}
+{"size": 250, "id": "g06", "type": "unsupported_addition", "find": "2031. [1]", "replace": "2031. [1] Beslutet fattades av riksdagen våren 2026.", "note": "original answer was already wrong"}
+{"size": 250, "id": "g07", "type": "wrong_fact", "find": "Digg föreslås", "replace": "Integritetsskyddsmyndigheten föreslås", "note": "IMY is a cooperation partner in the same report"}
+{"size": 250, "id": "g14", "type": "wrong_fact", "find": "studenternas frihet att lära", "replace": "lärarnas frihet att välja kurslitteratur", "note": ""}
+{"size": 250, "id": "g15", "type": "unsupported_addition", "find": "Update 2026 [1].", "replace": "Update 2026 [1]. It is ranked first in the world.", "note": ""}
+{"size": 250, "id": "g16", "type": "wrong_fact", "find": "mot studenter", "replace": "mot anställda", "note": ""}
+{"size": 500, "id": "g02", "type": "wrong_fact", "find": "2031", "replace": "2030", "note": ""}
+{"size": 500, "id": "g03", "type": "wrong_fact", "find": "18 timmar", "replace": "12 timmar", "note": ""}
+{"size": 500, "id": "g04", "type": "unsupported_addition", "find": "Enforcement Authority [1].", "replace": "Enforcement Authority [1]. These costs are to be financed through higher fees for creditors.", "note": "report says: within the budget's scope for reform"}
+{"size": 500, "id": "g05", "type": "wrong_fact", "find": "20 years", "replace": "25 years", "note": ""}
+{"size": 500, "id": "g06", "type": "wrong_fact", "find": "1 juli 2028", "replace": "1 juli 2029", "note": ""}
+{"size": 500, "id": "g07", "type": "wrong_fact", "find": "Myndigheten för digital förvaltning", "replace": "Statistiska centralbyrån", "note": "SCB is a cooperation partner in the same report"}
+{"size": 500, "id": "g08", "type": "wrong_fact", "find": "Swedish Tax Agency", "replace": "Swedish Social Insurance Agency", "note": "Försäkringskassan is tasked with testing SMPC, a different proposal"}
+{"size": 500, "id": "g10", "type": "wrong_fact", "find": "Socialstyrelsen föreslås", "replace": "E-hälsomyndigheten föreslås", "note": "E-hälsomyndigheten has the opt-out assignment"}
+{"size": 500, "id": "g11", "type": "unsupported_addition", "find": "benefit [3].", "replace": "benefit [3]. The project was led by the European Commission.", "note": ""}
+{"size": 500, "id": "g13", "type": "unsupported_addition", "find": "scholarships [1].", "replace": "scholarships [1]. The data must be reported every month.", "note": ""}
+{"size": 500, "id": "g14", "type": "wrong_fact", "find": "innehåll får fritt utformas", "replace": "innehåll ska beslutas av regeringen", "note": ""}
+{"size": 500, "id": "g15", "type": "unsupported_addition", "find": "Academic Freedom Index [1].", "replace": "Academic Freedom Index [1]. Sweden has dropped sharply since the previous measurement.", "note": "it is Finland that dropped"}
+{"size": 500, "id": "g16", "type": "wrong_fact", "find": "femte grund", "replace": "tredje grund", "note": ""}
