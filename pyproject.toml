@@ -30,7 +30,7 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = [".", "projects/01-document-qa"]
 testpaths = ["tests", "projects"]
 markers = [
     "integration: needs a running Ollama server and/or downloaded embedding model (run locally)",
@@ -42,3 +42,6 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["core", "doc_qa"]
