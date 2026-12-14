@@ -1,6 +1,10 @@
 # PLAN – Projekt 01: Document Q&A with Citations
 
-Status: **väntar på "kör"**. Ingen kod för projekt 01 är skriven.
+Status: **byggd** (2026-12-14). Avvikelser från planen:
+- `index.py` och `retrieve.py` slogs ihop till `index.py`. Lagt till: `corpus.py` (cachat index),
+  `evaluate.py`, `service.py` och `scripts/update_readme.py`.
+- Utöver golden set finns ett dev-set med 8 frågor (`data/eval/dev.jsonl`), som bara används för att välja tröskeln.
+- Resultat och slutsatser finns i README.md, intervjuunderlag i INTERVIEW.md.
 
 ## Mål
 

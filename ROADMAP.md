@@ -7,8 +7,8 @@ eval that writes `results/<date>.json`, unit tests with green CI, and an `INTERV
 
 | Order | #  | Project                                  | Status      |
 |-------|----|------------------------------------------|-------------|
-| 0     | –  | Monorepo, `core/`, CI, gitleaks          | in progress |
-| 1     | 01 | Document Q&A with Citations              | planned     |
+| 0     | –  | Monorepo, `core/`, CI, gitleaks          | done        |
+| 1     | 01 | [Document Q&A with Citations](projects/01-document-qa/) | done (CI on GitHub not yet run) |
 | 2     | 06 | RAG Evaluation Dashboard                 | not started |
 | 3     | 02 | Support Chatbot with Guardrails          | not started |
 | 4     | 03 | Hybrid Search + Reranking                | not started |
