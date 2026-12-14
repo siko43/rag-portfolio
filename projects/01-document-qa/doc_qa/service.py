@@ -14,11 +14,12 @@ from doc_qa.pdf import read_pdf_pages
 
 PROJECT = Path(__file__).resolve().parents[1]
 
-# Chosen from the evaluation in results/ (see README).
-DEFAULT_CHUNK_SIZE = 250
-DEFAULT_OVERLAP = 50
+# Chosen from results/2026-12-14.json: 100-word chunks scored best end-to-end, and
+# 0.867 is the threshold picked on the dev set for that chunk size.
+DEFAULT_CHUNK_SIZE = 100
+DEFAULT_OVERLAP = 20
 DEFAULT_K = 5
-DEFAULT_MIN_SCORE = 0.876
+DEFAULT_MIN_SCORE = 0.867
 MAX_UPLOAD_BYTES = 50 * 1024 * 1024
 
 
