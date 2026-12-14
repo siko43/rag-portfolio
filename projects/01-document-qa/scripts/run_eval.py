@@ -211,6 +211,7 @@ def main() -> int:
     llm = None if args.no_llm else LLMClient(settings)
 
     started = datetime.now(UTC)
+    commit = git_commit()  # record the code that runs, not the code at the end of the run
     configs = [
         evaluate_size(s, pdfs, golden, dev, embedder, settings, llm, not args.no_llm)
         for s in args.sizes
@@ -219,7 +220,7 @@ def main() -> int:
         "meta": {
             "started_utc": started.isoformat(timespec="seconds"),
             "duration_s": (datetime.now(UTC) - started).total_seconds(),
-            "git_commit": git_commit(),
+            "git_commit": commit,
             "llm_provider": None if args.no_llm else settings.llm_provider,
             "llm_model": None if args.no_llm else settings.llm_model,
             "embedding_model": settings.embedding_model,
