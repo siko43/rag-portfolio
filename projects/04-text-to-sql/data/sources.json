@@ -1,0 +1,12 @@
+{
+  "license": "SCB (Statistiska centralbyrån) - öppen data som får återanvändas fritt. Källa: Statistiska centralbyrån (SCB). https://www.scb.se/ Hitta-statistik/Articles/Oppna-data/",
+  "documents": [
+    {
+      "file": "population_by_municipality.csv",
+      "title": "Folkmängd i riket, län och kommuner 31 december",
+      "designation": "SCB befolkningsstatistik",
+      "url": "https://api.scb.se/UVF01/v4/.../BE0001A1",
+      "sha256": null
+    }
+  ]
+}

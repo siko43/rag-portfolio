@@ -13,6 +13,7 @@ dependencies = [
     "pypdf>=7.3.1",
     "python-dotenv>=1.0",
     "python-multipart>=0.0.34",
+    "sqlparse>=0.5",
     "streamlit>=1.68.0",
     "uvicorn>=0.56.0",
 ]
@@ -38,7 +39,7 @@ build-backend = "hatchling.build"
 packages = ["core"]
 
 [tool.pytest.ini_options]
-pythonpath = [".", "projects/01-document-qa", "projects/06-rag-eval-dashboard"]
+pythonpath = [".", "projects/01-document-qa", "projects/02-support-chatbot-with-guardrails", "projects/03-hybrid-search-reranking", "projects/04-text-to-sql", "projects/06-rag-eval-dashboard"]
 testpaths = ["tests", "projects"]
 markers = [
     "integration: needs a running Ollama server and/or downloaded embedding model (run locally)",
@@ -52,4 +53,4 @@ target-version = "py311"
 select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["core", "doc_qa", "eval_dashboard"]
+known-first-party = ["core", "doc_qa", "eval_dashboard", "support_bot", "hybrid_search", "text_to_sql"]

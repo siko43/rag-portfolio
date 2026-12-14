@@ -12,7 +12,7 @@ eval that writes `results/<date>.json`, unit tests with green CI, and an `INTERV
 | 2     | 06 | [RAG Evaluation Dashboard](projects/06-rag-eval-dashboard/) | done        |
 | 3     | 02 | [Support Chatbot with Guardrails](projects/02-support-chatbot-with-guardrails/) | done |
 | 4     | 03 | [Hybrid Search + Reranking](projects/03-hybrid-search-reranking/) | done |
-| 5     | 04 | Text-to-SQL                              | not started |
+| 5     | 04 | [Text-to-SQL](projects/04-text-to-sql/) | done |
 | 6     | 05 | Multimodal RAG                           | not started |
 | 7     | 07 | Agentic RAG                              | not started |
 | 8     | 08 | Enterprise KB with Access Control        | not started |
