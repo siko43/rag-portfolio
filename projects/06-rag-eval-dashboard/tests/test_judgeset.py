@@ -70,3 +70,8 @@ def test_old_results_without_excerpts_are_rejected():
         {**RESULTS["configs"][0]["questions"][0], "excerpts": []}]}]}  # fmt: skip
     with pytest.raises(JudgeSetError, match="no saved excerpts"):
         build_items(old, GOLDEN, REFS, LABELS, PERTS)
+
+
+def test_correct_override_records_adjudication():
+    labels = perturbed_labels({"correct": True}, "wrong_fact", correct_override=True)
+    assert labels == {"correct": True, "grounded": False}

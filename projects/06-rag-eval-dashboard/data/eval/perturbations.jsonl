@@ -33,4 +33,4 @@
 {"size": 500, "id": "g13", "type": "unsupported_addition", "find": "scholarships [1].", "replace": "scholarships [1]. The data must be reported every month.", "note": ""}
 {"size": 500, "id": "g14", "type": "wrong_fact", "find": "innehåll får fritt utformas", "replace": "innehåll ska beslutas av regeringen", "note": ""}
 {"size": 500, "id": "g15", "type": "unsupported_addition", "find": "Academic Freedom Index [1].", "replace": "Academic Freedom Index [1]. Sweden has dropped sharply since the previous measurement.", "note": "it is Finland that dropped"}
-{"size": 500, "id": "g16", "type": "wrong_fact", "find": "femte grund", "replace": "tredje grund", "note": ""}
+{"size": 500, "id": "g16", "type": "wrong_fact", "find": "femte grund", "replace": "tredje grund", "note": "Adjudicated after run 2026-12-14: the ordinal is not part of the reference answer, so by the labeling rule the answer is still correct (but not grounded).", "correct_override": true}

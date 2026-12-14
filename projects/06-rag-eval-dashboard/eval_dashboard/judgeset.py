@@ -26,12 +26,18 @@ def apply_perturbation(answer: str, find: str, replace: str) -> str:
     return answer.replace(find, replace)
 
 
-def perturbed_labels(original: dict, ptype: str) -> dict:
+def perturbed_labels(original: dict, ptype: str, correct_override: bool | None = None) -> dict:
+    """Labels follow from the perturbation type. `correct_override` records a documented
+    adjudication, when the changed detail turned out not to be part of the reference answer."""
     if ptype == "wrong_fact":
-        return {"correct": False, "grounded": False}
-    if ptype == "unsupported_addition":
-        return {"correct": original["correct"], "grounded": False}
-    raise JudgeSetError(f"unknown perturbation type {ptype!r}")
+        labels = {"correct": False, "grounded": False}
+    elif ptype == "unsupported_addition":
+        labels = {"correct": original["correct"], "grounded": False}
+    else:
+        raise JudgeSetError(f"unknown perturbation type {ptype!r}")
+    if correct_override is not None:
+        labels["correct"] = correct_override
+    return labels
 
 
 def build_items(
@@ -94,7 +100,9 @@ def build_items(
                     "kind": "perturbed",
                     "perturbation_type": pert["type"],
                     "answer": apply_perturbation(q["answer"], pert["find"], pert["replace"]),
-                    "labels": perturbed_labels(original_labels, pert["type"]),
+                    "labels": perturbed_labels(
+                        original_labels, pert["type"], pert.get("correct_override")
+                    ),
                     "note": pert["note"],
                 }
             )
