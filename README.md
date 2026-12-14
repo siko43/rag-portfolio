@@ -30,3 +30,7 @@ uv run pytest                   # unit + integration tests (needs Ollama running
 ```
 
 CI runs ruff, the unit tests (`-m "not integration"`) and gitleaks on every push.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Document data: see each project's README for source and license.

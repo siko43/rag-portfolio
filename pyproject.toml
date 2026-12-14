@@ -3,6 +3,8 @@ name = "rag-portfolio"
 version = "0.1.0"
 description = "A portfolio of Retrieval-Augmented Generation projects with a shared, plain-Python core."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
     "chromadb>=1.5.9",
