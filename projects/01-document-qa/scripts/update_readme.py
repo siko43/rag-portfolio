@@ -48,7 +48,8 @@ def render(run: dict, name: str) -> str:
 
     lines += [
         "",
-        "**Vector retrieval by question language** (documents are Swedish)",
+        "**Vector retrieval by question language** "
+        "(documents are Swedish, each with an English summary)",
         "",
         "| Chunk size | Swedish hit@1 | Swedish hit@5 | English hit@1 | English hit@5 |",
         "|---|---|---|---|---|",
