@@ -52,3 +52,20 @@ def test_latency_summary():
     assert s["n"] == 2
     assert s["mean_s"] == 2.0
     assert s["max_s"] == 3.0
+
+
+def test_key_facts_ok():
+    from core.metrics import key_facts_ok
+
+    assert key_facts_ok("Tre år från 2028", [["tre år", "3 år"], ["2028"]])
+    assert not key_facts_ok("Tre år", [["tre år"], ["2028"]])
+
+
+def test_numbers_grounded_ignores_citations_and_checks_every_number():
+    from core.metrics import numbers_grounded
+
+    excerpts = ["kostnader om cirka 10–17 miljoner kronor", "trädde i kraft 2028"]
+    assert numbers_grounded("10–17 miljoner [1].", excerpts)
+    assert numbers_grounded("Skatteverket ansvarar [3].", excerpts)  # no numbers -> passes
+    assert not numbers_grounded("65–75 miljoner [1].", excerpts)
+    assert not numbers_grounded("10–17 miljoner år 2031 [2].", excerpts)

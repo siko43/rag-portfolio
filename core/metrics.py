@@ -8,6 +8,7 @@ marked as relevant in the golden set. Ids can be anything hashable, e.g. a
 from __future__ import annotations
 
 import math
+import re
 from collections.abc import Hashable, Sequence
 
 
@@ -61,3 +62,27 @@ def latency_summary(seconds: Sequence[float]) -> dict[str, float]:
         "p95_s": percentile(seconds, 95),
         "max_s": max(seconds),
     }
+
+
+def key_facts_ok(text: str, groups: list[list[str]]) -> bool:
+    """Every group must be matched by at least one of its alternatives (case-insensitive).
+
+    [["tre år", "3 år"], ["2028"]] means: ("tre år" or "3 år") and "2028".
+    """
+    lowered = text.lower()
+    return all(any(alt.lower() in lowered for alt in group) for group in groups)
+
+
+_CITATION_MARK = re.compile(r"\[\d+(?:\s*,\s*\d+)*\]")
+_NUMBER = re.compile(r"\d+")
+
+
+def numbers_grounded(answer: str, excerpts: list[str]) -> bool:
+    """Lexical groundedness check: every number in the answer occurs in some excerpt.
+
+    Citation markers like [2] are ignored. A deliberately simple baseline: it catches a
+    changed date or amount, but not a swapped name or an invented sentence without numbers.
+    """
+    numbers = set(_NUMBER.findall(_CITATION_MARK.sub("", answer)))
+    found = set(_NUMBER.findall(" ".join(excerpts)))
+    return numbers <= found

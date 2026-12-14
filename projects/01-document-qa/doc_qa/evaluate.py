@@ -6,6 +6,8 @@ import json
 from datetime import date
 from pathlib import Path
 
+from core.metrics import key_facts_ok  # noqa: F401  (moved to core; re-exported for 01)
+
 PageId = tuple[str, int]
 
 
@@ -17,15 +19,6 @@ def load_jsonl(path: str | Path) -> list[dict]:
 def relevant_pages(item: dict) -> set[PageId]:
     """{(file, page), ...} marked as containing the answer."""
     return {(r["file"], p) for r in item.get("relevant", []) for p in r["pages"]}
-
-
-def key_facts_ok(text: str, groups: list[list[str]]) -> bool:
-    """Every group must be matched by at least one of its alternatives (case-insensitive).
-
-    [["tre år", "3 år"], ["2028"]] means: ("tre år" or "3 år") and "2028".
-    """
-    lowered = text.lower()
-    return all(any(alt.lower() in lowered for alt in group) for group in groups)
 
 
 def choose_threshold(answerable: list[float], unanswerable: list[float]) -> float:
