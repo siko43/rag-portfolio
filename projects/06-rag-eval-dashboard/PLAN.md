@@ -1,6 +1,18 @@
 # PLAN – Projekt 06: RAG Evaluation Dashboard
 
-Status: **väntar på "kör"**. Ingen kod för projekt 06 är skriven.
+Status: **klart** (2026-12-14). Resultat i `results/`, se README.
+
+**Avvikelser från planen:**
+- **Bedömningssetet** har 72 svar i stället för 60. Projekt 01 avböjde 24 av de 60 frågorna,
+  så bara 36 riktiga svar fanns, och bara 1 av dem var fel. Därför fick varje riktigt svar en
+  handskriven störning: 26 ändrade fakta och 10 påhittade tillägg. Filerna heter
+  `labels_original.jsonl`, `perturbations.jsonl` och `judge_set.jsonl` i stället för
+  `judge_labels.jsonl`.
+- **Inställningen `OLLAMA_THINK`** tillkom i core, eftersom qwen3:8b annars förbrukade hela
+  tokenbudgeten på dolt resonerande. Alla domare kördes med `think` = false.
+- **Nyckelfakta-baslinjen** kompletterades med en baslinje för förankring: varje tal i svaret
+  ska finnas i utdragen.
+- **En etikett omprövades** efter första körningen (`w500-g16`). Båda körningarna är sparade.
 
 ## Problemet
 
