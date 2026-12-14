@@ -40,6 +40,12 @@ def test_k_larger_than_index_and_empty_index(index):
     assert len(index.search("räntor", k=10)) == 1
 
 
+def test_reset_empties_collection(index):
+    index.add_document("b.pdf", PAGES_B, size=50, overlap=0)
+    index.reset()
+    assert index.count() == 0
+
+
 def test_persistent_index_survives_reopen(tmp_path, embedder):
     VectorIndex(embedder, collection="persist", persist_dir=tmp_path).add_document(
         "b.pdf", PAGES_B, size=50, overlap=0

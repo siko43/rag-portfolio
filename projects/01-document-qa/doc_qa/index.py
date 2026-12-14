@@ -40,11 +40,20 @@ class VectorIndex:
         else:
             self._client = chromadb.PersistentClient(path=str(persist_dir), settings=settings)
         self.embedder = embedder
-        self.collection = self._client.get_or_create_collection(
-            name=collection,
+        self.name = collection
+        self.collection = self._open()
+
+    def _open(self):
+        return self._client.get_or_create_collection(
+            name=self.name,
             embedding_function=None,  # we always pass our own vectors
             configuration={"hnsw": {"space": "cosine"}},
         )
+
+    def reset(self) -> None:
+        """Delete everything in this collection."""
+        self._client.delete_collection(self.name)
+        self.collection = self._open()
 
     def add_chunks(self, chunks: list[Chunk]) -> None:
         for start in range(0, len(chunks), BATCH):
