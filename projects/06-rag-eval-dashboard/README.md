@@ -1,8 +1,8 @@
 # 06 · RAG Evaluation Dashboard
 
-Can a small local LLM grade RAG answers as well as a human, in Swedish and English? This
-project measures exactly that and puts every saved run in the repo into one dashboard, with
-uncertainty on every number.
+How closely can a small local LLM grade RAG answers against an AI-created reference set,
+in Swedish and English? This project reports agreement with those labels and puts saved
+runs into a dashboard. The labels have not yet been independently reviewed by the user.
 
 ## The problem
 
@@ -11,8 +11,8 @@ Project 01 showed two weaknesses in the usual way of scoring RAG:
   the wrong date.
 - **Key-fact substring matching is coarse.** It needs a hand-written fact list per question.
 
-An LLM judge would solve both, but only if it agrees with people. A judge that has not been
-checked against human labels is just another unmeasured number. With 20–70 items, a
+An LLM judge needs independently checked labels to establish agreement with people. The
+available labels are AI-created and unreviewed by the user. With 20–70 items, a
 difference of one or two answers is also noise, so the dashboard shows confidence intervals
 and paired tests instead of bare percentages.
 
@@ -21,20 +21,20 @@ and paired tests instead of bare percentages.
 ```mermaid
 flowchart LR
     R01[01 results with<br/>excerpts shown to LLM] --> B[build_judge_set.py]
-    L[human labels<br/>36 real answers] --> B
-    P[36 hand-written<br/>perturbations] --> B
+    L[AI-created labels<br/>36 real answers] --> B
+    P[36 AI-created<br/>perturbations] --> B
     B --> J[(judge_set.jsonl<br/>72 answers)]
     J --> E[run_eval.py]
     E --> Q1[qwen2.5:7b]
     E --> Q2[qwen3:8b]
     E --> Q3[gemma3:4b]
     E --> BL[baselines:<br/>key facts · numbers in excerpts]
-    Q1 & Q2 & Q3 & BL --> S[agreement vs human:<br/>accuracy + Wilson CI, kappa,<br/>false passes, McNemar]
+    Q1 & Q2 & Q3 & BL --> S[agreement vs reference labels:<br/>accuracy + Wilson CI, kappa,<br/>false passes, McNemar]
     S --> RES[(results/*.json)]
     RES --> D[Streamlit dashboard]
 ```
 
-- **The judge** (`core/judge.py`) sees the question, a human reference answer, the excerpts the
+- **The judge** (`core/judge.py`) sees the question, a reference answer, the excerpts the
   RAG system was shown, and the answer. It returns JSON with two independent verdicts:
   - `correct`: same answer as the reference.
   - `grounded`: every claim is stated in the excerpts.
@@ -61,8 +61,9 @@ data, free to reuse with attribution. Source: The Swedish Parliament (Sveriges r
 
 **The judge set** (`data/eval/`) has 72 answers, 38 in Swedish and 34 in English.
 - **36 real answers:** every answer project 01 actually gave (not refused) across the three
-  chunk sizes. Each one was labelled by hand after checking the claim against the full text of
-  the excerpts (`labels_original.jsonl`). 35 are correct and grounded, 1 is neither.
+  chunk sizes. AI-created labels compare claims with the excerpts (`labels_original.jsonl`);
+  they have not been independently reviewed by the user. 35 are labelled correct and grounded,
+  1 is labelled neither.
 - **36 perturbed copies, one per real answer** (`perturbations.jsonl`). Their labels follow from
   how they were made:
   - *wrong fact* (26): a date, amount, name or agency is replaced. Several replacements appear
@@ -84,7 +85,7 @@ but non-contradicting addition is still *correct* (but not grounded).
 <!-- results:start -->
 From [`results/2026-12-14_2.json`](results/2026-12-14_2.json): 72 answers (correct 45 / not 27, grounded 35 / not 37), judges at temperature 0.0, Ollama `think` = False, commit `a277fb0`, run on 2026-12-14 (143 s in total).
 
-**Agreement with the human labels** (all 72 answers)
+**Agreement with the reference labels** (all 72 answers)
 
 | Grader | Label | Accuracy (95% CI) | Cohen's kappa | False pass rate | Unreadable |
 |---|---|---|---|---|---|
@@ -97,7 +98,7 @@ From [`results/2026-12-14_2.json`](results/2026-12-14_2.json): 72 answers (corre
 | gemma3:4b | correct | 83% (73%–90%) | 0.61 | 44% | 0 |
 | gemma3:4b | grounded | 61% (50%–72%) | 0.24 | 76% | 0 |
 
-**Accuracy by error type** (perturbed answers only; every answer in a column has the same human label, so kappa is not meaningful here)
+**Accuracy by error type** (perturbed answers only; every answer in a column has the same reference label, so kappa is not meaningful here)
 
 | Grader | correct · wrong fact (n=26) | correct · added claim (n=10) | grounded · wrong fact (n=26) | grounded · added claim (n=10) |
 |---|---|---|---|---|
@@ -122,7 +123,7 @@ From [`results/2026-12-14_2.json`](results/2026-12-14_2.json): 72 answers (corre
 | correct | qwen2.5:7b | 3 | 4 | 1.000 |
 | correct | qwen3:8b | 3 | 6 | 0.508 |
 | correct | gemma3:4b | 0 | 9 | 0.004 |
-| grounded | qwen2.5:7b | 21 | 3 | 0.000 |
+| grounded | qwen2.5:7b | 21 | 3 | 0.00028 |
 | grounded | qwen3:8b | 18 | 6 | 0.023 |
 | grounded | gemma3:4b | 7 | 8 | 1.000 |
 
@@ -136,6 +137,9 @@ From [`results/2026-12-14_2.json`](results/2026-12-14_2.json): 72 answers (corre
 
 **Before label adjudication** ([`results/2026-12-14.json`](results/2026-12-14.json)): accuracy / kappa on `correct`: baseline 94% / 0.88, qwen2.5:7b 93% / 0.85, qwen3:8b 94% / 0.88, gemma3:4b 83% / 0.62. The `grounded` labels did not change; gemma3:4b changed one `grounded` verdict between the two runs (see Limitations).
 <!-- results:end -->
+
+The existing `update_readme.py` still generates outdated human-label wording and rounds
+the small p-value above to zero; check its output before using it.
 
 ### What the numbers say
 
@@ -165,15 +169,15 @@ gemma3:4b behaves like a rubber stamp: it calls every answer grounded except 9 a
 than the baseline on either label.
 
 **Self-preference was not visible.** qwen2.5:7b wrote the original answers and was the best
-grounded judge. It did not favour its own originals: on those it agreed with the human labels
-on all 36 for `correct` and 35 of 36 for `grounded`. The test is weak, though, since 35 of the 36 originals are genuinely good.
+grounded judge. It did not favour its own originals: on those it agreed with the reference labels
+on all 36 for `correct` and 35 of 36 for `grounded`. The test is weak, though, since 35 of the 36 originals are labelled good.
 
 ## Limitations
 
-- **One annotator, and that annotator also wrote the perturbations.** The labels were not
-  independently reviewed.
-- **Adjudication after seeing the judges.** After the first run I reviewed every item where at
-  least 2 of 3 judges disagreed with my label, and changed one (`w500-g16`: the changed ordinal
+- **AI-created reference labels and perturbations.** The labels have not been independently
+  reviewed by the user; agreement with them is not measured agreement with a human.
+- **Adjudication after seeing the judges.** After the first run the AI reviewed every item where at
+  least 2 of 3 judges disagreed with the label, and changed one (`w500-g16`: the changed ordinal
   is not part of the reference answer). Reviewing only the disagreements can only move the
   numbers in the judges' favour, so the pre-adjudication numbers are shown too.
 - **Perturbations are synthetic.** Real model errors are rarer and subtler. Only 1 of the 72

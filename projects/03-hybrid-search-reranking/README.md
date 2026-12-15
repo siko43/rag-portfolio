@@ -1,9 +1,9 @@
 # 03 · Hybrid Search + Reranking
 
 A hybrid search engine that combines BM25 keyword search and E5 vector search with
-Reciprocal Rank Fusion (RRF), then re-ranks the top-k results with a cross-encoder.
+Reciprocal Rank Fusion (RRF), then re-ranks the top-k results with a shared-word mock.
 Everything runs locally: `qwen2.5:7b` via Ollama for any LLM steps, `intfloat/multilingual-e5-small`
-for embeddings, and a lightweight cross-encoder for reranking.
+for embeddings. A real neural cross-encoder has not been evaluated.
 
 ## The problem
 
@@ -29,14 +29,15 @@ flowchart LR
         VEC --> RRF
     end
     subgraph Reranking
-        RRF --> CE[Cross-encoder omrankning\nquery + passage tillsammans\ntop-10 bara]
+        RRF --> CE[Mock-omrankning\ngemensamma ord\ntop-10 bara]
         CE --> ANS[Svar + källor]
     end
 ```
 
 - **BM25 and vector search run independently**, each producing a ranked list of top-k chunks.
 - **RRF fusion** combines the two rankings without thresholds: `score(d) = sum over systems of 1 / (60 + rank(d))`. A document ranked highly by both systems wins. Documents found by only one system still get a score but rank lower.
-- **Cross-encoder reranking** re-scores the top-10 RRF hits by encoding query + passage together in one forward pass, letting every query token attend to every document token. More accurate than bi-encoder dot products, but slow enough that it only runs on the top-k.
+- **Mock reranking** re-scores the top-10 RRF hits using shared words; the saved evaluation
+  does not run a neural cross-encoder.
 
 ## Run it
 
@@ -49,7 +50,7 @@ uv run streamlit run projects/03-hybrid-search-reranking/app.py          # demo 
 
 ## Data
 
-| Dokument | Sidor | Källa | Licens |
+| Dokument | Extraherade textsidor | Källa | Licens |
 |---|---|---|---|
 | SOU 2026:43 *Åtgärder mot överskuldsättning* | 474 | Riksdagens öppna data | Fri återanvändning med attribution |
 | SOU 2026:44 *En stärkt förmåga till modern datadelning* | 379 | Riksdagens öppna data | Fri återanvändning med attribution |
@@ -69,6 +70,7 @@ plus 1-3 key facts a correct answer must contain. No question is about a named p
 
 From [`results/2026-12-14.json`](results/2026-12-14.json): 60 golden questions, all answerable,
 E5 `intfloat/multilingual-e5-small`, k=10, commit `3f8f83d`, run on 2026-12-14 (3.0 s total).
+The run was made with uncommitted changes (`3f8f83d-dirty`).
 
 | System | hit@1 (95% CI) | hit@5 (95% CI) | MRR | nDCG@10 | Latens p50/p95 |
 |---|---|---|---|---|---|

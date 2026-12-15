@@ -47,22 +47,21 @@ uv run streamlit run projects/07-agentic-rag/app.py          # demo UI
 Uses the same data sources as projects 01 and 04:
 - SOU 2026:43 *Åtgärder mot överskuldsättning* (Riksdagens öppna data)
 - SOU 2026:44 *En stärkt förmåga till modern datadelning* (Riksdagens öppna data)
-- SQLite database from project 04 (Swedish municipality statistics)
+- SQLite example database from project 04 (unverified municipality values)
 
 **License.** Riksdagens öppna data may be used and redistributed freely as long as the source
 is credited ([terms](https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/anvandarstod/anvandningsvillkor/)).
 SOU texts are also official documents without copyright under 9 § of the Swedish Copyright Act
 (1960:729).
 
-**Golden set** (`data/eval/golden.jsonl`): 30 multi-step questions in Swedish and English,
-15 per language. Each question requires at least two tools (e.g., document search + calculator,
-or SQL + document search).
+**Golden set** (`data/eval/golden.jsonl`): 30 questions in Swedish and English,
+15 per language. Some have generic reference answers, and it has not been established
+that each question requires multiple tools.
 
 ## Results
 
-Resultat är **inte meningsfulla än**. Agent-loopen upplever höga loopfrekvenser eftersom
-Chroma-indexet från projekt 01 inte är tillgängligt i denna körning. Dokument-sökningsverktyget
-returnerar inga resultat, vilket leder till upprepade verktygsanrop.
+Resultat är **inte verifierade än**. Ingen eval-körning finns sparad i `results/`.
+Dokumentsökningens index och agentens beteende behöver verifieras i en sparad körning.
 
 | Mått | Värde | 95 % Wilson-intervall |
 |---|---|---|
@@ -78,11 +77,7 @@ men kan inte hantera flerstegsfrågor som kräver kalkylator eller SQL.
 
 ## Limitations
 
-- **Tomt Chroma-index.** Dokument-sökningsverktyget har inga indexerade dokument eftersom
-  projekt 01:s Chroma-index inte är tillgängligt. Agenten kan inte hitta information via
-  dokumentsök.
-- **Hög loopfrekvens.** Utan dokument-sökresultat fastnar agenten i upprepade verktygsanrop.
-  Loop-detektorn (3 gånger samma verktyg i rad) fångar de flesta, men svaret blir ofullständigt.
+- **Index och loopfrekvens är inte verifierade** i någon sparad eval-körning.
 - **Inte utvärderat mot baslinje.** Baslinje-jämförelse med projekt 01:s enkelstegs-RAG har
   inte genomförts meningsfullt.
 - **Litet golden set.** 30 flerstegsfrågor ger breda konfidensintervall.

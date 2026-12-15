@@ -66,15 +66,17 @@ with the correct function name and file marked.
 
 From [`results/2026-12-15.json`](results/2026-12-15.json): 30 golden questions,
 LLM `qwen2.5:7b` via Ollama, E5 `intfloat/multilingual-e5-small`, 4 code chunks,
-commit `a048c5f`, run on 2026-12-15.
+commit `b229736-dirty`, run on 2026-12-15 with uncommitted changes.
 
 | Mått | Värde | 95 % Wilson-intervall |
 |---|---|---|
 | Funktion hittad i top-1 | 93 % | 79 % – 98 % |
 | Funktion hittad i top-5 | 93 % | 79 % – 98 % |
-| Citerad rad-träff | 93 % | 79 % – 98 % |
+| Funktionsnamn i hämtad chunk (sparad som citation accuracy) | 93 % | 79 % – 98 % |
 
-**Tokens:** included in run. **Kostnad:** $0.00 (lokal Ollama).
+The current evaluator checks whether a retrieved chunk contains the function name;
+it does not check the lines actually cited in the answer. Token counts and cost are
+not recorded in the saved result.
 
 ## Baseline
 

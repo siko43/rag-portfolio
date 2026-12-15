@@ -1,19 +1,16 @@
 # 05 · Multimodal RAG
 
-A RAG system that handles text, tables, and figures from PDF documents.
-Tables are extracted as structured text chunks, and figure descriptions
-can be generated with a local vision model (gemma3:4b via Ollama). All
-chunk types are embedded with `intfloat/multilingual-e5-small` and stored
-in a single Chroma collection.
+A RAG prototype for text, tables, and figures from PDF documents. Tables are
+extracted as text chunks. Figure descriptions are planned but not implemented
+in the evaluation. Chunks are embedded with `intfloat/multilingual-e5-small`.
 
 ## The problem
 
 Project 01 reads only plain text from PDFs. Tables and figures are either
 flattened to text or ignored, so questions whose answers exist only in a
 table or figure cannot be answered. Project 05 adds multimodal indexing:
-tables are extracted as structured text, figures are described with a
-local vision model, and both are indexed as separate chunks alongside
-regular text.
+tables are extracted as separate chunks alongside regular text. Indexing figure
+descriptions is planned but has not been evaluated.
 
 ## How it works
 
@@ -23,7 +20,7 @@ flowchart LR
         PDF[PDF] --> PT[Text per sida\n(pypdf)]
         PDF --> TE[Tabellextrahering\n(tabell-rader)]
         PDF --> FE[Sidor renderas till PNG]
-        FE --> IM[Figurbeskrivning\ngemma3:4b via Ollama]
+        FE -. planned .-> IM[Figurbeskrivning\ngemma3:4b via Ollama]
         PT --> EC[E5 passage-embedding]
         TE --> EC
         IM --> EC
@@ -45,11 +42,8 @@ flowchart LR
 - **Table chunks** are detected by a heuristic: lines with 2+ whitespace-
   separated tokens including numbers are grouped as table rows. Each table
   is indexed as a separate chunk prefixed with `[TABELL sida N]`.
-- **Figure chunks** are page images rendered with PyMuPDF and described
-  with gemma3:4b via Ollama's vision API. Each description is indexed as
-  a chunk prefixed with `[FIGUR sida N]`.
-- **All chunk types** share the same Chroma collection and E5 embedding,
-  so retrieval can find the right chunk type for each question.
+- **Figure chunks** are planned. The evaluation currently skips figure descriptions.
+- **Text and supplied table chunks** share the same Chroma collection and E5 embedding.
 
 ## Run it
 
@@ -62,7 +56,7 @@ uv run streamlit run projects/05-multimodal-rag/app.py          # demo UI
 
 ## Data
 
-| Dokument | Sidor | Källa | Licens |
+| Dokument | Extraherade textsidor | Källa | Licens |
 |---|---|---|---|
 | SOU 2026:43 *Åtgärder mot överskuldsättning* | 474 | Riksdagens öppna data | Fri återanvändning med attribution |
 
@@ -80,8 +74,9 @@ Relevant pages are marked per question. No question is about a named person.
 ## Results
 
 From [`results/2026-12-14_3.json`](results/2026-12-14_3.json): 30 golden questions,
-LLM `qwen2.5:7b` via Ollama, E5 `intfloat/multilingual-e5-small`, Chroma index with
-text + table chunks, commit `b4d485e`, run on 2026-12-14 (27 s total).
+LLM `qwen2.5:7b` via Ollama, E5 `intfloat/multilingual-e5-small`, commit
+`b4d485e-dirty`, run on 2026-12-14 (15.3 s total). The saved results do not record
+the index contents or the number of extracted tables.
 
 | Mått | Värde | 95 % Wilson-intervall |
 |---|---|---|
@@ -94,25 +89,16 @@ text + table chunks, commit `b4d485e`, run on 2026-12-14 (27 s total).
 
 ## Baseline
 
-Projekt 01:s pipeline (text-endast, ingen tabell/figur-hantering) är baslinjen.
-Resultaten visar att text + tabell-chunks inte förbättrar träffsäkerheten
-på detta golden set. Detta kan bero på:
-
-1. Golden set-sidorna (150, 200) kanske inte innehåller det förväntade innehållet
-   (sidorna var valda innan PDF-innehållet granskades).
-2. Tabellextraheringsheuristiken hittar 2608 "tabeller" (för många, inkluderar
-   icke-tabell-innehåll), vilket späder ut indexet.
-3. E5-embedding kanske inte matchar bra på tabell-innehåll.
+Projekt 01:s text-only pipeline is the intended baseline. A comparison on this
+golden set has not been saved, so improvement over the baseline is not measured.
 
 ## Limitations
 
 - **Golden set ej validerat mot faktiskt PDF-innehåll.** Relevanta sidor var
   valda utan att först granska vad som faktiskt finns på sidorna 150 och 200.
-- **Figurbeskrivningar ej implementerade.** gemma3:4b via Ollama har vision-
-  stöd, men API-formatet för bildskick behöver justeras. Alla 484 sidobeskrivningar
-  hoppades över i denna körning (se nedan).
-- **Tabellextraheringsheuristik är för bred.** 2608 upptäckta "tabeller" är
-  för många; heuristiken behöver förfinas för att bara hitta riktiga tabeller.
+- **Figurbeskrivningar ej implementerade.** Den sparade evalen hoppade över dem.
+- **Tabellextraheringsheuristiken** behöver valideras mot faktiska tabeller;
+  antalet extraherade tabeller finns inte i den sparade resultatfilen.
 - **Enkel utvärdering.** Endast hit@k på sida och domarbedömning; inga
   detaljerade tabell-/figur-specifika mått.
 

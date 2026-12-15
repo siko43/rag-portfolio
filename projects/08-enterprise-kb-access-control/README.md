@@ -1,17 +1,16 @@
 # 08 · Enterprise KB with Access Control
 
 An enterprise knowledge base where every document has group-based permissions.
-Users with different roles are tested to ensure they cannot read documents they
-don't have access to. The permission filter lives in the search itself, not
-afterward - so sensitive information cannot leak via summaries or citations.
+The prototype applies group-based filtering after retrieval, not inside the
+search. It has no saved evaluation establishing leak prevention.
 
 ## The problem
 
 In a typical RAG system, documents are retrieved first and permission checks
 happen afterward (or not at all). This can lead to leaks: a user without access
 to a document can still get its content via summaries or citations. Project 08
-builds a system where permission filtering happens at search time, so
-unauthorized documents are never returned.
+explores group-based filtering, but the current implementation retrieves
+results before filtering them. This does not meet the intended security design.
 
 ## How it works
 
@@ -20,11 +19,11 @@ flowchart LR
     subgraph Indexing
         D[Dokument] --> G[Grupper/behörigheter]
         G --> P[Behörighetsmetadata per chunk]
-        P --> I[Chroma-index med metadata-filter]
+        P --> I[Chroma-index]
     end
     subgraph Search
         U[Användare + roll] --> G2[Användarens grupper]
-        Q[Fråga] --> S[Sök med grupp-filter]
+        Q[Fråga] --> S[Sök och filtrera efter hämtning]
         S --> I
     end
     subgraph Answering
@@ -34,11 +33,10 @@ flowchart LR
 ```
 
 - **Documents are tagged with allowed groups** at indexing time.
-- **Search uses group-based filtering**: only chunks whose allowed groups
-  intersect with the user's groups are returned.
-- **Unauthorized documents never reach the LLM**, so they cannot leak via
-  summaries, citations, or side channels.
-- **A baseline pipeline** (filter after search) is included for comparison.
+- **Filtering happens after retrieval** by parsing groups from source metadata.
+  Unauthorized chunks are retrieved internally before the filter is applied.
+- **Leak prevention is not established:** no evaluation is saved, and filtering
+  at retrieval time remains to be implemented and tested.
 
 ## Run it
 
@@ -53,7 +51,7 @@ uv run streamlit run projects/08-enterprise-kb-access-control/app.py          # 
 
 Uses SOU 2026:43 *Åtgärder mot överskuldsättning* from Riksdagens öppna data.
 
-| Dokument | Sidor | Källa | Licens |
+| Dokument | Extraherade textsidor | Källa | Licens |
 |---|---|---|---|
 | SOU 2026:43 *Åtgärder mot överskuldsättning* | 474 | Riksdagens öppna data | Fri återanvändning med attribution |
 
@@ -71,10 +69,9 @@ authorized access and leak prevention.
 
 ## Results
 
-Resultat är **inte meningsfulla än**. Eval-körningen behöver en fungerande
-Chroma-index från projekt 01 för att dokument-sök ska returnera relevanta
-resultat. Med nuvarande uppsättning returnerar sökningen inga träffar för
-de flesta frågor, vilket ger 0% läck-rate men också låg återkallning.
+Resultat är **inte verifierade än**: ingen eval-körning finns sparad i `results/`.
+Projektets dokumentation anger att ett fungerande Chroma-index behövs för att
+dokumentsök ska returnera relevanta resultat.
 
 | Mått | Värde | 95 % Wilson-intervall |
 |---|---|---|
@@ -89,8 +86,7 @@ sammanfattningar eller citat från obehöriga dokument.
 
 ## Limitations
 
-- **Tomt eller felaktigt Chroma-index.** Sökningen returnerar inga träffar för
-  de flesta frågor, vilket ger 0% läck-rate men också låg återkallning (66.7%).
+- **Index behöver verifieras.** Ingen sparad körning styrker läck-rate eller återkallning.
 - **Syntetiska grupper och användare.** Inga riktiga personuppgifter används;
   grupper och användare är påhittade för testning.
 - **Ett enda dokument.** Kunskapsbasen innehåller endast SOU 2026:43, vilket
@@ -98,8 +94,7 @@ sammanfattningar eller citat från obehöriga dokument.
 
 ## What I'd do next
 
-1. Koppla ihop med projekt 01:s Chroma-index så dokument-sök returnerar
-   relevanta träffar.
+1. Flytta behörighetsfiltret till sökningen och testa att otillåtna chunkar inte hämtas.
 2. Utöka kunskapsbasen med flera dokument och olika behörighetsgrupper.
 3. Lägg till fler användarroller och mer komplexa behörighetsregler.
 4. Testa med mer komplexa läck-scenarier (t.ex. dokument som refererar till

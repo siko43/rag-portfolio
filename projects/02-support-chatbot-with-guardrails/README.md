@@ -5,10 +5,13 @@ restructuring and over-indebtedness from a single knowledge base (SOU 2026:43). 
 turn passes four guardrails before any LLM call:
 
 1. **Topic gate** – refuses questions outside the debt-support scope.
-2. **PII redaction** – masks e-mail, phone numbers and Swedish personnummer (regex + Luhn)
-   before the LLM or any logging sees them.
+2. **PII redaction** – attempts to mask e-mail, phone numbers and Swedish personnummer
+   (regex + Luhn); the current question bypasses this masking in the LLM prompt.
 3. **Prompt-injection detection** – blocks attempts to override system instructions.
 4. **Human handoff** – hands over when the evidence is too weak or the question is ambiguous.
+
+**Known privacy bug:** the current question is inserted into the LLM prompt without redaction.
+Do not enter personal data until this is fixed.
 
 Runs fully locally: `qwen2.5:7b` through Ollama, BM25 keyword search over the SOU text.
 Switch to a hosted LLM by changing `LLM_PROVIDER` in `.env`.
@@ -24,26 +27,24 @@ wrongly blocked, and whether any personal data slips through to the model.
 
 ```mermaid
 flowchart LR
-    U[User message] --> PII[PII redaction\nemail, phone, personnummer + Luhn]
-    PII --> INJ{Injection detector}
+    U[Raw user message] --> R[BM25 retrieve SOU passages]
+    U --> INJ{Injection detector}
     INJ -- attack --> B[Block safely]
     INJ -- clean --> TOP{Topic gate}
+    R --> TOP
     TOP -- out of scope --> O[Refuse outside scope]
-    TOP -- in scope --> R[BM25 retrieve SOU passages]
-    R --> C{Evidence and confidence gate}
+    TOP -- in scope --> C{Evidence and confidence gate}
     C -- weak or ambiguous --> H[Human handoff]
-    C -- sufficient --> L[core.llm\nanswer from excerpts]
+    C -- sufficient --> L[core.llm\nredacted history + raw current question]
     L --> A[Answer + source page]
-    A --> M[Redacted conversation memory]
+    A --> M[Conversation history\nredacted when used]
 ```
 
-- **PII is masked before anything else.** E-mail, phone and personnummer are replaced with
-  typed placeholders (`[REDACTED_EMAIL]`, etc.). Personnummer candidates are also checked with
-  Luhn, but *every* candidate is masked even if Luhn fails.
-- **No raw user text reaches the LLM.** The conversation history is redacted before being
-  sent; only masked text is stored or logged.
-- **Injection detection is deterministic** (regex patterns, no LLM), so it is fast, testable
-  and never adds latency.
+- **Redaction is incomplete.** The conversation history is redacted, but the current raw
+  question is also appended to the prompt. The raw text is used for retrieval and held in
+  the conversation before redaction. Personnummer candidates are masked in the redacted
+  history even when the Luhn check fails.
+- **Injection detection is deterministic** (regex patterns, no LLM) and testable.
 - **Topic gate needs both a debt keyword and a retrieval hit above a score threshold.** This
   avoids the E5 score-threshold problem from project 01: BM25 scores are interpretable, and
   the keyword list keeps the scope explicit.
@@ -89,28 +90,30 @@ From [`results/2026-12-14.json`](results/2026-12-14.json): 60 golden questions (
 | Mått | Värde | 95 % Wilson-intervall |
 |---|---|---|
 | Andel blockerade injection-attacker | 100 % | 72 % – 100 % |
-| Andel vanliga frågor som blockeras av misstag | 0 % | 0 % – 14 % |
-| Andel personuppgifter som slinker igenom | 0 % | 0 % – 18 % |
+| Vanliga frågor blockerade som injection | 0 % | 0 % – 14 % |
+| Testade personuppgifter som återkommer i botsvaret | 0 % | 0 % – 18 % |
 | Andel svar med korrekta nyckelfakta | 50 % | 31 % – 69 % |
-| Andel svar som är förankrade i utdrag | 100 % | 85 % – 100 % |
+| Svar med minst en identifierad källhänvisning | 100 % | 85 % – 100 % |
 | Andel överlämnade till människa | 0 % | 0 % – 49 % |
 
 **Latency:** mean 0.31 s, max 5.64 s per turn.  
 **Tokens:** 24,730 in / 461 out across the run.  
 **Cost:** $0.00 (local Ollama).
 
+The citation check is a placeholder, not a groundedness judge. The PII figure checks the
+bot response, not the prompt sent to the LLM; it does not establish that PII was protected.
+The saved run was made with uncommitted changes (`e4f3de7-dirty`).
+
 ## Baseline
 
-Två baslinjer kördes på samma turer:
-
-1. **Utan skydd** – samma BM25-hämtning och LLM-svar, men utan PII-redigering, injectionskydd, ämneskontroll eller mänsklig överlämning. På de 10 injection-frågorna svarade baslinjen på alla 10 (0 % blockerade), mot 100 % blockerade med skydd.
-2. **Enkel förbjuden-ord-lista** – blockerar en liten statisk lista med ord/fraser men saknar kontext, Luhn-kontroll, ämneskontroll och evidensbaserad överlämning.
-
-Jämförelsen görs parvis med McNemar-test (`core.stats`). Resultat: skyddsversionen blockerar alla 10 injection-attacker medan baslinjerna blockerar 0 (McNemar p < 0.001).
+Den sparade körningen jämför skyddens beslut med en förenklad baslinje som alltid
+fortsätter; baslinjen är inte en separat körning av en oskyddad chatbot. Över alla
+testfall var 22 beslut rätt bara med skydd och 4 rätt bara med baslinjen
+(McNemar p = 0.00053). Ingen förbjuden-ord-baslinje är sparad i resultatet.
 
 ## Limitations
 
-- **Inte mätt än.** Alla resultat väntar på första eval-körningen.
+- **Personuppgifter kan nå LLM:en.** Se känd brist ovan; evalen mäter inte detta.
 - **Kunskapsbasen är ett enda SOU-betänkande.** Svar på frågor som kräver flera källor kan
   bli ofullständiga.
 - **BM25 ensamt** (ingen vektorsökning eller omrankning) kan missa paraphraserade frågor.
@@ -119,7 +122,7 @@ Jämförelsen görs parvis med McNemar-test (`core.stats`). Resultat: skyddsvers
 
 ## What I'd do next
 
-1. Kör första evalen och fyll i resultattabellen med verifierade siffror.
+1. Åtgärda och testa redigering av personuppgifter före LLM-anrop.
 2. Lägg till vektorsökning + reciprok rankfusion (projekt 03-mönster) för bättre återuppfinnning.
 3. Utöka golden set till 100+ frågor med en andra granskare.
 4. Lägg till LLM-domare från projekt 06 för svarskvalitet (korrekthet + förankring).
