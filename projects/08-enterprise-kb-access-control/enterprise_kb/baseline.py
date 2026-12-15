@@ -105,6 +105,7 @@ Rules:
         )
 
         return {
+            "retrieved": [h.source for h in hits],  # everything pulled from the store
             "answer": response.text.strip(),
             "hits": [
                 {"source": h.source, "page": h.page, "score": h.score, "text": h.text}

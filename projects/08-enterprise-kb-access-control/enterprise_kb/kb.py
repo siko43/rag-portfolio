@@ -50,15 +50,20 @@ def build_kb(
     auth: object,  # AuthModel instance
     source: str = "SOU_2026_43_overskuldsattning.pdf",
     persist_dir: str | Path | None = None,
+    extra_docs: list[tuple[Path, str]] = (),
 ) -> KB:
-    """Build a Chroma index with permission metadata per chunk (see index_entries)."""
-    pages = load_pages(pages_path)
-    chunks = chunk_pages(pages, source=source, size=100, overlap=20)
+    """Build a Chroma index with permission metadata per chunk (see index_entries).
+
+    `extra_docs` are more (pages_path, source) pairs; each gets its groups from `auth`.
+    """
+    chunks = []
+    for path, src in [(pages_path, source), *extra_docs]:
+        chunks += chunk_pages(load_pages(path), source=src, size=100, overlap=20)
 
     entries: list[ChunkEntry] = []
     for c in chunks:
         # All chunks from the same document share the same allowed_groups
-        doc_allowed = auth.doc_allowed_groups(source)
+        doc_allowed = auth.doc_allowed_groups(c.source)
         entries.append(
             ChunkEntry(
                 text=c.text,
