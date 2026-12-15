@@ -1,0 +1,21 @@
+{
+  "license": "Riksdagens öppna data: free to use and redistribute with attribution ('Källa: Sveriges riksdag' / 'Source: The Swedish Parliament'). Terms: https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/anvandarstod/anvandningsvillkor/. SOU texts are also official documents without copyright under 9 § upphovsrättslagen (1960:729).",
+  "documents": [
+    {
+      "file": "SOU_2026_43_overskuldsattning.pdf",
+      "title": "Åtgärder mot överskuldsättning",
+      "designation": "SOU 2026:43",
+      "dok_id": "HEB343",
+      "url": "https://data.riksdagen.se/fil/C0A01395-939E-4F11-8133-86596805C855",
+      "sha256": "bbdecd6fe9daf9a7c95b8c7fcec11b517f9debe31513d7a9942b604b9dbceb09"
+    },
+    {
+      "file": "SOU_2026_44_datadelning.pdf",
+      "title": "En stärkt förmåga till modern datadelning",
+      "designation": "SOU 2026:44",
+      "dok_id": "HEB344",
+      "url": "https://data.riksdagen.se/fil/15501836-20D7-41CF-9F9A-7F0522649841",
+      "sha256": "1aba7f81dc6de96a18db8e76a0317dc7cc2317dec0534ea358ca519346d9e8f9"
+    }
+  ]
+}
