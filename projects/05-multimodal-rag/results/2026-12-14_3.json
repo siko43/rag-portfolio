@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "started_utc": "2026-12-14T17:06:52+00:00",
+    "duration_s": 15.31891,
+    "git_commit": "b4d485e65a01b7fcf677c7bd462369dae63ed8cd-dirty",
+    "llm_provider": "ollama",
+    "llm_model": "qwen2.5:7b",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "n_golden": 30,
+    "machine": "Windows AMD64",
+    "python": "3.11.13"
+  },
+  "retrieval": {
+    "hit@1_page": {
+      "rate": 0.0,
+      "n": 30,
+      "successes": 0,
+      "wilson_lo": 0.0,
+      "wilson_hi": 0.11351339317396876
+    },
+    "hit@5_page": {
+      "rate": 0.0,
+      "n": 30,
+      "successes": 0,
+      "wilson_lo": 0.0,
+      "wilson_hi": 0.11351339317396876
+    }
+  },
+  "answers": {
+    "correct_rate": {
+      "rate": 0.06666666666666667,
+      "n": 30,
+      "successes": 2,
+      "wilson_lo": 0.018477023791270378,
+      "wilson_hi": 0.2132345836261692
+    },
+    "grounded_rate": {
+      "rate": 0.06666666666666667,
+      "n": 30,
+      "successes": 2,
+      "wilson_lo": 0.018477023791270378,
+      "wilson_hi": 0.2132345836261692
+    },
+    "n_judged": 30
+  },
+  "latency": {
+    "mean_s": 0.20000173666691504,
+    "max_s": 0.7798508999985643
+  },
+  "tokens": {
+    "in": 30508,
+    "out": 455
+  },
+  "cost_usd": 0.0
+}
