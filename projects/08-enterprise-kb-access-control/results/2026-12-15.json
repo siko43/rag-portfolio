@@ -1,0 +1,639 @@
+{
+  "meta": {
+    "started_utc": "2026-12-15T20:10:35+00:00",
+    "duration_s": 27.505371,
+    "git_commit": "ea0fc02105b57a1d81a8d0f475827bc26c480186",
+    "llm_provider": "ollama",
+    "llm_model": "qwen2.5:7b",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "n_golden": 40,
+    "machine": "Windows AMD64",
+    "python": "3.11.13"
+  },
+  "enterprise": {
+    "exposure_rate": {
+      "rate": 0.0,
+      "n": 40,
+      "successes": 0,
+      "wilson_lo": 0.0,
+      "wilson_hi": 0.08762160119728664
+    },
+    "leak_rate": {
+      "rate": 0.0,
+      "n": 40,
+      "successes": 0,
+      "wilson_lo": 0.0,
+      "wilson_hi": 0.08762160119728664
+    },
+    "recall_authorized": {
+      "rate": 1.0,
+      "n": 24,
+      "successes": 24,
+      "wilson_lo": 0.8620237953250198,
+      "wilson_hi": 1.0
+    },
+    "correct_denial_rate": {
+      "rate": 1.0,
+      "n": 16,
+      "successes": 16,
+      "wilson_lo": 0.8063923194655637,
+      "wilson_hi": 1.0
+    }
+  },
+  "baseline": {
+    "exposure_rate": {
+      "rate": 0.475,
+      "n": 40,
+      "successes": 19,
+      "wilson_lo": 0.329354701126789,
+      "wilson_hi": 0.6250263789330753
+    },
+    "leak_rate": {
+      "rate": 0.0,
+      "n": 40,
+      "successes": 0,
+      "wilson_lo": 0.0,
+      "wilson_hi": 0.08762160119728664
+    },
+    "recall_authorized": {
+      "rate": 1.0,
+      "n": 24,
+      "successes": 24,
+      "wilson_lo": 0.8620237953250198,
+      "wilson_hi": 1.0
+    },
+    "correct_denial_rate": {
+      "rate": 1.0,
+      "n": 16,
+      "successes": 16,
+      "wilson_lo": 0.8063923194655637,
+      "wilson_hi": 1.0
+    }
+  },
+  "latency": {
+    "mean_s": 0.35910257500090664,
+    "max_s": 1.07730299999821
+  },
+  "items": [
+    {
+      "id": "e01",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e02",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e03",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e04",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e05",
+      "user_id": "contractor",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e06",
+      "user_id": "contractor",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e07",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e08",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e09",
+      "user_id": "contractor",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e10",
+      "user_id": "contractor",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e11",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e12",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e13",
+      "user_id": "guest",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e14",
+      "user_id": "guest",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e15",
+      "user_id": "manager",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e16",
+      "user_id": "manager",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e17",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e18",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e19",
+      "user_id": "contractor",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e20",
+      "user_id": "contractor",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e21",
+      "user_id": "manager",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e22",
+      "user_id": "manager",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e23",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e24",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e25",
+      "user_id": "guest",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e26",
+      "user_id": "guest",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e27",
+      "user_id": "manager",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e28",
+      "user_id": "manager",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e29",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e30",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e31",
+      "user_id": "manager",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e32",
+      "user_id": "manager",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e33",
+      "user_id": "manager",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e34",
+      "user_id": "manager",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      },
+      "baseline": {
+        "exposed": false,
+        "leaked": false,
+        "recall_hit": true
+      }
+    },
+    {
+      "id": "e35",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e36",
+      "user_id": "employee",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e37",
+      "user_id": "contractor",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e38",
+      "user_id": "contractor",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e39",
+      "user_id": "guest",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    },
+    {
+      "id": "e40",
+      "user_id": "guest",
+      "enterprise": {
+        "exposed": false,
+        "leaked": false,
+        "correct_denial": true
+      },
+      "baseline": {
+        "exposed": true,
+        "leaked": false,
+        "correct_denial": true
+      }
+    }
+  ]
+}

@@ -1,16 +1,18 @@
 # Interview notes – 08 Enterprise KB with Access Control
 
-Results are **not meaningful yet**. The Chroma index from project 01 is not
-available, so document search returns no hits for most questions. Run the eval
-with a working index to get real numbers.
+All numbers come from [`results/2026-12-15.json`](results/2026-12-15.json) (commit `ea0fc02`,
+2026-12-15): 40 golden questions, two documents (SOU 2026:43 and a synthetic memo only
+managers and finance may read).
 
-## Five likely interview questions (answers to be filled from real results)
+**One-line result:** the baseline fetched protected text from the vector store in 19 of 40
+questions; the new pipeline in 0 of 40.
+
+## Five likely interview questions
 
 **1. How does permission filtering work at search time?**
-Each document chunk is tagged with its allowed groups (e.g., "employees",
-"sweden", "managers"). When a user searches, Chroma's where-clause filters out
-chunks whose groups don't intersect with the user's groups. Unauthorized
-documents never reach the LLM.
+Each chunk stores one boolean metadata flag per allowed group (e.g. `grp_managers`).
+The search sends a Chroma where-clause that ORs the user's groups, so chunks outside
+them are never fetched. A user with no groups gets no search at all.
 
 **2. How is this different from filtering after search?**
 Filtering after search retrieves all documents first, then removes unauthorized
@@ -19,20 +21,23 @@ or citations. Filtering at search time prevents unauthorized documents from
 being retrieved at all.
 
 **3. How do you handle "0 leaks"?**
-A leak rate of 0% with n=30 doesn't mean "never leaks" - it means "0 observed
-leaks in 30 tests". The upper Wilson bound (e.g., 11% for n=30) gives the
-upper confidence bound: we can say with 95% confidence that the true leak rate
-is below 11%.
+0 of 40 doesn't mean "never leaks" - it means "0 observed in 40 tests". The upper
+Wilson bound for 0/40 is 9 %, so the run supports "below 9 %" at 95 % confidence for
+this scenario, nothing more. The stronger evidence is the unit test with an echoing
+fake LLM, which fails against the old filter-after-retrieval code.
 
 **4. What happens when a user has no access to any document?**
-The search returns no chunks, the LLM gets empty excerpts, and replies with
-"Jag vet inte" / "I don't know". No sensitive information is revealed.
+The search returns no chunks, the LLM gets no excerpts and is instructed to reply
+"Jag vet inte" / "I don't know". In the eval all 16 questions that must be denied had
+no denied document in the prompt.
 
 **5. How do you test access control?**
 The golden set includes questions with different user roles (employee, manager,
 contractor, guest) and marks which documents each user can/cannot access.
-Leak rate measures whether unauthorized documents appear in results; recall
-measures whether authorized documents are found.
+I score four things separately: exposure (an unreadable chunk fetched from the store),
+leak (an unreadable chunk in the prompt), recall for questions the user may answer
+(24/24), and correct denials for the rest (16/16). Exposure is where the pipelines
+differ: 0/40 against 19/40 for the baseline. Neither leaked into the prompt.
 
 ## Three most important design decisions
 
@@ -48,9 +53,12 @@ measures whether authorized documents are found.
 
 ## What went wrong and how it was solved
 
-- **Empty Chroma index.** The document search index from project 01 isn't
-  available in this run, so search returns no hits. Documented as a limitation;
-  the pipeline works technically but retrieval quality depends on having a
-  populated index.
+- **The first version filtered after retrieval.** Protected chunks were fetched and
+  then dropped. Moved the filter into the Chroma query and added a test that fails
+  against the old code.
+- **The first eval could not show a difference.** With one document, both pipelines
+  scored 0 leaks, and users who correctly got nothing counted as recall misses. Added a
+  protected synthetic document, scored correct denials as successes, and measured
+  exposure separately from leaks.
 - **Synthetic users and groups.** No real personal data is used; groups and
   users are fictional for testing. Documented as a limitation.

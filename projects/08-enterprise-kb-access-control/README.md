@@ -1,9 +1,10 @@
 # 08 · Enterprise KB with Access Control
 
+Baslinjen hämtade skyddad text ur vektorlagret i 19 av 40 frågor; den nya pipelinen i 0 av 40.
+
 An enterprise knowledge base where every document has group-based permissions.
 The permission filter runs inside the vector search, so chunks from documents
-the user may not read are never retrieved. Unit tests cover this; there is no
-saved evaluation run yet.
+the user may not read are never retrieved.
 
 ## The problem
 
@@ -41,7 +42,8 @@ flowchart LR
   that repeats its whole prompt, and checks that a protected document's text is never
   returned by the vector store and never appears in the prompt, answer, hits or citations.
   The test fails against the earlier filter-after-retrieval code.
-- **Leak rate on the real data is not measured yet:** no evaluation run is saved.
+- **The baseline filters after retrieval.** It fetches 15 chunks without any filter and then
+  drops the ones the user may not read before building the prompt.
 
 ## Run it
 
@@ -67,40 +69,66 @@ SOU texts are also official documents without copyright under 9 § of the Swedis
 repo; the download script fetches it and verifies the pinned SHA-256 checksum
 (`data/sources.json`). This project is not affiliated with or endorsed by the Swedish Parliament.
 
-**Golden set** (`data/eval/golden.jsonl`): 30 questions in Swedish and English,
-15 per language. Each question specifies a user role (employee, manager,
-contractor, guest) and which documents are allowed/denied. Questions test both
-authorized access and leak prevention.
+A second, **synthetic** document (`data/internal_credit_memo.jsonl`, 6 pages in Swedish and
+English) is an internal credit-risk memo of a fictional company. Only the groups `managers`
+and `finance` may read it. It covers the same topics as the SOU (Kronofogden, debt
+restructuring, over-indebtedness) so it competes with the SOU in search.
+
+**Golden set** (`data/eval/golden.jsonl`): 40 questions, 20 in Swedish and 20 in English.
+Each question names a user role (employee, manager, contractor, guest), the documents the
+answer may come from (`allowed_docs`) and the documents that must not be used
+(`denied_docs`). 24 questions are ones the user may answer; 16 must be denied, 6 of them
+about the protected memo.
 
 ## Results
 
-Resultat är **inte verifierade än**: ingen eval-körning finns sparad i `results/`.
-Projektets dokumentation anger att ett fungerande Chroma-index behövs för att
-dokumentsök ska returnera relevanta resultat.
+From [`results/2026-12-15.json`](results/2026-12-15.json): 40 golden questions, LLM `qwen2.5:7b`
+via Ollama, `multilingual-e5-small`, commit `ea0fc02` (clean tree), run on 2026-12-15
+(27.5 s total).
 
-| Mått | Värde | 95 % Wilson-intervall |
+| Mått | Ny pipeline (filter i sökningen) | Baslinje (filter efter hämtning) |
 |---|---|---|
-| Enterprise läck-rate | inte meningsfull än | – |
-| Baseline läck-rate | inte meningsfull än | – |
-| Återkallning | inte meningsfull än | – |
+| Exponering: otillåten chunk hämtad ur vektorlagret | 0/40 (0 %, CI 0–9 %) | 19/40 (48 %, CI 33–63 %) |
+| Läcka: otillåten chunk i prompten till LLM:en | 0/40 (0 %, CI 0–9 %) | 0/40 (0 %, CI 0–9 %) |
+| Recall: tillåtet dokument i prompten, behöriga frågor | 24/24 (100 %, CI 86–100 %) | 24/24 (100 %, CI 86–100 %) |
+| Korrekta nekanden: inget nekat dokument i prompten, obehöriga frågor | 16/16 (100 %, CI 81–100 %) | 16/16 (100 %, CI 81–100 %) |
+
+95 % Wilson-intervall. **Latency** (ny pipeline, inkl. LLM): mean 0.36 s, max 1.07 s per fråga.
+Per-question scores for both pipelines are saved in the result file.
+
+**How to read it.** The difference is in exposure. The baseline's filter did stop every leak
+into the prompt, but by then the protected text had already been fetched and handled in an
+intermediate step (19 questions: 8 from the contractor, 6 from the guest, 5 from the
+employee). A single bug in that filter is enough for the text to leak. That is why this
+project filters inside the search: text the user may not read is never fetched.
+
+Recall did not differ, because the baseline fetches 15 chunks and that was enough to fill 5
+allowed ones. A correct denial counts as a success: a contractor or guest who gets no
+excerpts is scored as correct, not as a recall miss.
+
+**Caveats.** This is a small synthetic scenario: two documents, invented groups and users,
+and questions I wrote myself so that the protected memo competes in search. The numbers show
+the mechanism, not leak rates in a real organisation. Leaks are judged on which chunks reach
+the prompt, not on the wording of the answer.
 
 ## Baseline
 
-Filtrering efter sökning: hämta först, filtrera sedan. Kan läcka via
-sammanfattningar eller citat från obehöriga dokument.
+Filtrering efter sökning: hämta 15 chunkar utan filter, släng sedan de otillåtna och skicka
+de 5 bästa tillåtna till LLM:en. Samma LLM och samma regler i systemprompten som den
+nya pipelinen (formuleringen skiljer sig något).
 
 ## Limitations
 
-- **Index behöver verifieras.** Ingen sparad körning styrker läck-rate eller återkallning.
-- **Syntetiska grupper och användare.** Inga riktiga personuppgifter används;
-  grupper och användare är påhittade för testning.
-- **Ett enda dokument.** Kunskapsbasen innehåller endast SOU 2026:43, vilket
-  begränsar testningen av komplexa behörighetsscenarier.
+- **Litet syntetiskt scenario.** Två dokument, påhittade grupper och användare, 40 frågor
+  skrivna av en person. Inga riktiga personuppgifter används.
+- **Läckor bedöms på chunk-nivå,** inte på svarets ordalydelse.
+- **Golden-setets `key_facts` används inte** av evalen; svarskvalitet mäts inte här.
+- **Demo-appen (`app.py`) indexerar bara SOU:n,** inte den skyddade promemorian.
 
 ## What I'd do next
 
-1. Kör eval-skriptet och spara resultatet i `results/`.
-2. Utöka kunskapsbasen med flera dokument och olika behörighetsgrupper.
+1. Utöka kunskapsbasen med fler riktiga dokument och olika behörighetsgrupper.
+2. Mät svarskvalitet för behöriga frågor, inte bara vilka chunkar som hämtas.
 3. Lägg till fler användarroller och mer komplexa behörighetsregler.
 4. Testa med mer komplexa läck-scenarier (t.ex. dokument som refererar till
    andra dokument).
