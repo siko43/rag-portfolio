@@ -84,12 +84,14 @@ class VectorIndex:
     def count(self) -> int:
         return self.collection.count()
 
-    def search(self, query: str, k: int = 5) -> list[Hit]:
+    def search(self, query: str, k: int = 5, where: dict | None = None) -> list[Hit]:
+        """`where` is a Chroma metadata filter applied inside the search, before ranking."""
         if self.count() == 0:
             return []
         result = self.collection.query(
             query_embeddings=[self.embedder.embed_query(query)],
             n_results=min(k, self.count()),
+            where=where,
             include=["documents", "metadatas", "distances"],
         )
         return [

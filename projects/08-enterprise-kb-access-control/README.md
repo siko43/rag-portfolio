@@ -1,16 +1,17 @@
 # 08 · Enterprise KB with Access Control
 
 An enterprise knowledge base where every document has group-based permissions.
-The prototype applies group-based filtering after retrieval, not inside the
-search. It has no saved evaluation establishing leak prevention.
+The permission filter runs inside the vector search, so chunks from documents
+the user may not read are never retrieved. Unit tests cover this; there is no
+saved evaluation run yet.
 
 ## The problem
 
 In a typical RAG system, documents are retrieved first and permission checks
 happen afterward (or not at all). This can lead to leaks: a user without access
 to a document can still get its content via summaries or citations. Project 08
-explores group-based filtering, but the current implementation retrieves
-results before filtering them. This does not meet the intended security design.
+filters by group inside the search query, so unauthorized chunks never reach
+the ranking, the prompt, the answer or the citations.
 
 ## How it works
 
@@ -23,7 +24,7 @@ flowchart LR
     end
     subgraph Search
         U[Användare + roll] --> G2[Användarens grupper]
-        Q[Fråga] --> S[Sök och filtrera efter hämtning]
+        Q[Fråga] --> S[Sök med behörighetsfilter i frågan]
         S --> I
     end
     subgraph Answering
@@ -33,10 +34,14 @@ flowchart LR
 ```
 
 - **Documents are tagged with allowed groups** at indexing time.
-- **Filtering happens after retrieval** by parsing groups from source metadata.
-  Unauthorized chunks are retrieved internally before the filter is applied.
-- **Leak prevention is not established:** no evaluation is saved, and filtering
-  at retrieval time remains to be implemented and tested.
+- **Filtering happens inside retrieval.** Each chunk stores one metadata flag per
+  allowed group, and the search sends a Chroma `where` clause with the user's groups.
+  A user with no groups gets no search at all.
+- **Tested with a worst-case model.** `tests/test_retrieval_access.py` uses a fake LLM
+  that repeats its whole prompt, and checks that a protected document's text is never
+  returned by the vector store and never appears in the prompt, answer, hits or citations.
+  The test fails against the earlier filter-after-retrieval code.
+- **Leak rate on the real data is not measured yet:** no evaluation run is saved.
 
 ## Run it
 
@@ -94,7 +99,7 @@ sammanfattningar eller citat från obehöriga dokument.
 
 ## What I'd do next
 
-1. Flytta behörighetsfiltret till sökningen och testa att otillåtna chunkar inte hämtas.
+1. Kör eval-skriptet och spara resultatet i `results/`.
 2. Utöka kunskapsbasen med flera dokument och olika behörighetsgrupper.
 3. Lägg till fler användarroller och mer komplexa behörighetsregler.
 4. Testa med mer komplexa läck-scenarier (t.ex. dokument som refererar till

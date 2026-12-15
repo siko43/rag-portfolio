@@ -10,9 +10,9 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from core.chunking import Chunk, chunk_pages
+from core.chunking import chunk_pages
 from core.embeddings import Embedder
-from doc_qa.index import VectorIndex
+from doc_qa.index import BATCH, VectorIndex
 
 
 @dataclass(frozen=True)
@@ -51,11 +51,7 @@ def build_kb(
     source: str = "SOU_2026_43_overskuldsattning.pdf",
     persist_dir: str | Path | None = None,
 ) -> KB:
-    """Build a Chroma index with permission metadata per chunk.
-
-    Each chunk gets an `allowed_groups` field. Chroma where-clause filtering
-    ensures chunks from documents the user cannot read are never returned.
-    """
+    """Build a Chroma index with permission metadata per chunk (see index_entries)."""
     pages = load_pages(pages_path)
     chunks = chunk_pages(pages, source=source, size=100, overlap=20)
 
@@ -74,47 +70,48 @@ def build_kb(
             )
         )
 
-    # Build Chroma index
-    chroma_chunks = [
-        Chunk(
-            text=e.text,
-            source=f"{e.source}:g:{','.join(sorted(e.allowed_groups))}:p{e.page}",
-            page=e.page,
-            index=e.index,
-        )
-        for e in entries
-    ]
     index = VectorIndex(embedder, collection="enterprise_kb", persist_dir=persist_dir)
     index.reset()
-    index.add_chunks(chroma_chunks)
+    index_entries(index, entries)
 
     return KB(chunks=entries, index=index)
 
 
+def _group_key(group: str) -> str:
+    return f"grp_{group}"
+
+
+def index_entries(index: VectorIndex, entries: list[ChunkEntry]) -> None:
+    """Store chunks with one boolean metadata flag per allowed group, so search can filter on it."""
+    for start in range(0, len(entries), BATCH):
+        batch = entries[start : start + BATCH]
+        # "file:g:groups:pN" source format is kept because the post-filter baseline parses it.
+        sources = [f"{e.source}:g:{','.join(sorted(e.allowed_groups))}:p{e.page}" for e in batch]
+        index.collection.upsert(
+            ids=[f"{src}#c{e.index}" for src, e in zip(sources, batch, strict=True)],
+            documents=[e.text for e in batch],
+            embeddings=index.embedder.embed_documents([e.text for e in batch]),
+            metadatas=[
+                {"source": src, "page": e.page, **{_group_key(g): True for g in e.allowed_groups}}
+                for src, e in zip(sources, batch, strict=True)
+            ],
+        )
+
+
 def search_with_auth(
     index: VectorIndex,
-    embedder: Embedder,
+    embedder: Embedder | None,
     auth_groups: frozenset[str],
     query: str,
     k: int = 5,
 ) -> list:
-    """Search with permission filtering using Chroma where-clause.
+    """Search only among chunks the user may read.
 
-    Only chunks whose allowed_groups intersect with the user's groups are returned.
-    Chroma's where clause: {"allowed_groups": {"$in": list(user_groups)}}.
-    However, Chroma stores groups as a comma-separated string in source metadata,
-    so we filter post-retrieval instead (simpler and more reliable).
+    The permission filter is a Chroma where-clause inside the vector query, so chunks from
+    documents outside the user's groups are never retrieved, ranked or returned.
     """
-    hits = index.search(query, k=k * 3)  # Retrieve more to account for filtering
-    filtered = []
-    for h in hits:
-        # Parse groups from source metadata: "file:g:g1,g2:p3"
-        parts = h.source.split(":g:")
-        if len(parts) >= 2:
-            groups_part = parts[1].split(":p")[0]
-            doc_groups = frozenset(groups_part.split(","))
-            if auth_groups & doc_groups:
-                filtered.append(h)
-                if len(filtered) >= k:
-                    break
-    return filtered
+    if not auth_groups:
+        return []  # no groups: nothing readable, and an empty $or is invalid in Chroma
+    clauses = [{_group_key(g): True} for g in sorted(auth_groups)]
+    where = clauses[0] if len(clauses) == 1 else {"$or": clauses}
+    return index.search(query, k=k, where=where)
