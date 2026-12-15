@@ -16,7 +16,8 @@ COPY core/ ./core/
 COPY projects/01-document-qa/ ./projects/01-document-qa/
 COPY projects/10-production-rag-api/ ./projects/10-production-rag-api/
 COPY data/ ./data/
-COPY .env ./
+
+# Pass secrets as environment variables at runtime, not during the image build.
 
 EXPOSE 8000
 

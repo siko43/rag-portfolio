@@ -1,0 +1,32 @@
+# Secrets and local configuration
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Git, local environments, and tooling
+.git/
+.claude/
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.vscode/
+.idea/
+
+# Local runtime data
+.chroma/
+**/.chroma/
+**/chroma_db/
+logs/
+**/logs/
+**/data/raw/
+**/data/images/
+**/data/uploads/
+
+# Operating system files
+.DS_Store
+Thumbs.db
