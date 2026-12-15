@@ -8,7 +8,11 @@ before changing anything.
 - One step at a time. After each step: run all tests and gitleaks, commit only when green,
   keep READMEs true, push, check CI.
 - Local models only: Ollama `qwen2.5:7b`, `intfloat/multilingual-e5-small`. No paid APIs.
-- Numbers in READMEs only from saved runs in `results/`.
+- Every number in a README or INTERVIEW must trace to a saved run in `results/` with commit
+  hash and date. Show confidence intervals when n is small. Run evals on a clean tree.
+- Golden-set answers (key facts) come from the source and the question, never from model
+  answers. Never tune prompt or golden set to raise a number. When unsure, pick the stricter
+  reading and say so in the README.
 - Stop and ask if a test breaks or the work goes beyond the agreed steps.
 - Do not start on project 10 until the owner says so.
 
@@ -16,7 +20,7 @@ before changing anything.
 
 ```bash
 uv run ruff check . && uv run ruff format --check .
-uv run pytest -q                      # 180 passed on 2026-12-15
+uv run pytest -q                      # 192 passed on 2026-12-15
 gitleaks git --redact .               # history
 # Files: scan every top-level path except .venv/ and .git/.
 # `gitleaks dir .` reports ~129 hits, all inside third-party packages in .venv/.
@@ -28,10 +32,22 @@ gitleaks git --redact .               # history
 |---------|------|
 | 52d39b9 | Docker: `.env` no longer copied into the build context, `.dockerignore` added |
 | 40b4564 | Docs: unverified claims removed from READMEs and ROADMAP |
-| 7583c25 | 08: permission filter moved inside retrieval (Chroma `where` on per-group metadata flags). `tests/test_retrieval_access.py` proves a user without access never gets protected text from the vector store, prompt, answer, hits or citations. `VectorIndex.search` (project 01) gained an optional `where`. |
-| 5a90658 | 02: current question is redacted before the prompt (it was sent raw). Redaction now also covers +46/0046 and landline phones, personnummer with `+`, names after a cue ("jag heter", "mvh", "my name is" …), and overlapping matches. Tests per PII type plus a pipeline test asserting no PII reaches the LLM prompt. |
+| 7583c25 | 08: permission filter inside retrieval (Chroma `where` on per-group flags); test proves no protected text reaches store results, prompt, answer, hits or citations |
+| 5a90658 | 02: current question redacted before the prompt; phone/personnummer formats, cued names, overlap fix; tests per PII type |
+| 8ce268d | 02: chat history keeps each question and answer once; injection attempts kept out of history |
+| fb69b1d, 44c4939 | 02: run after history fix saved; prompt order = excerpts → earlier turns → current question once |
+| ea0fc02 | 08: synthetic protected memo, 10 new golden questions, eval scores exposure / leak / recall / correct denial separately. **Note:** this commit also contains `02/results/2026-12-15_2.json` by mistake; history was not rewritten because it was already pushed. |
+| 4f7f59b | core: `key_facts_ok` raises on flat key-fact lists and never counts a refusal as correct |
+| d996a1c | 02: 18 flat key-fact rows regrouped (synonym groups from question + SOU); g41/g42 premise note |
+| f3d0352, 709c514 | 02 and 08: eval results and corrected README / INTERVIEW |
 
-CI green on all four pushes.
+## Current numbers
+
+- **02** (`results/2026-12-15_3.json`, commit d996a1c): correct key facts 3/22 (14 %, CI 5–33 %),
+  18/22 refusals; injection blocked 10/10; false blocks 0/24; PII echoed in answer 0/18.
+  Earlier reported 50 % was a measurement bug (refusals counted as correct); rescored 6/22.
+- **08** (`results/2026-12-15.json`, commit ea0fc02): exposure 0/40 vs baseline 19/40; leaks into
+  prompt 0/40 for both; recall 24/24 and correct denials 16/16 for both.
 
 ## Remaining
 
@@ -39,23 +55,25 @@ CI green on all four pushes.
 - `tests/` and `results/` are empty.
 - `production_rag_api/cache.py` and `production_rag_api/evaluate.py` are missing but imported by
   `api.py` and `scripts/run_eval.py`; `api.py` builds the pipeline with `llm=None`.
-- Dockerfile (`projects/10-production-rag-api/Dockerfile`) does `COPY data/ ./data/`, but there is
-  no `data/` at the repository root, so the image cannot build. Not touched. Docker build never
-  verified.
-
-### Project 08
-- No saved eval run: leak rate and recall on the real SOU data are unmeasured.
-- The knowledge base holds one document whose groups cover employee and manager only, so the eval
-  cannot show cross-document leaks; more documents with different groups are needed.
+- Dockerfile does `COPY data/ ./data/`, but there is no `data/` at the repository root, so the
+  image cannot build. Docker build never verified.
 
 ### Project 02
-- The saved run `results/2026-12-14.json` predates the redaction fix; rerun the eval.
-- Names written without a cue are not masked (no NER model).
-- The eval's PII metric checks the bot's answer, not the prompt.
-- Found, not fixed (pre-existing, outside the agreed steps): `ChatPipeline.ask` appends the same
-  `Turn` object twice and then sets its role to `assistant`, so the history sent to the LLM holds
-  the answer twice and never the user's earlier questions. Ask the owner before fixing.
+- Answer quality is low (3/22): the SOU is a legislative inquiry, not a FAQ. A FAQ-style source
+  would help; do not tune the prompt or golden set against the eval.
+- The citation metric counts refusals with `[n]`, so it says nothing about groundedness.
+- Names without a cue ("jag heter", "mvh" …) are not masked; the eval measures PII in the
+  answer, not the prompt (unit tests cover the prompt).
+
+### Project 08
+- Small synthetic scenario (two documents, invented groups, self-written questions).
+- Answer quality is not measured; `app.py` indexes only the SOU, not the protected memo.
+- An earlier run marked `-dirty` was discarded before commit (never in git).
 
 ### Repo-wide
+- Golden sets of 04, 05, 07, 08, 09 and 10 store `key_facts` as flat lists. None of those
+  evals reads `key_facts` today (04 compares SQL results, 05/07 use an LLM judge, 08 scores
+  chunks, 09 checks function names). `key_facts_ok` now raises on flat lists, so fix the format
+  before any of them starts using it.
 - Projects 02–09 are marked `needs review` in `ROADMAP.md`.
 - The project 01 golden set and project 06 reference labels still await independent review.
