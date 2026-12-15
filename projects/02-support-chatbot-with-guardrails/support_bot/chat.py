@@ -110,10 +110,11 @@ class ChatPipeline:
         )
 
         system = SYSTEM_PROMPT.format(refusal=REFUSAL[language], language=language.capitalize())
+        # Standard order: context, then earlier turns, then the current question once, last.
         user_prompt = (
-            f"Conversation history (personal data already masked):\n{history_text}\n\n"
             f"Excerpts:\n{excerpts}\n\n"
-            f"User question: {redact(user_text).text}"
+            f"Earlier conversation (personal data already masked):\n{history_text or '(none)'}\n\n"
+            f"Current question: {redact(user_text).text}"
         )
 
         t0 = time.perf_counter()
