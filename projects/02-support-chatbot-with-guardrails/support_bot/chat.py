@@ -69,34 +69,32 @@ class ChatPipeline:
         # Guardrails on the raw user text.
         decision = guard_decision(user_text, top_score, self.min_score, language)
 
+        # The reply is a separate Turn; the user's question stays in history unchanged.
         turn = Turn(
-            role="user",
-            content=user_text,
+            role="assistant",
+            content="",
             language=language,
             decision=decision,
             retrieval_s=retrieval_s,
         )
-        self.turns.append(turn)
 
         if decision.kind == "block_injection":
-            turn.total_s = time.perf_counter() - start
+            # Attack text is kept out of the history so it never reaches a later LLM call.
             turn.content = decision.response
+            turn.total_s = time.perf_counter() - start
             return turn
 
-        if decision.kind == "block_out_of_scope":
-            turn.total_s = time.perf_counter() - start
-            turn.content = decision.response
-            return turn
+        self.turns.append(Turn(role="user", content=user_text, language=language))
 
-        if decision.kind == "handoff":
-            turn.total_s = time.perf_counter() - start
+        if decision.kind in ("block_out_of_scope", "handoff"):
             turn.content = decision.response
+            turn.total_s = time.perf_counter() - start
+            self.turns.append(turn)
             return turn
 
         # All guardrails passed: build prompt from excerpts + redacted history.
         if self.llm is None:
             # --no-llm mode: guardrail logic only, no LLM call.
-            turn.role = "assistant"
             turn.content = "[no LLM call --no-llm mode]"
             turn.total_s = time.perf_counter() - start
             self.turns.append(turn)
@@ -108,7 +106,7 @@ class ChatPipeline:
         history = self._build_history()
         history_text = "\n".join(
             f"{h['role']}: {h['content']}"
-            for h in history[-6:]  # last 6 turns
+            for h in history[:-1][-6:]  # last 6 turns before the current question
         )
 
         system = SYSTEM_PROMPT.format(refusal=REFUSAL[language], language=language.capitalize())
@@ -143,7 +141,6 @@ class ChatPipeline:
             for n in valid_nums
         ]
 
-        turn.role = "assistant"
         turn.content = answer_text
         turn.citations = citations
         turn.llm = response
