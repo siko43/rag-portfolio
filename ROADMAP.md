@@ -15,6 +15,6 @@ eval that writes `results/<date>.json`, unit tests with green CI, and an `INTERV
 | 5     | 04 | [Text-to-SQL](projects/04-text-to-sql/) | done |
 | 6     | 05 | [Multimodal RAG](projects/05-multimodal-rag/) | done |
 | 7     | 07 | [Agentic RAG](projects/07-agentic-rag/) | done |
-| 8     | 08 | Enterprise KB with Access Control        | not started |
+| 8     | 08 | [Enterprise KB with Access Control](projects/08-enterprise-kb-access-control/) | done |
 | 9     | 09 | Codebase Q&A                             | not started |
 | 10    | 10 | Production RAG API                       | not started |
