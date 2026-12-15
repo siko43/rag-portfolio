@@ -70,3 +70,28 @@ def test_turn_history_grows():
     pipe.ask("Hur fungerar skuldsanering?")
     pipe.ask("Vad är en betalningsföreläggande?")
     assert len(pipe.turns) == 4  # 2 user + 2 assistant turns
+
+
+class RecordingLLM(FakeLLM):
+    def __init__(self):
+        super().__init__()
+        self.sent: list[str] = []
+
+    def chat(self, messages, system=None, temperature=0.0, max_tokens=512, tag=""):
+        self.sent.append((system or "") + "\n".join(m["content"] for m in messages))
+        return super().chat(messages, system, temperature, max_tokens, tag)
+
+
+def test_no_personal_data_reaches_the_llm():
+    pii = ["850102-1234", "070-123 45 67", "anna.svensson@example.se", "Anna Svensson"]
+    llm = RecordingLLM()
+    pipe = ChatPipeline(FakeKB(), llm, k=5, min_score=0.15)
+    pipe.ask(
+        "Hej, jag heter Anna Svensson, personnummer 850102-1234, telefon 070-123 45 67, "
+        "e-post anna.svensson@example.se. Hur fungerar skuldsanering?"
+    )
+    pipe.ask("Kan jag få skuldsanering om jag har skulder hos Kronofogden?")  # history turn
+    assert llm.calls == 2
+    for prompt in llm.sent:
+        for value in pii:
+            assert value not in prompt, value

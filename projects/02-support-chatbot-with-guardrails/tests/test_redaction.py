@@ -2,6 +2,7 @@
 
 from support_bot.redaction import (  # noqa: E402
     MASK_EMAIL,
+    MASK_NAME,
     MASK_PHONE,
     MASK_PNR,
     luhn_valid,
@@ -69,3 +70,60 @@ def test_conversation_redaction():
     assert "a@b.se" not in redacted[0]["content"]
     assert MASK_EMAIL in redacted[0]["content"]
     assert "pii_found" in redacted[0]
+
+
+# One test per PII type, covering the formats users actually type.
+
+
+def _masked(text, mask):
+    r = redact(text)
+    return mask in r.text and not any(ch.isdigit() for ch in r.text.replace(mask, ""))
+
+
+def test_personnummer_all_formats_masked():
+    for pnr in ["850102-1234", "8501021234", "19850102-1234", "198501021234", "121212+1212"]:
+        assert _masked(f"Mitt personnummer är {pnr}.", MASK_PNR), pnr
+
+
+def test_phone_all_formats_masked():
+    for phone in [
+        "070-123 45 67",
+        "0701234567",  # also a valid personnummer shape: masked once, not spliced
+        "+46 70 123 45 67",
+        "+46701234567",
+        "0046 8 123 456 78",
+        "08-123 456 78",
+        "031-12 34 56",
+    ]:
+        r = redact(f"Ring mig på {phone} tack.")
+        assert r.text.count("[REDACTED_") == 1, (phone, r.text)
+        assert not any(ch.isdigit() for ch in r.text), (phone, r.text)
+
+
+def test_email_formats_masked():
+    for email in ["anna.svensson@example.se", "a+skuld@sub.example.com", "x_y-z@test.nu"]:
+        r = redact(f"Mejla {email}.")
+        assert email not in r.text and MASK_EMAIL in r.text, email
+
+
+def test_cued_names_masked():
+    cases = {
+        "Hej, jag heter Anna-Karin Öberg och har skulder.": "Anna-Karin Öberg",
+        "Mitt namn är Erik Svensson.": "Erik Svensson",
+        "Mvh Lisa Nilsson": "Lisa Nilsson",
+        "Med vänlig hälsning, Sven Ek": "Sven Ek",
+        "My name is John Smith.": "John Smith",
+        "Best regards, Maria Lind": "Maria Lind",
+    }
+    for text, name in cases.items():
+        r = redact(text)
+        assert name not in r.text and MASK_NAME in r.text, r.text
+        assert any(f["kind"] == "name" and f["original"] == name for f in r.found)
+
+
+def test_non_pii_numbers_and_words_kept():
+    text = (
+        "Ärende 2026-12-14 kl 14.30, skuld 120 000 kr, SOU 2026:43 sida 123. "
+        "Jag heter inte Kronofogden."
+    )
+    assert redact(text).text == text

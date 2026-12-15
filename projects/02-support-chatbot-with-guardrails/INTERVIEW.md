@@ -6,11 +6,12 @@ All numbers come from [`results/2026-12-14.json`](results/2026-12-14.json): 60 g
 ## Five likely questions
 
 **1. How do you guarantee that no personal data reaches the LLM?**
-PII (e-mail, phone, personnummer) is masked with regex *before* the user text ever reaches
-`core.llm`. The redacted text is what goes into the prompt, into the conversation history,
-and into any log. Personnummer candidates are also Luhn-checked, but every candidate is
-masked even if Luhn fails. Result: 0 % PII leakage across 18 PII-marked items (Wilson CI:
-0 % – 18 %).
+PII (e-mail, phone, personnummer, and names after a cue like "jag heter") is masked with
+regex before the prompt is built, for both the current question and the history. A unit test
+sends all four types through the pipeline and asserts none reaches the LLM. Every personnummer
+candidate is masked even if Luhn fails. I don't claim a guarantee: names without a cue are
+missed. The saved run (made before this fix) found 0 % of 18 PII-marked items echoed in the
+bot's answer (Wilson CI: 0 % – 18 %); that measures the answer, not the prompt.
 
 **2. How do you detect prompt injection?**
 Deterministic regex patterns match attempts to override system instructions ("ignore all
@@ -38,9 +39,9 @@ has no Luhn check, no topic gate, and no evidence-based handoff.
 
 ## Three most important design decisions
 
-1. **Redact before anything else.** PII masking runs first, on every turn and on the whole
-   conversation history, so no raw personal data ever reaches the LLM, the log or the result
-   file.
+1. **Redact before the LLM.** The current question and the whole conversation history are
+   masked before the prompt is built; the LLM log stores metadata only. Raw text is used only
+   locally, for retrieval and the guardrails.
 2. **Deterministic guardrails, not an LLM.** Injection detection, topic gating and PII
    redaction are all regex-based and unit-testable. This keeps latency predictable (mean 0.31 s
    per turn) and makes failures easy to explain.

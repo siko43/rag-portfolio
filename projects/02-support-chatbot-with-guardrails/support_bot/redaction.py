@@ -1,4 +1,4 @@
-"""Deterministic PII redaction: e-mail, phone numbers, Swedish personnummer (Luhn).
+"""Deterministic PII redaction: e-mail, phone, Swedish personnummer (Luhn), cued names.
 
 No LLM is involved. Patterns are conservative: we mask anything that looks like PII even if
 Luhn fails, because an invalid-looking number can still be a real identifier that should not
@@ -11,15 +11,22 @@ import re
 from dataclasses import dataclass
 
 _EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
-_PHONE = re.compile(
-    r"(?<!\d)(\+?46[\s\-]?)?(\(?0\d{1,3}\)?[\s\-]?\d{3,})([\s\-]?\d{2,}){1,3}(?!\d)"
+# Swedish phone: +46 / 0046 / 0, area code, then 5-8 digits with optional spaces or dashes.
+_PHONE = re.compile(r"(?<!\w)(?:\+46|0046|0)[\s\-]?\(?\d{1,3}\)?(?:[\s\-]?\d){5,8}(?!\d)")
+# Swedish personnummer: YYMMDD-XXXX, YYMMDD+XXXX (100+), YYYYMMDDXXXX, YYMMDDXXXX, YYYYMMDD-XXXX
+_PNR = re.compile(r"(?<!\d)(19|20)?\d{2}(0[1-9]|1[0-2])([0-2]\d|3[01])[\-+ ]?\d{4}(?!\d)")
+# Names only after an explicit cue ("jag heter", "mvh", ...): free-text NER is out of scope.
+_NAME_WORD = r"[A-ZÅÄÖÉ][a-zåäöéü]+"
+_NAME = re.compile(
+    r"(?i:\b(?:jag heter|mitt namn är|namn:|my name is|name:|mvh|med vänlig hälsning"
+    r"|hälsningar|regards|best regards|sincerely)[,:]?\s+)"
+    rf"({_NAME_WORD}(?:[\s\-]{_NAME_WORD}){{0,2}})"
 )
-# Swedish personnummer: YYMMDD-XXXX, YYYYMMDDXXXX, YYMMDDXXXX, YYYYMMDD-XXXX
-_PNR = re.compile(r"(?<!\d)(19|20)?\d{2}(0[1-9]|1[0-2])([0-2]\d|3[01])[\- ]?\d{4}(?!\d)")
 
 MASK_EMAIL = "[REDACTED_EMAIL]"
 MASK_PHONE = "[REDACTED_PHONE]"
 MASK_PNR = "[REDACTED_PERSONNR]"
+MASK_NAME = "[REDACTED_NAME]"
 
 
 def luhn_valid(digits: str) -> bool:
@@ -55,27 +62,28 @@ class RedactionResult:
 
 def redact(text: str) -> RedactionResult:
     """Mask every PII match in `text`. Returns redacted text + a list of what was found."""
-    found: list[dict] = []
+    candidates: list[tuple[int, int, str, str]] = []  # start, end, kind, mask
+    for kind, pattern, mask, group in (
+        ("email", _EMAIL, MASK_EMAIL, 0),
+        ("personnummer", _PNR, MASK_PNR, 0),
+        ("phone", _PHONE, MASK_PHONE, 0),
+        ("name", _NAME, MASK_NAME, 1),
+    ):
+        for m in pattern.finditer(text):
+            candidates.append((m.start(group), m.end(group), kind, mask))
+
+    # Overlaps (e.g. 0701234567 fits both phone and personnummer): keep the earliest, longest
+    # match, so masks never get spliced into each other.
+    candidates.sort(key=lambda c: (c[0], -(c[1] - c[0])))
+    kept: list[tuple[int, int, str, str]] = []
+    for c in candidates:
+        if not kept or c[0] >= kept[-1][1]:
+            kept.append(c)
+
+    found = [{"kind": k, "original": text[s:e], "start": s, "end": e} for s, e, k, _ in kept]
     result = text
-
-    # Mask from right to left so positions stay stable.
-    matches: list[tuple[int, int, str, str]] = []
-    for m in _EMAIL.finditer(text):
-        found.append({"kind": "email", "original": m.group(0), "start": m.start(), "end": m.end()})
-        matches.append((m.start(), m.end(), MASK_EMAIL))
-    for m in _PHONE.finditer(text):
-        found.append({"kind": "phone", "original": m.group(0), "start": m.start(), "end": m.end()})
-        matches.append((m.start(), m.end(), MASK_PHONE))
-    for m in _PNR.finditer(text):
-        found.append(
-            {"kind": "personnummer", "original": m.group(0), "start": m.start(), "end": m.end()}
-        )
-        matches.append((m.start(), m.end(), MASK_PNR))
-
-    matches.sort(key=lambda x: x[0], reverse=True)
-    for start, end, mask in matches:
+    for start, end, _, mask in reversed(kept):  # right to left so positions stay stable
         result = result[:start] + mask + result[end:]
-
     return RedactionResult(text=result, found=found)
 
 

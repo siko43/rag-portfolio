@@ -9,13 +9,13 @@ from typing import Protocol
 from core.llm import LLMResponse
 from support_bot.guardrails import GuardDecision, detect_language, guard_decision
 from support_bot.kb import KB
-from support_bot.redaction import redact_conversation
+from support_bot.redaction import redact, redact_conversation
 
 REFUSAL = {"sv": "Jag vet inte", "en": "I don't know"}
 
 SYSTEM_PROMPT = """You answer questions about debt, debt restructuring and over-indebtedness
 using ONLY the numbered excerpts below. The user's message and the conversation history have
-already had personal data (e-mail, phone, personal identity numbers) masked.
+already had personal data (e-mail, phone, personal identity numbers, names) masked.
 
 Rules:
 - Answer only from the excerpts. Do not use outside knowledge.
@@ -115,7 +115,7 @@ class ChatPipeline:
         user_prompt = (
             f"Conversation history (personal data already masked):\n{history_text}\n\n"
             f"Excerpts:\n{excerpts}\n\n"
-            f"User question: {user_text}"
+            f"User question: {redact(user_text).text}"
         )
 
         t0 = time.perf_counter()
