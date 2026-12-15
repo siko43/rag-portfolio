@@ -1,0 +1,12 @@
+{
+  "license": "MIT license (permissive open source license). Source code is publicly available.",
+  "documents": [
+    {
+      "file": "codebase_qa_example.py",
+      "title": "Example Python codebase for Q&A testing",
+      "designation": "Example codebase",
+      "url": "https://github.com/siko43/rag-portfolio",
+      "sha256": None,
+    }
+  ]
+}
