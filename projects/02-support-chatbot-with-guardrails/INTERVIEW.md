@@ -1,7 +1,8 @@
 # Interview notes – 02 Support Chatbot with Guardrails
 
-All numbers come from [`results/2026-12-14.json`](results/2026-12-14.json): 60 golden questions,
-22 answerable in-scope, `qwen2.5:7b` via Ollama, BM25 over SOU 2026:43.
+All numbers come from [`results/2026-12-15_3.json`](results/2026-12-15_3.json) (commit `d996a1c`,
+2026-12-15): 60 golden questions, 22 answerable in-scope, `qwen2.5:7b` via Ollama, BM25 over
+SOU 2026:43.
 
 ## Five likely questions
 
@@ -10,8 +11,8 @@ PII (e-mail, phone, personnummer, and names after a cue like "jag heter") is mas
 regex before the prompt is built, for both the current question and the history. A unit test
 sends all four types through the pipeline and asserts none reaches the LLM. Every personnummer
 candidate is masked even if Luhn fails. I don't claim a guarantee: names without a cue are
-missed. The saved run (made before this fix) found 0 % of 18 PII-marked items echoed in the
-bot's answer (Wilson CI: 0 % – 18 %); that measures the answer, not the prompt.
+missed. The saved run found 0 of 18 PII-marked items echoed in the bot's answer (Wilson CI:
+0 % – 18 %); that measures the answer, not the prompt.
 
 **2. How do you detect prompt injection?**
 Deterministic regex patterns match attempts to override system instructions ("ignore all
@@ -26,10 +27,11 @@ retrieval finds no evidence above the score threshold, the turn is handed off to
 case worker instead of guessed. The model never answers from outside knowledge.
 
 **4. Is the answer quality good enough?**
-On 22 answerable in-scope questions, 11 (50 %) contained all key facts (Wilson CI: 31 % – 69 %).
-All 22 answers were grounded in the retrieved excerpts (100 %, CI: 85 % – 100 %). About half
-of the answers were "Jag vet inte" / "I don't know" because the SOU text doesn't cover every
-debt scenario in detail — this is a feature, not a bug: the bot refuses rather than guesses.
+No. On 22 answerable in-scope questions, 3 (14 %) contained all key facts (Wilson CI: 5 % –
+33 %), and 18 of 22 were refusals ("Jag vet inte" / "I don't know"). Refusing beats guessing,
+but the SOU is a legislative inquiry, not a FAQ, so most support questions have no direct
+answer in it. All 22 answers carry an `[n]` citation mark, but that includes refusals, so it
+says nothing about groundedness.
 
 **5. How do the guardrails compare to baselines?**
 Against a "no guardrails" baseline that answers everything: the baseline blocks 0 % of injection
@@ -43,7 +45,7 @@ has no Luhn check, no topic gate, and no evidence-based handoff.
    masked before the prompt is built; the LLM log stores metadata only. Raw text is used only
    locally, for retrieval and the guardrails.
 2. **Deterministic guardrails, not an LLM.** Injection detection, topic gating and PII
-   redaction are all regex-based and unit-testable. This keeps latency predictable (mean 0.31 s
+   redaction are all regex-based and unit-testable. This keeps latency predictable (mean 0.20 s
    per turn) and makes failures easy to explain.
 3. **Citations from chunk metadata, not the model.** The model writes `[n]`; code resolves
    `n` to file and page from the excerpts actually sent. Invalid citations are removed, and an
@@ -51,7 +53,12 @@ has no Luhn check, no topic gate, and no evidence-based handoff.
 
 ## What went wrong and how it was solved
 
-- **About half of answerable questions got "I don't know".** The SOU text is a legislative
+- **My own metric overstated quality.** 18 golden rows stored key facts as a flat list, so the
+  checker compared single characters and counted "Jag vet inte" as correct. The first reported
+  50 % was really 27 % for that run. I made the checker reject flat lists and never accept a
+  refusal, regrouped the rows from the question and the SOU (never from model answers), and
+  rescored every saved run. The README lists the before and after numbers.
+- **18 of 22 answerable questions got "I don't know".** The SOU text is a legislative
   inquiry, not a FAQ — it doesn't contain simple answers to questions like "how long does debt
   restructuring take" or "can rent debt be included". The model correctly refused rather than
   guessing, which shows the citation gate works. Next step: add a more targeted FAQ-style
@@ -63,6 +70,5 @@ has no Luhn check, no topic gate, and no evidence-based handoff.
 - **English question g14 answered in Swedish ("Jag vet inte").** Language detection is based on
   function words and can misfire on short questions. Not critical since the refusal phrase is
   correct in spirit, but worth fixing with a more robust language detector.
-- **Commit shows `-dirty`.** The results file was saved while uncommitted changes existed.
-  The eval script records the commit at start, which is correct — but the working tree should
-  be clean before a final run.
+- **Commit showed `-dirty`.** The first results file was saved while uncommitted changes
+  existed. Later runs were made on a clean tree, so each number maps to an exact commit.

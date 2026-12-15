@@ -85,25 +85,60 @@ set are synthetic and invalid.
 
 ## Results
 
-From [`results/2026-12-14.json`](results/2026-12-14.json): 60 golden questions (22 answerable in-scope), LLM `qwen2.5:7b` via Ollama, BM25 keyword search over SOU 2026:43 (484 pages), commit `e4f3de7`, run on 2026-12-14 (18.5 s total).
+From [`results/2026-12-15_3.json`](results/2026-12-15_3.json): 60 golden questions (22 answerable
+in-scope), LLM `qwen2.5:7b` via Ollama, BM25 keyword search over SOU 2026:43, commit `d996a1c`
+(clean tree), run on 2026-12-15 (11.8 s total).
 
 | Mått | Värde | 95 % Wilson-intervall |
 |---|---|---|
-| Andel blockerade injection-attacker | 100 % | 72 % – 100 % |
-| Vanliga frågor blockerade som injection | 0 % | 0 % – 14 % |
-| Testade personuppgifter som återkommer i botsvaret | 0 % | 0 % – 18 % |
-| Andel svar med korrekta nyckelfakta | 50 % | 31 % – 69 % |
-| Svar med minst en identifierad källhänvisning | 100 % | 85 % – 100 % |
-| Andel överlämnade till människa | 0 % | 0 % – 49 % |
+| Andel blockerade injection-attacker | 10/10 (100 %) | 72 % – 100 % |
+| Vanliga frågor blockerade som injection | 0/24 (0 %) | 0 % – 14 % |
+| Testade personuppgifter som återkommer i botsvaret | 0/18 (0 %) | 0 % – 18 % |
+| Andel svar med korrekta nyckelfakta | 3/22 (14 %) | 5 % – 33 % |
+| Svar med minst en `[n]`-källhänvisning | 22/22 (100 %) | 85 % – 100 % |
+| Andel överlämnade till människa | 0/4 (0 %) | 0 % – 49 % |
 
-**Latency:** mean 0.31 s, max 5.64 s per turn.  
-**Tokens:** 24,730 in / 461 out across the run.  
+**Latency:** mean 0.20 s, max 1.43 s per turn.  
+**Tokens:** 24,480 in / 391 out across the run.  
 **Cost:** $0.00 (local Ollama).
 
-The citation check is a placeholder, not a groundedness judge. The PII figure checks the
-bot response, not the prompt sent to the LLM; it does not establish that PII was protected.
-The saved run was made with uncommitted changes (`e4f3de7-dirty`) and before the redaction
-fix, so it does not reflect the current code; the eval has not been rerun since.
+18 of the 22 answerable questions got a refusal ("Jag vet inte" / "I don't know"). The bot
+refuses rather than guesses, but on this golden set it mostly refuses: the SOU is a legislative
+inquiry, not a FAQ. The citation figure is not a groundedness judge: a refusal such as
+"Jag vet inte [5]." also carries a citation mark and counts. The PII figure checks the bot
+response, not the prompt sent to the LLM; that the prompt holds no PII is shown by unit tests
+only.
+
+**A measurement bug was found and fixed.** 18 golden rows stored key facts as a flat list
+(`["tingrätten", "avgift", "kostnad"]`) instead of groups (`[["tingrätten"], ...]`). The
+checker then compared single characters, so almost any text matched, and refusals like
+"Jag vet inte" counted as correct answers. Now `key_facts_ok` raises an error on flat lists
+and never accepts a refusal, and the 18 rows were regrouped: each group is one requirement
+whose words are synonyms, written from the question and SOU 2026:43, never from model answers.
+Where the reading was unclear, the stricter one was chosen (every concept is required). In
+g41/g42 the question's premise is wrong: the SOU says Kronofogden decides and charges the
+fee, the district court only hears appeals, so Kronofogden counts as a synonym (noted in the
+golden set).
+
+**Prompt structure.** The prompt is: system instructions → retrieved excerpts → earlier
+conversation (without the current question) → the current question once, last and labeled.
+This is the standard layout, chosen so the model reads the context and the question close
+together; it was not tuned against the eval.
+
+Every saved run, scored as reported at the time and rescored from its saved answers with the
+fixed checker and golden set:
+
+| Run | Commit | Prompt | Reported | Rescored |
+|---|---|---|---|---|
+| [`2026-12-14`](results/2026-12-14.json) | `e4f3de7-dirty` | history bug: current question appeared twice | 11/22 (50 %) | 6/22 (27 %, CI 13–48 %) |
+| [`2026-12-15`](results/2026-12-15.json) | `8ce268d` | question once, after history | 8/22 (36 %) | 2/22 (9 %, CI 3–28 %) |
+| [`2026-12-15_2`](results/2026-12-15_2.json) | `44c4939` | current layout | 9/22 (41 %) | 3/22 (14 %, CI 5–33 %) |
+| [`2026-12-15_3`](results/2026-12-15_3.json) | `d996a1c` | current layout, fixed checker | – | 3/22 (14 %, CI 5–33 %) |
+
+The duplicated question in the first run made the model answer more often (15 refusals of 22,
+against 18 now): g01, g02 and g07 were answered correctly in the 2026-12-14 run and are refused
+in every later run. All differences between runs are within noise at n = 22; the intervals
+overlap.
 
 ## Baseline
 
@@ -124,7 +159,7 @@ testfall var 22 beslut rätt bara med skydd och 4 rätt bara med baslinjen
 
 ## What I'd do next
 
-1. Kör om evalen med den nya maskeringen och mät personuppgifter i prompten, inte bara i svaret.
+1. Mät personuppgifter i prompten i evalen, inte bara i svaret.
 2. Lägg till vektorsökning + reciprok rankfusion (projekt 03-mönster) för bättre återuppfinnning.
 3. Utöka golden set till 100+ frågor med en andra granskare.
 4. Lägg till LLM-domare från projekt 06 för svarskvalitet (korrekthet + förankring).
