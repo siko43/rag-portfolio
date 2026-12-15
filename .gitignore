@@ -15,6 +15,7 @@ logs/
 .chroma/
 **/chroma_db/
 **/data/raw/
+**/data/images/
 **/data/uploads/
 
 # OS / editors
