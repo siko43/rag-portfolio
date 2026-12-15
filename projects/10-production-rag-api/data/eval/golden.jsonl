@@ -1,0 +1,30 @@
+{"id":"p01","lang":"sv","question":"Vad är skuldsanering?","reference_answer":"Skuldsanering är en process för att bli av med skulder.","key_facts":["skuldsanering"]}
+{"id":"p02","lang":"en","question":"What is debt restructuring?","reference_answer":"Debt restructuring is a process to manage debts.","key_facts":["debt restructuring"]}
+{"id":"p03","lang":"sv","question":"Vem kan ansöka om skuldsanering?","reference_answer":"Gäldenärer som är överskuldsatta kan ansöka.","key_facts":["gäldenär","ansöka","skuldsanering"]}
+{"id":"p04","lang":"en","question":"Who can apply for debt restructuring?","reference_answer":"Debtors who are over-indebted can apply.","key_facts":["debtor","over-indebted","apply"]}
+{"id":"p05","lang":"sv","question":"Vad är Kronofogdens roll?","reference_answer":"Kronofogden hanterar skuldsaneringsärenden.","key_facts":["Kronofogden","roll","skuldsanering"]}
+{"id":"p06","lang":"en","question":"What is the Enforcement Authority's role?","reference_answer":"The Enforcement Authority handles debt restructuring cases.","key_facts":["Enforcement Authority","role","debt restructuring"]}
+{"id":"p07","lang":"sv","question":"Vad är skillnaden mellan betalningsföreläggande och utmätning?","reference_answer":"Betalningsföreläggande är ett krav på betalning, utmätning är indrivning.","key_facts":["betalningsföreläggande","utmätning","skillnad"]}
+{"id":"p08","lang":"en","question":"What is the difference between payment order and seizure?","reference_answer":"Payment order is a demand for payment, seizure is collection.","key_facts":["payment order","seizure","difference"]}
+{"id":"p09","lang":"sv","question":"Hur lång tid tar skuldsanering?","reference_answer":"Skuldsanering tar vanligtvis 3-5 år.","key_facts":["skuldsanering","3-5 år","tid"]}
+{"id":"p10","lang":"en","question":"How long does debt restructuring take?","reference_answer":"Debt restructuring usually takes 3-5 years.","key_facts":["debt restructuring","3-5 years","time"]}
+{"id":"p11","lang":"sv","question":"Vad är skuldrådgivning?","reference_answer":"Skuldrådgivning är hjälp med att hantera skulder.","key_facts":["skuldrådgivning","hjälp","skulder"]}
+{"id":"p12","lang":"en","question":"What is debt counseling?","reference_answer":"Debt counseling is help with managing debts.","key_facts":["debt counseling","help","debts"]}
+{"id":"p13","lang":"sv","question":"Kan hyresskulder ingå i skuldsanering?","reference_answer":"Ja, hyresskulder kan ingå i skuldsanering.","key_facts":["hyresskulder","skuldsanering","ingå"]}
+{"id":"p14","lang":"en","question":"Can rent debts be included in debt restructuring?","reference_answer":"Yes, rent debts can be included in debt restructuring.","key_facts":["rent debts","debt restructuring","included"]}
+{"id":"p15","lang":"sv","question":"Vad är ackordsordning?","reference_answer":"Ackordsordning är en överenskommelse mellan gäldenär och borgenärer.","key_facts":["ackordsordning","gäldenär","borgenärer"]}
+{"id":"p16","lang":"en","question":"What is a composition agreement?","reference_answer":"A composition agreement is an agreement between debtor and creditors.","key_facts":["composition agreement","debtor","creditors"]}
+{"id":"p17","lang":"sv","question":"Vad kostar det att ansöka om skuldsanering?","reference_answer":"Det kostar en avgift att ansöka om skuldsanering.","key_facts":["skuldsanering","avgift","kostnad"]}
+{"id":"p18","lang":"en","question":"How much does it cost to apply for debt restructuring?","reference_answer":"It costs a fee to apply for debt restructuring.","key_facts":["debt restructuring","fee","cost"]}
+{"id":"p19","lang":"sv","question":"Kan man avsluta skuldsanering i förtid?","reference_answer":"Ja, man kan avsluta skuldsanering i förtid under vissa villkor.","key_facts":["skuldsanering","avsluta","förtid"]}
+{"id":"p20","lang":"en","question":"Can debt restructuring be terminated early?","reference_answer":"Yes, debt restructuring can be terminated early under certain conditions.","key_facts":["debt restructuring","terminated","early"]}
+{"id":"p21","lang":"sv","question":"Vilka skulder kan ingå i skuldsanering?","reference_answer":"De flesta typer av skulder kan ingå i skuldsanering.","key_facts":["skulder","skuldsanering","ingå"]}
+{"id":"p22","lang":"en","question":"Which debts can be included in debt restructuring?","reference_answer":"Most types of debts can be included in debt restructuring.","key_facts":["debts","debt restructuring","included"]}
+{"id":"p23","lang":"sv","question":"Vad är skillnaden mellan skuld och fordran?","reference_answer":"En skuld är något man är skyldig, en fordran är något man har rätt att få betalt.","key_facts":["skuld","fordran","skillnad"]}
+{"id":"p24","lang":"en","question":"What is the difference between debt and claim?","reference_answer":"A debt is something owed, a claim is something one has a right to be paid.","key_facts":["debt","claim","difference"]}
+{"id":"p25","lang":"sv","question":"Vad är betalningsföreläggande?","reference_answer":"Betalningsföreläggande är ett krav på betalning som skickas av Kronofogden.","key_facts":["betalningsföreläggande","Kronofogden","betalning"]}
+{"id":"p26","lang":"en","question":"What is a payment order?","reference_answer":"A payment order is a demand for payment sent by the Enforcement Authority.","key_facts":["payment order","Enforcement Authority","payment"]}
+{"id":"p27","lang":"sv","question":"Vad är utmätning?","reference_answer":"Utmätning är indrivning av skuld genom beslag av tillgångar.","key_facts":["utmätning","indrivning","skuld"]}
+{"id":"p28","lang":"en","question":"What is seizure?","reference_answer":"Seizure is collection of debt through seizure of assets.","key_facts":["seizure","collection","debt","assets"]}
+{"id":"p29","lang":"sv","question":"Vad är CSN-skuld?","reference_answer":"CSN-skuld är studielån som ska betalas tillbaka till CSN.","key_facts":["CSN-skuld","studielån","betalas tillbaka"]}
+{"id":"p30","lang":"en","question":"What is CSN debt?","reference_answer":"CSN debt is student loans that must be repaid to CSN.","key_facts":["CSN debt","student loans","repaid"]}
