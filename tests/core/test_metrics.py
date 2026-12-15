@@ -61,6 +61,25 @@ def test_key_facts_ok():
     assert not key_facts_ok("Tre år", [["tre år"], ["2028"]])
 
 
+def test_key_facts_ok_rejects_flat_lists():
+    from core.metrics import key_facts_ok
+
+    with pytest.raises(TypeError):
+        key_facts_ok("tingrätten tar ut en avgift", ["tingrätten", "avgift"])
+
+
+def test_refusal_is_never_correct_whatever_the_key_facts():
+    from core.metrics import is_refusal, key_facts_ok
+
+    refusals = ["Jag vet inte", "Jag vet inte [5].", "I don't know [1, 2]", " i do not know. "]
+    facts = [[], [["t"]], [["vet"], ["inte"]], [["know"]], [["jag vet inte", "i don't know"]]]
+    for text in refusals:
+        assert is_refusal(text), text
+        for groups in facts:
+            assert not key_facts_ok(text, groups), (text, groups)
+    assert not is_refusal("Jag vet inte exakt, men avgiften är 2 000 kr [1].")
+
+
 def test_numbers_grounded_ignores_citations_and_checks_every_number():
     from core.metrics import numbers_grounded
 

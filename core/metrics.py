@@ -64,11 +64,27 @@ def latency_summary(seconds: Sequence[float]) -> dict[str, float]:
     }
 
 
+_REFUSAL = re.compile(r"(jag vet inte|i don't know|i do not know)", re.IGNORECASE)
+
+
+def is_refusal(text: str) -> bool:
+    """True if the answer is only a refusal phrase, ignoring citation marks and punctuation."""
+    bare = re.sub(r"\[[\d,\s]*\]|[^\w\s']", " ", text).strip()
+    return bool(_REFUSAL.fullmatch(" ".join(bare.split())))
+
+
 def key_facts_ok(text: str, groups: list[list[str]]) -> bool:
     """Every group must be matched by at least one of its alternatives (case-insensitive).
 
     [["tre år", "3 år"], ["2028"]] means: ("tre år" or "3 år") and "2028".
+    A refusal ("Jag vet inte [2].") is never correct, whatever the key facts.
     """
+    for group in groups:
+        # A flat list ["a", "b"] would iterate characters and match almost any text.
+        if isinstance(group, str) or not isinstance(group, list | tuple):
+            raise TypeError(f"key_facts must be a list of lists of strings, got {group!r}")
+    if is_refusal(text):
+        return False
     lowered = text.lower()
     return all(any(alt.lower() in lowered for alt in group) for group in groups)
 
