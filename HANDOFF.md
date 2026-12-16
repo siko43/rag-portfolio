@@ -1,6 +1,6 @@
 # Handoff
 
-Status as of 2026-12-15. Read `ROADMAP.md`, `.claude/napkin.md` and the project's `PLAN.md`
+Status as of 2026-12-16. Read `ROADMAP.md`, `.claude/napkin.md` and the project's `PLAN.md`
 before changing anything.
 
 ## Rules from the owner
@@ -20,7 +20,7 @@ before changing anything.
 
 ```bash
 uv run ruff check . && uv run ruff format --check .
-uv run pytest -q                      # 192 passed on 2026-12-15
+uv run pytest -q                      # 200 passed on 2026-12-16
 gitleaks git --redact .               # history
 # Files: scan every top-level path except .venv/ and .git/.
 # `gitleaks dir .` reports ~129 hits, all inside third-party packages in .venv/.
@@ -40,6 +40,7 @@ gitleaks git --redact .               # history
 | 4f7f59b | core: `key_facts_ok` raises on flat key-fact lists and never counts a refusal as correct |
 | d996a1c | 02: 18 flat key-fact rows regrouped (synonym groups from question + SOU); g41/g42 premise note |
 | f3d0352, 709c514 | 02 and 08: eval results and corrected README / INTERVIEW |
+| (this commit) | Key facts in 04, 05, 07, 08, 09 regrouped; format guard test; 02 INTERVIEW states 50 → 27 % (same run) and 14 % (new prompt) |
 
 ## Current numbers
 
@@ -71,9 +72,12 @@ gitleaks git --redact .               # history
 - An earlier run marked `-dirty` was discarded before commit (never in git).
 
 ### Repo-wide
-- Golden sets of 04, 05, 07, 08, 09 and 10 store `key_facts` as flat lists. None of those
-  evals reads `key_facts` today (04 compares SQL results, 05/07 use an LLM judge, 08 scores
-  chunks, 09 checks function names). `key_facts_ok` now raises on flat lists, so fix the format
-  before any of them starts using it.
+- Golden sets of 04, 05, 07, 08 and 09 were converted on 2026-12-16 from flat `key_facts`
+  lists to groups. The conversion was mechanical and strict: each old string is its own
+  required group; no synonyms were added. Review the groups (add synonyms from the question
+  and source, never from model answers) before any of these evals starts scoring key facts;
+  none does today, and no saved results changed. `tests/test_golden_key_facts.py` guards the
+  format for every golden set except project 10.
+- Project 10's golden set still uses flat lists (project on hold; `key_facts_ok` will raise).
 - Projects 02–09 are marked `needs review` in `ROADMAP.md`.
 - The project 01 golden set and project 06 reference labels still await independent review.

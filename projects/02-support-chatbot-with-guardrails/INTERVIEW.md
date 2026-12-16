@@ -55,7 +55,7 @@ has no Luhn check, no topic gate, and no evidence-based handoff.
 
 - **My own metric overstated quality.** 18 golden rows stored key facts as a flat list, so the
   checker compared single characters and counted "Jag vet inte" as correct. The first reported
-  50 % was really 27 % for that run. I made the checker reject flat lists and never accept a
+  50 % was really 27 % (6/22) for that same run; with the new prompt it is 14 % (3/22). I made the checker reject flat lists and never accept a
   refusal, regrouped the rows from the question and the SOU (never from model answers), and
   rescored every saved run. The README lists the before and after numbers.
 - **18 of 22 answerable questions got "I don't know".** The SOU text is a legislative
